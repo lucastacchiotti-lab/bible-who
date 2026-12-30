@@ -9,9 +9,9 @@ const CLUE_ROWS = 5;
 const SWIPE_MIN = 10; // px di scorrimento: anche un po' basta, al rilascio l'indizio si scopre tutto
 const COLORS = ['#13817a', '#e4572e', '#7b4fb8', '#2a4d7a', '#b8861b', '#2f5d3a', '#c2185b', '#4a6fa5', '#8b3a2b', '#3d7a3d'];
 const ALIGN = {
-  positive: { label: 'Personaggio positivo', color: '#2f5d3a' },
-  negative: { label: 'Personaggio negativo', color: '#8b3a2b' },
-  comparsa: { label: 'Comparsa biblica', color: '#2a4d7a' },
+  positive: { label: 'Personaggio positivo', color: '#22a06b' },
+  negative: { label: 'Personaggio negativo', color: '#e0604b' },
+  comparsa: { label: 'Comparsa biblica', color: '#3b82f6' },
 };
 
 let swipe = null; // scorrimento in corso sul velo: { y0, dy, max }
@@ -141,30 +141,36 @@ function lobby() {
              <div class="stepper"><button data-step="cfgTurns" data-d="-1">−</button><b id="cfgTurns" data-min="1" data-max="10">${cfg.turnsPerPlayer}</b><button data-step="cfgTurns" data-d="1">+</button></div></div>
          </div>
          <div class="actions">
-           <button class="ghost" data-act="configure">Salva impostazioni</button>
+           <button class="ghost" data-act="configure">Salva</button>
            <button class="gold" data-act="start" ${ready ? '' : 'disabled'}>Inizia partita</button>
          </div>
          <p class="hint-line">${ready ? 'Tutti pronti: si può partire.' : `Servono ${cfg.numPlayers} giocatori per iniziare.`}</p>
        </section>`
     : `<section class="panel"><p class="muted">In attesa che l'host avvii la partita: ${cfg.numPlayers} giocatori, ${cfg.turnsPerPlayer} turni a testa.</p></section>`;
-  return `${title(true)}
+  return `<section class="lobby-hero"><div class="kicker">Sala d'attesa</div></section>${title()}
     <section class="code-tile">
       <div class="label">Codice stanza</div>
       <div class="code">${esc(state.code)}</div>
-      <p class="sub">Condividilo con gli altri giocatori</p>
+      <div class="sub">Condividilo con gli amici</div>
+      <button class="copy-btn ghost" data-act="copy">Copia codice</button>
     </section>
-    <section class="panel" style="padding-top:14px"><div class="seats">${seats}${empty}</div></section>
+    <h4 class="sec-h">Giocatori ${state.players.length}/${cfg.numPlayers}</h4>
+    <div class="seats">${seats}${empty}</div>
     ${controls}
-    <p style="text-align:center;margin-top:auto"><button class="small danger" data-act="leave">Esci</button></p>`;
+    <p class="leave"><button class="small danger" data-act="leave">Esci dalla stanza</button></p>`;
 }
 
 // Barra in alto: titolo e pulsante Punti (la classifica si apre e si chiude toccando altrove)
+function brandHtml() {
+  return '<span class="brand"><span>BIBLE</span><b>WHO?</b></span>';
+}
+
 function header() {
   const t = state.turn;
   const label = state.phase === 'turn' ? `Turno ${t.number}/${t.total}` : 'Rivelato';
   return `<header class="top">
-      <span class="brand">BIBLE <b>WHO?</b></span>
       <span class="turnmini">${label}</span>
+      ${brandHtml()}
       <button class="icon-btn" data-act="scores" aria-label="Classifica"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg></button>
     </header>
     <div class="scores-panel" id="scores">${scoresList()}</div>`;
@@ -181,7 +187,7 @@ function scoresList() {
 function answerBar() {
   if (state.guesses.length) return ''; // la risposta è mostrata nel blocco
   if (state.turn.clueIndex < 1) return '<button class="ghost" disabled>Aspetta il primo indizio</button>';
-  return '<button class="gold" data-act="openSheet">✍ Rispondi</button>';
+  return '<button class="gold" data-act="openSheet">Rispondi</button>';
 }
 
 function sheet() {
@@ -211,23 +217,30 @@ function phone() {
   const rows = Array.from({ length: CLUE_ROWS }, (_, i) => rowHtml(i, card, shown)).join('');
   const nameRow = `<li class="row name" data-row="${CLUE_ROWS}"><span class="num">?</span><span class="txt">${named ? esc(state.character) : ''}</span></li>`;
   const head = `<div class="screen-head"><span class="cat">${a.label}</span><span class="count">${shown}/${CLUE_ROWS}</span></div>`;
-  const hint = canSwipe
-    ? (shown >= CLUE_ROWS ? 'Scorri giù per rivelare il personaggio' : `Scorri giù per scoprire l'indizio ${shown + 1}`)
-    : (shown >= CLUE_ROWS ? 'Il narratore sta per rivelare il personaggio' : `Il narratore sta per scoprire l'indizio ${shown + 1}`);
-  const sub = canSwipe ? 'Un gesto, un indizio' : 'Attendi il narratore';
+  const info = coverInfo(canSwipe, shown);
   return `<div class="phone">
       <div class="screen ${canSwipe ? 'swipeable' : ''}" style="--accent:${a.color}" data-cover="${shown}">
         ${head}
         <ol class="rows">${rows}${nameRow}</ol>
-        <div class="cover" id="cover">
+        <div class="cover ${info.done ? 'compact' : ''} ${info.swipe ? 'swipe' : ''}" id="cover">
           <span class="grip"></span>
-          <span class="hint">${hint}</span>
-          <span class="sub">${sub}</span>
-          ${canSwipe ? '<span class="arrow">↓</span>' : ''}
+          <span class="hint">${info.hint}</span>
+          <span class="sub">${info.sub}</span>
+          <span class="chev"><i></i><i></i><i></i></span>
         </div>
         ${myAnswerHtml()}
       </div>
     </div>`;
+}
+
+// Testo del velo: a 5/5 diventa un RIVELA compatto con frecce
+function coverInfo(canSwipe, shown) {
+  const done = shown >= CLUE_ROWS;
+  const hint = canSwipe
+    ? (done ? 'RIVELA' : `Scorri per scoprire l'indizio ${shown + 1}`)
+    : (done ? 'Il narratore sta per rivelare' : `Il narratore sta per scoprire l'indizio ${shown + 1}`);
+  const sub = canSwipe ? 'Un gesto, un indizio' : 'Attendi il narratore';
+  return { hint, sub, done, swipe: canSwipe };
 }
 
 function rowHtml(i, card, shown) {
@@ -341,10 +354,12 @@ function patchTurnOrRender() {
   if (state.character && nameTxt.textContent !== state.character) nameTxt.textContent = state.character;
   screen.dataset.cover = String(shown);
   screen.querySelector('.count').textContent = `${shown}/${CLUE_ROWS}`;
-  const hintEl = screen.querySelector('.hint');
-  if (hintEl && canSwipe) {
-    hintEl.textContent = shown >= CLUE_ROWS ? 'Scorri giù per rivelare il personaggio' : `Scorri giù per scoprire l'indizio ${shown + 1}`;
-  }
+  const cover = document.getElementById('cover');
+  const info = coverInfo(canSwipe, shown);
+  cover.classList.toggle('compact', info.done);
+  cover.classList.toggle('swipe', info.swipe);
+  cover.querySelector('.hint').textContent = info.hint;
+  cover.querySelector('.sub').textContent = info.sub;
   const oldAns = screen.querySelector('.my-answer');
   if (oldAns) oldAns.remove();
   screen.insertAdjacentHTML('beforeend', myAnswerHtml());
@@ -465,6 +480,11 @@ document.addEventListener('click', (e) => {
         turnsPerPlayer: Number(document.getElementById('cfgTurns').textContent),
       });
     case 'start': return send('start');
+    case 'copy':
+      navigator.clipboard?.writeText(state.code).catch(() => {});
+      el.textContent = 'Copiato ✓';
+      setTimeout(() => { el.textContent = 'Copia codice'; }, 1500);
+      return;
     case 'scores': return document.querySelector('.app-turn')?.classList.toggle('scores-open');
     case 'openSheet': {
       const app_ = document.querySelector('.app-turn');
