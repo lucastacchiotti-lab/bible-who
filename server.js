@@ -85,7 +85,14 @@ function viewFor(r, playerId) {
     config: { numPlayers: r.numPlayers, turnsPerPlayer: r.turnsPerPlayer },
     players: r.players.map((p) => ({ id: p.id, name: p.name, score: p.score, online: Boolean(p.socketId) })),
     turn: narr ? { number: r.turnCount + 1, total: totalTurns(r), narratorId: narr.id, clueIndex: r.clueIndex } : null,
-    card: inTurn && r.card ? { positive: r.card.positive, clues: r.card.clues.slice(0, r.clueIndex) } : null,
+    // clues: solo quelli scoperti. allClues: tutti, ma solo al narratore durante il turno (serve per il velo che scorre)
+    card: inTurn && r.card
+      ? {
+          alignment: r.card.alignment,
+          clues: r.card.clues.slice(0, r.clueIndex),
+          allClues: reveal ? null : narr?.id === playerId ? r.card.clues : null,
+        }
+      : null,
     character: reveal && r.card ? r.card.name : null,
     previous: r.lastName,
     guessedIds: r.guesses.map((g) => g.playerId),

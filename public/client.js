@@ -3,20 +3,25 @@ const app = document.getElementById('app');
 const KEY = 'bibleWho';
 let session = JSON.parse(localStorage.getItem(KEY) || 'null'); // { code, playerId }
 let state = null;
+let viewKey = null; // fase + numero turno dell'ultima schermata completa
 
 const CLUE_ROWS = 5;
 const SWIPE_THRESHOLD = 60; // px di scorrimento verso il basso per scoprire la riga successiva
+const COLORS = ['#13817a', '#e4572e', '#7b4fb8', '#2a4d7a', '#b8861b', '#2f5d3a', '#c2185b', '#4a6fa5', '#8b3a2b', '#3d7a3d'];
+const ALIGN = {
+  positive: { label: 'Personaggio positivo', color: '#2f5d3a' },
+  negative: { label: 'Personaggio negativo', color: '#8b3a2b' },
+  comparsa: { label: 'Comparsa biblica', color: '#2a4d7a' },
+};
+
 let swipe = null; // scorrimento in corso sul velo: { y0, dy, max }
-let renderAfterSwipe = false; // stato ricevuto durante lo scorrimento: ridisegna alla fine
+let renderAfterSwipe = false; // stato ricevuto durante lo scorrimento: aggiorna alla fine
 let busy = false; // azione inviata, in attesa del nuovo stato
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const opts = (from, to, selected) => {
-  let html = '';
-  for (let i = from; i <= to; i++) html += `<option value="${i}" ${i === selected ? 'selected' : ''}>${i}</option>`;
-  return html;
-};
 const initial = (name) => esc(String(name || '?').trim().charAt(0).toUpperCase());
+const colorOf = (i) => COLORS[i % COLORS.length];
+const avatar = (p, i) => `<span class="av" style="--c:${colorOf(i)}">${initial(p.name)}</span>`;
 
 function saveSession(data) {
   session = data;
@@ -73,13 +78,29 @@ socket.on('state', (s) => {
   state = s;
   busy = false; // lo stato nuovo arriva dopo l'azione: si può scorrere di nuovo
   if (swipe) {
-    renderAfterSwipe = true; // non ricostruire il DOM mentre il dito è sul velo
+    renderAfterSwipe = true; // non toccare il DOM mentre il dito è sul velo
     return;
   }
-  render();
+  patchTurnOrRender();
 });
 
-const title = () => `<h1 class="title"><span class="big">BIBLE</span><span class="small">WHO?</span></h1>`;
+// Titolo: BIBLE e WHO? con la stessa larghezza, misurata e scalata via JS
+function title(small = false) {
+  return `<h1 class="title ${small ? 'small' : ''}"><span class="t-line t-bible">BIBLE</span><span class="t-line t-who">WHO?</span></h1>`;
+}
+
+function fitTitle() {
+  document.querySelectorAll('.title').forEach((el) => {
+    const width = el.clientWidth;
+    const lines = el.querySelectorAll('.t-line');
+    if (!width || !lines.length) return;
+    lines.forEach((line) => {
+      line.style.fontSize = '100px';
+      const w = line.getBoundingClientRect().width;
+      if (w) line.style.fontSize = `${(100 * width) / w}px`;
+    });
+  });
+}
 
 function home() {
   return `${title()}
@@ -87,111 +108,135 @@ function home() {
       <h3>Crea una stanza</h3>
       <label class="field"><span>Il tuo nome</span><input id="name" type="text" maxlength="20" placeholder="Es. Anna"></label>
       <div class="row2">
-        <label class="field"><span>Giocatori</span><select id="numPlayers">${opts(2, 10, 4)}</select></label>
-        <label class="field"><span>Turni a testa</span><select id="turnsPerPlayer">${opts(1, 10, 2)}</select></label>
+        <label class="field"><span>Giocatori</span><select id="numPlayers">${optionsHtml(2, 10, 4)}</select></label>
+        <label class="field"><span>Turni a testa</span><select id="turnsPerPlayer">${optionsHtml(1, 10, 2)}</select></label>
       </div>
-      <button data-act="create">Crea stanza</button>
+      <button class="gold" data-act="create">Crea stanza</button>
     </section>
     <section class="panel">
       <h3>Entra in una stanza</h3>
       <label class="field"><span>Il tuo nome</span><input id="joinName" type="text" maxlength="20" placeholder="Es. Bruno"></label>
       <label class="field"><span>Codice stanza</span><input id="code" class="code-input" type="text" maxlength="4" placeholder="ABCD" autocapitalize="characters"></label>
-      <button class="ghost" data-act="join">Entra</button>
+      <button data-act="join">Entra</button>
     </section>`;
 }
 
-function scores() {
-  const list = state.players
-    .map((p) => {
-      const tags = [];
-      if (state.turn && p.id === state.turn.narratorId) tags.push('narratore');
-      if (state.guessedIds?.includes(p.id) && state.phase === 'turn') tags.push('ha risposto');
-      if (!p.online) tags.push('offline');
-      return `<li class="${p.id === state.you ? 'me' : ''}">
-        <span class="avatar">${initial(p.name)}</span>
-        <span class="name">${esc(p.name)} <span class="tag">${tags.join(' · ')}</span></span>
-        <span class="pts">${p.score}</span></li>`;
-    })
-    .join('');
-  return `<section class="panel"><h3>Punteggi</h3><ul class="scores">${list}</ul></section>`;
-}
-
-function seats() {
-  const taken = state.players.map((p) => {
-    const host = p.id === state.players[0]?.id && state.isHost && p.id === state.you ? ' host' : '';
-    return `<div class="seat${p.online ? '' : ' offline'}${host}"><span class="avatar">${initial(p.name)}</span>${esc(p.name)}${p.id === state.you ? '<span class="pill">tu</span>' : ''}</div>`;
-  });
-  const free = Math.max(0, state.config.numPlayers - state.players.length);
-  for (let i = 0; i < free; i++) taken.push('<div class="seat empty">posto libero</div>');
-  return `<div class="seats">${taken.join('')}</div>`;
+function optionsHtml(from, to, selected) {
+  let html = '';
+  for (let i = from; i <= to; i++) html += `<option value="${i}" ${i === selected ? 'selected' : ''}>${i}</option>`;
+  return html;
 }
 
 function lobby() {
   const cfg = state.config;
+  const seats = state.players.map((p, i) => `
+    <div class="seat ${p.online ? '' : 'offline'}">${avatar(p, i)}<span class="nm">${esc(p.name)}</span>${p.id === state.you ? '<span class="tag">tu</span>' : ''}</div>`).join('');
+  const free = Math.max(0, cfg.numPlayers - state.players.length);
+  const empty = Array.from({ length: free }, () => '<div class="seat empty">posto libero</div>').join('');
+  const ready = state.players.length === cfg.numPlayers;
   const controls = state.isHost
     ? `<section class="panel">
          <h3>Impostazioni</h3>
          <div class="row2">
-           <label class="field"><span>Giocatori</span><select id="cfgPlayers">${opts(Math.max(2, state.players.length), 10, cfg.numPlayers)}</select></label>
-           <label class="field"><span>Turni a testa</span><select id="cfgTurns">${opts(1, 10, cfg.turnsPerPlayer)}</select></label>
+           <div class="field"><span>Giocatori</span>
+             <div class="stepper"><button class="ghost" data-step="cfgPlayers" data-d="-1">−</button><b id="cfgPlayers" data-min="${Math.max(2, state.players.length)}" data-max="10">${cfg.numPlayers}</b><button class="ghost" data-step="cfgPlayers" data-d="1">+</button></div></div>
+           <div class="field"><span>Turni a testa</span>
+             <div class="stepper"><button class="ghost" data-step="cfgTurns" data-d="-1">−</button><b id="cfgTurns" data-min="1" data-max="10">${cfg.turnsPerPlayer}</b><button class="ghost" data-step="cfgTurns" data-d="1">+</button></div></div>
          </div>
          <div class="actions">
            <button class="ghost" data-act="configure">Salva impostazioni</button>
-           <button data-act="start" ${state.players.length === cfg.numPlayers ? '' : 'disabled'}>Inizia partita</button>
+           <button class="gold" data-act="start" ${ready ? '' : 'disabled'}>Inizia partita</button>
          </div>
-         <p class="hint-line">${state.players.length === cfg.numPlayers ? 'Tutti pronti.' : `Servono ${cfg.numPlayers} giocatori per iniziare.`}</p>
+         <p class="hint-line">${ready ? 'Tutti pronti: si può partire.' : `Servono ${cfg.numPlayers} giocatori per iniziare.`}</p>
        </section>`
-    : `<section class="panel"><p class="hint-line" style="margin:0">In attesa che l'host avvii la partita: ${cfg.numPlayers} giocatori, ${cfg.turnsPerPlayer} turni a testa.</p></section>`;
-  return `${title()}
-    <section class="panel room-code">
+    : `<section class="panel"><p class="muted">In attesa che l'host avvii la partita: ${cfg.numPlayers} giocatori, ${cfg.turnsPerPlayer} turni a testa.</p></section>`;
+  return `${title(true)}
+    <section class="code-tile">
       <div class="label">Codice stanza</div>
       <div class="code">${esc(state.code)}</div>
-      <p class="muted" style="margin:6px 0 0">Condividi questo codice con gli altri</p>
-      ${seats()}
+      <p class="sub">Condividilo con gli altri giocatori</p>
     </section>
+    <section class="panel" style="padding-top:14px"><div class="seats">${seats}${empty}</div></section>
     ${controls}
-    <p style="text-align:center"><button class="small danger" data-act="leave">Esci</button></p>`;
+    <p style="text-align:center;margin-top:auto"><button class="small danger" data-act="leave">Esci</button></p>`;
 }
 
-function guessBox() {
-  if (state.turn.clueIndex < 1) return '<section class="panel"><p class="muted" style="margin:0">Aspetta il primo indizio per rispondere.</p></section>';
-  if (state.guessedIds.includes(state.you)) return '<section class="panel"><p style="margin:0">Risposta inviata. In attesa del narratore.</p></section>';
-  return `<section class="panel">
-      <label class="field"><span>La tua risposta</span><input id="guessText" type="text" maxlength="60" placeholder="Chi è?"></label>
-      <button data-act="guess">Invia risposta</button>
-    </section>`;
-}
-
-// Telefono: indizi scritti uno sotto l'altro, coperti dal velo. Il narratore scorre il velo
-// verso il basso sullo schermo: si scopre la riga successiva. Dopo il 5° indizio il velo copre il nome.
-function phoneBlock() {
-  const card = state.card;
-  const accent = card.positive ? 'var(--green)' : 'var(--brick)';
-  const shown = card.clues.length;
-  const rows = Array.from({ length: CLUE_ROWS }, (_, i) => {
-    const open = i < shown;
-    return `<li class="row">
-      <span class="num">${i + 1}</span>
-      <span class="txt">${open ? esc(card.clues[i]) : ''}</span></li>`;
+// Barra in alto: punteggi sempre visibili, ✓ su chi ha già risposto
+function topbar() {
+  const t = state.turn;
+  const chips = state.players.map((p, i) => {
+    const answered = state.phase === 'turn' && state.guessedIds?.includes(p.id);
+    return `<div class="chip ${p.id === state.you ? 'me' : ''} ${p.online ? '' : 'offline'}">
+      ${avatar(p, i)}<span>${esc(p.name)}</span>
+      ${p.id === t.narratorId ? '<span class="crown" title="Narratore">✦</span>' : ''}
+      <b>${p.score}</b>${answered ? '<span class="tick" title="Risposta inviata">✓</span>' : ''}</div>`;
   }).join('');
-  const named = Boolean(state.character);
-  const nameRow = `<li class="row name ${named ? 'open' : ''}"><span class="num">?</span><span class="txt">${named ? esc(state.character) : ''}</span></li>`;
-  const badge = `<span class="badge">${card.positive ? 'Personaggio positivo' : 'Personaggio negativo'}</span>`;
-  const screenHead = `<div class="status"><span>Turno ${state.turn.number}/${state.turn.total}</span><span>${state.phase === 'approving' ? 'Rivelato' : `Indizi ${shown}/${CLUE_ROWS}`}</span></div>`;
+  return `<div class="topbar">${chips}</div>
+    <div class="turnline"><h2>Turno ${t.number} di ${t.total}</h2><p>Narratore: ${esc(nameOf(t.narratorId))}${state.isNarrator ? ' (tu)' : ''}</p></div>`;
+}
 
-  if (state.phase === 'approving') {
-    return `<div class="phone"><div class="screen" style="--accent:${accent}">${screenHead}${badge}<ol class="rows">${rows}${nameRow}</ol></div></div>`;
-  }
+// Parte bassa: risposta (se non ancora inviata) oppure, in approvazione, il riepilogo
+function dockMode() {
+  if (state.phase === 'approving') return 'approve';
+  if (state.isNarrator) return 'none';
+  if (state.turn.clueIndex < 1) return 'wait';
+  if (state.guessedIds.includes(state.you)) return 'sent';
+  return 'guess';
+}
+
+function dock() {
+  const mode = dockMode();
+  const body = {
+    approve: approvalBlock,
+    none: () => '',
+    wait: () => '<p class="wait">Aspetta il primo indizio…</p>',
+    sent: () => '', // risposta inviata: niente pannello, la spunta è in alto
+    guess: () => `<div class="guess-row">
+        <input id="guessText" type="text" maxlength="60" placeholder="Chi è?" autocomplete="off">
+        <button class="gold" data-act="guess">Invia</button>
+      </div>`,
+  }[mode];
+  return { mode, html: body() };
+}
+
+function approvalBlock() {
+  const rows = state.guesses.map((g) => {
+    const pts = g.status === 'ok' ? 6 - g.clueIndex : 0;
+    const verdict = state.isNarrator
+      ? `<div class="approve-box"><button class="gold" data-act="decide" data-id="${g.id}" data-yes="1" ${g.status === 'ok' ? 'disabled' : ''}>✔</button><button class="danger" data-act="decide" data-id="${g.id}" data-yes="0" ${g.status === 'no' ? 'disabled' : ''}>✘</button></div>`
+      : (g.status === 'ok' ? '<span class="ok">Corretta</span>' : g.status === 'no' ? '<span class="no">Errata</span>' : '<span class="muted">In attesa</span>');
+    return `<tr><td>${esc(g.name)}</td><td>${esc(g.text)}</td><td>${g.clueIndex}</td><td>${pts}</td><td>${verdict}</td></tr>`;
+  }).join('');
+  const pending = state.guesses.some((g) => g.status === 'pending');
+  const table = state.guesses.length
+    ? `<table><tr><th>Giocatore</th><th>Risposta</th><th>Indizio</th><th>Pt</th><th></th></tr>${rows}</table>`
+    : '<p class="muted">Nessuna risposta.</p>';
+  const close = state.isNarrator
+    ? `<div style="margin-top:10px"><button class="gold" data-act="close" ${pending ? 'disabled' : ''}>Chiudi turno</button></div>`
+    : '';
+  return `<section class="panel"><h3>Risposte</h3>${table}${close}</section>`;
+}
+
+// Telefono: righe degli indizi, coperte dal velo. Il narratore vede il testo sotto il velo, gli altri no.
+function phone() {
+  const card = state.card;
+  const a = ALIGN[card.alignment] || ALIGN.positive;
+  const shown = card.clues.length;
+  const named = Boolean(state.character);
   const canSwipe = state.isNarrator && state.phase === 'turn';
-  const onName = shown >= CLUE_ROWS;
+  const rows = Array.from({ length: CLUE_ROWS }, (_, i) => rowHtml(i, card, shown)).join('');
+  const nameRow = `<li class="row name" data-row="${CLUE_ROWS}"><span class="num">?</span><span class="txt">${named ? esc(state.character) : ''}</span></li>`;
+  const head = `<div class="screen-head"><span class="cat">${a.label}</span><span class="count">${state.phase === 'approving' ? 'Rivelato' : `${shown}/${CLUE_ROWS}`}</span></div>`;
+  if (state.phase === 'approving') {
+    return `<div class="phone"><div class="screen" style="--accent:${a.color}" data-cover="${CLUE_ROWS}">${head}<ol class="rows">${rows}${nameRow}</ol></div></div>`;
+  }
   const hint = canSwipe
-    ? (onName ? 'Scorri giù per rivelare il personaggio' : `Scorri giù per scoprire l'indizio ${shown + 1}`)
-    : (onName ? 'Il narratore rivela il personaggio' : `Il narratore scopre l'indizio ${shown + 1}`);
+    ? (shown >= CLUE_ROWS ? 'Scorri giù per rivelare il personaggio' : `Scorri giù per scoprire l'indizio ${shown + 1}`)
+    : (shown >= CLUE_ROWS ? 'Il narratore sta per rivelare il personaggio' : `Il narratore sta per scoprire l'indizio ${shown + 1}`);
   const sub = canSwipe ? 'Un gesto, un indizio' : 'Attendi il narratore';
-  const tab = canSwipe ? '<div class="tab">SCORRI ↓</div>' : '<div class="tab ghost">IN ATTESA</div>';
   return `<div class="phone">
-      <div class="screen ${canSwipe ? 'swipeable' : ''}" style="--accent:${accent}" data-cover="${shown}">
-        ${screenHead}${badge}
+      <div class="screen ${canSwipe ? 'swipeable' : ''}" style="--accent:${a.color}" data-cover="${shown}">
+        ${head}
         <ol class="rows">${rows}${nameRow}</ol>
         <div class="cover" id="cover">
           <span class="grip"></span>
@@ -200,63 +245,103 @@ function phoneBlock() {
           ${canSwipe ? '<span class="arrow">↓</span>' : ''}
         </div>
       </div>
-      ${tab}
+      <div class="${canSwipe ? 'tab' : 'tab ghost'}">${canSwipe ? 'SCORRI' : 'IN ATTESA'}</div>
     </div>`;
 }
 
-function approvalBlock() {
-  const rows = state.guesses.map((g) => {
-    const pts = g.status === 'ok' ? 6 - g.clueIndex : 0;
-    const verdict = state.isNarrator
-      ? `<button class="small" data-act="decide" data-id="${g.id}" data-yes="1" ${g.status === 'ok' ? 'disabled' : ''}>✔</button>
-         <button class="small danger" data-act="decide" data-id="${g.id}" data-yes="0" ${g.status === 'no' ? 'disabled' : ''}>✘</button>`
-      : (g.status === 'ok' ? '<span class="verdict-ok">Corretta</span>' : g.status === 'no' ? '<span class="verdict-no">Errata</span>' : '<span class="muted">In attesa</span>');
-    return `<tr><td>${esc(g.name)}</td><td>${esc(g.text)}</td><td>${g.clueIndex}</td><td>${pts}</td><td>${verdict}</td></tr>`;
-  }).join('');
-  const pending = state.guesses.some((g) => g.status === 'pending');
-  const table = state.guesses.length
-    ? `<table><tr><th>Giocatore</th><th>Risposta</th><th>Indizio</th><th>Pt</th><th></th></tr>${rows}</table>`
-    : '<p class="muted" style="margin:0">Nessuna risposta.</p>';
-  const close = state.isNarrator
-    ? `<div class="actions" style="margin-top:12px"><button data-act="close" ${pending ? 'disabled' : ''}>Chiudi turno</button></div>`
-    : '';
-  return `<section class="panel"><h3>Risposte</h3>${table}${close}</section>`;
+function rowHtml(i, card, shown) {
+  const open = i < shown;
+  const under = !open && card.allClues ? card.allClues[i] : null; // solo narratore: testo sotto il velo
+  const text = open ? card.clues[i] : under ?? '';
+  return `<li class="row ${open ? 'open' : ''}" data-row="${i}"><span class="num">${i + 1}</span><span class="txt">${esc(text)}</span></li>`;
 }
 
 function turn() {
-  const t = state.turn;
-  const head = `<div class="turn-head"><h2>Turno ${t.number} di ${t.total}</h2>
-    <p>Narratore: <b>${esc(nameOf(t.narratorId))}</b>${state.isNarrator ? ' (tu)' : ''}</p>
-    ${state.previous ? `<p>Turno precedente: ${esc(state.previous)}</p>` : ''}</div>`;
-  let body = phoneBlock();
-  if (state.phase === 'turn') body += guessBox();
-  else body += approvalBlock();
-  return head + body + scores();
+  const d = dock();
+  return `<div class="game"><div id="head">${topbar()}</div><div class="stage">${phone()}</div><div class="dock" data-mode="${d.mode}">${d.html}</div></div>`;
 }
 
 function ended() {
   const sorted = [...state.players].sort((a, b) => b.score - a.score);
-  const list = sorted.map((p, i) => `<li class="scores"><span class="name">${i + 1}. ${esc(p.name)}</span><span class="pts">${p.score}</span></li>`).join('');
-  return `${title()}<section class="panel"><h3>Partita finita</h3><ul class="scores end-list">${list}</ul></section>
-    <button data-act="leave">Torna all'inizio</button>`;
+  const list = sorted.map((p, i) => `<div class="place"><span class="pos">${i + 1}</span><span>${esc(p.name)}</span><span class="pts">${p.score}</span></div>`).join('');
+  return `${title()}<section class="panel"><h3>Partita finita</h3><div class="podium">${list}</div></section>
+    <button class="gold" data-act="leave">Torna all'inizio</button>`;
 }
 
 function render() {
-  if (!session) return (app.innerHTML = home());
+  if (!session) {
+    viewKey = null;
+    app.innerHTML = home();
+    return finishRender();
+  }
   if (!state) return (app.innerHTML = '<p class="loading">Connessione in corso…</p>');
   const views = { lobby, turn, approving: turn, ended };
   app.innerHTML = views[state.phase]();
+  viewKey = `${state.phase}:${state.turn?.number ?? 0}`;
+  finishRender();
+}
+
+function finishRender() {
+  fitTitle();
+  const cover = document.getElementById('cover');
+  if (cover) {
+    cover.style.transition = 'none'; // posizione iniziale senza animazione
+    placeCover(restCoverTop());
+    void cover.offsetHeight;
+    cover.style.transition = '';
+  }
+  bindCover();
+}
+
+// Aggiornamento senza ricostruire lo schermo: il velo continua l'animazione
+function patchTurn() {
+  const screen = document.querySelector('.screen');
+  if (!screen || !state.card) return render();
+  const card = state.card;
+  const shown = card.clues.length;
+  const canSwipe = state.isNarrator && state.phase === 'turn';
+  const rows = screen.querySelectorAll('li.row');
+  rows.forEach((li, i) => {
+    if (i >= CLUE_ROWS) return;
+    const wasOpen = li.classList.contains('open');
+    const open = i < shown;
+    const under = !open && card.allClues ? card.allClues[i] : null;
+    const txt = li.querySelector('.txt');
+    const text = open ? card.clues[i] : under ?? '';
+    if (txt.textContent !== text) txt.textContent = text;
+    li.classList.toggle('open', open);
+    if (open && !wasOpen) {
+      li.classList.add('fresh');
+      setTimeout(() => li.classList.remove('fresh'), 600);
+    }
+  });
+  const nameLi = screen.querySelector('li.row.name .txt');
+  if (state.character && nameLi.textContent !== state.character) nameLi.textContent = state.character;
+  screen.dataset.cover = String(shown);
+  screen.querySelector('.count').textContent = `${shown}/${CLUE_ROWS}`;
+  const hintEl = screen.querySelector('.hint');
+  if (hintEl && canSwipe) {
+    hintEl.textContent = shown >= CLUE_ROWS ? 'Scorri giù per rivelare il personaggio' : `Scorri giù per scoprire l'indizio ${shown + 1}`;
+  }
+  document.getElementById('head').innerHTML = topbar();
+  // il campo risposta si ricostruisce solo se cambia modalità: così non perde il testo digitato
+  const dockEl = document.querySelector('.dock');
+  const d = dock();
+  if (dockEl.dataset.mode !== d.mode) {
+    dockEl.dataset.mode = d.mode;
+    dockEl.innerHTML = d.html;
+  }
   placeCover(restCoverTop());
   bindCover();
 }
 
-// Velo: posizione di riposo = inizio della prima riga coperta (data-cover = righe già scoperte).
+// Velo: posizione di riposo = inizio della prima riga coperta (data-cover = righe già scoperte)
 function screenEl() {
   return document.querySelector('.screen[data-cover]');
 }
 
 function rowAt(index) {
-  return screenEl()?.querySelectorAll('.row')[index] ?? null;
+  return screenEl()?.querySelectorAll('li.row')[index] ?? null;
 }
 
 function restCoverTop() {
@@ -272,7 +357,8 @@ function placeCover(top) {
 function swipeStart(y) {
   if (!document.getElementById('cover') || busy) return;
   const row = rowAt(Number(screenEl().dataset.cover));
-  swipe = { y0: y, dy: 0, max: row ? row.offsetHeight : 66 };
+  swipe = { y0: y, dy: 0, max: row ? row.offsetHeight : 74 };
+  document.getElementById('cover').classList.add('dragging');
 }
 
 function swipeMove(y) {
@@ -285,15 +371,21 @@ function swipeEnd() {
   if (!swipe) return;
   const { dy } = swipe;
   swipe = null;
+  document.getElementById('cover')?.classList.remove('dragging');
   if (dy >= SWIPE_THRESHOLD) return commitSwipe();
   if (renderAfterSwipe) {
     renderAfterSwipe = false;
-    return render();
+    return patchTurnOrRender();
   }
-  placeCover(restCoverTop());
+  placeCover(restCoverTop()); // torna su: animato dal CSS
 }
 
-// Scorrimento completato: chiede al server la riga successiva (o il nome).
+function patchTurnOrRender() {
+  if (state.phase === 'turn' && viewKey === `turn:${state.turn.number}`) return patchTurn();
+  render();
+}
+
+// Scorrimento completato: anima il velo alla riga successiva e chiede al server
 function commitSwipe() {
   if (busy || !state) return;
   busy = true;
@@ -303,7 +395,7 @@ function commitSwipe() {
     if (res && !res.ok) {
       busy = false;
       alert(res.error);
-      render();
+      patchTurnOrRender();
     }
   };
   if (state.turn.clueIndex < CLUE_ROWS) socket.emit('showClue', {}, done);
@@ -324,11 +416,18 @@ function bindCover() {
   cover.addEventListener('mousedown', (e) => swipeStart(e.clientY));
 }
 
-// Mouse (desktop): il movimento e il rilascio vengono ascoltati sul documento.
+// Mouse (desktop): movimento e rilascio sul documento
 document.addEventListener('mousemove', (e) => swipe && swipeMove(e.clientY));
 document.addEventListener('mouseup', () => swipe && swipeEnd());
 
 document.addEventListener('click', (e) => {
+  const step = e.target.closest('[data-step]');
+  if (step) {
+    const b = document.getElementById(step.dataset.step);
+    const v = Math.min(Number(b.dataset.max), Math.max(Number(b.dataset.min), Number(b.textContent) + Number(step.dataset.d)));
+    b.textContent = v;
+    return;
+  }
   const el = e.target.closest('[data-act]');
   if (!el) return;
   switch (el.dataset.act) {
@@ -337,8 +436,8 @@ document.addEventListener('click', (e) => {
     case 'leave': return clearSession();
     case 'configure':
       return send('configure', {
-        numPlayers: Number(document.getElementById('cfgPlayers').value),
-        turnsPerPlayer: Number(document.getElementById('cfgTurns').value),
+        numPlayers: Number(document.getElementById('cfgPlayers').textContent),
+        turnsPerPlayer: Number(document.getElementById('cfgTurns').textContent),
       });
     case 'start': return send('start');
     case 'guess': return sendGuess();
@@ -349,11 +448,18 @@ document.addEventListener('click', (e) => {
 
 function sendGuess() {
   const input = document.getElementById('guessText');
-  send('guess', { text: input ? input.value : '' });
+  const text = input ? input.value.trim() : '';
+  if (!text) return;
+  socket.emit('guess', { text }, (res) => {
+    if (res && !res.ok) return alert(res.error);
+    input.value = '';
+  });
 }
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && e.target.id === 'guessText') sendGuess();
 });
+
+window.addEventListener('resize', fitTitle);
 
 render();

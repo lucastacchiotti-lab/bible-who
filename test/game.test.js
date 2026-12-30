@@ -185,15 +185,30 @@ test('il nome del personaggio non compare nei payload prima del reveal', async (
   close(g.host, g.guest);
 });
 
-test('il payload di turn non contiene il deck né il personaggio pieno', async () => {
+test('payload turn: niente deck, niente nome; indizi non scoperti visibili solo al narratore', async () => {
   const g = await startGame();
   const s = g.other.last;
   assert.equal(s.deck, undefined);
   assert.equal(s.card.name, undefined);
-  assert.equal(s.card.positive === true || s.card.positive === false, true);
-  assert.equal(s.isNarrator, false);
-  assert.equal(g.narrator.last.isNarrator, true);
+  assert.ok(['positive', 'negative', 'comparsa'].includes(s.card.alignment));
+  assert.equal(s.card.allClues, null, 'l\'ospite non deve ricevere gli indizi non scoperti');
+  assert.equal(s.card.clues.length, 0);
+  const n = g.narrator.last;
+  assert.equal(n.isNarrator, true);
+  assert.equal(n.card.allClues.length, 5, 'il narratore riceve tutti gli indizi');
+  assert.equal(n.card.clues.length, 0);
   close(g.host, g.guest);
+});
+
+test('anagrafica: 100 schede valide con allineamento, difficoltà e 5 indizi', () => {
+  const chars = require(path.join(ROOT, 'data', 'characters.json'));
+  assert.equal(chars.length, 100);
+  assert.equal(new Set(chars.map((c) => c.name)).size, 100, 'nomi duplicati');
+  for (const c of chars) {
+    assert.ok(['positive', 'negative', 'comparsa'].includes(c.alignment), `allineamento di ${c.name}`);
+    assert.ok(Number.isInteger(c.difficulty) && c.difficulty >= 1 && c.difficulty <= 10, `difficoltà di ${c.name}`);
+    assert.equal(c.clues.length, 5, `indizi di ${c.name}`);
+  }
 });
 
 test('risposta: rifiutata prima del 1° indizio, ok dopo', async () => {
