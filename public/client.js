@@ -134,7 +134,7 @@ function home() {
     </section>`;
   let create;
   if (!showCreate) {
-    create = `<button class="banner" data-act="openCreate"><span class="bn-ico">+</span><span><b>Crea una stanza</b><small>PIN richiesto</small></span></button>`;
+    create = `<button class="banner" data-act="openCreate"><span class="bn-ico">+</span><span><b>Crea una stanza</b><small>Riservato all'organizzatore</small></span></button>`;
   } else if (!createPin) {
     create = `<section class="panel">
         <h3>PIN organizzatore</h3>
@@ -153,7 +153,7 @@ function home() {
         <div class="actions"><button class="ghost" data-act="closeCreate">Annulla</button><button class="gold" data-act="create">Crea stanza</button></div>
       </section>`;
   }
-  const cards = `<button class="banner" data-act="schede"><span class="bn-ico">≡</span><span><b>Schede personaggi</b><small>PIN richiesto</small></span></button>`;
+  const cards = `<button class="banner" data-act="schede"><span class="bn-ico">≡</span><span><b>Schede personaggi</b><small>Riservato all'organizzatore</small></span></button>`;
   return `${title()}${join}${create}${cards}`;
 }
 
