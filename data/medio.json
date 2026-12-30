@@ -3,840 +3,840 @@
     "name": "Baldassarre",
     "alignment": "negative",
     "clues": [
-      "Vide una mano scrivere sul muro durante un banchetto.",
-      "Fu ucciso nella notte in cui Babilonia cadde.",
-      "Era l'ultimo re di Babilonia prima di Ciro.",
-      "Il suo regno fu diviso tra Medi e Persiani.",
-      "Era figlio di Nabonedo."
+      "Era figlio di Nabonedo e coreggente di Babilonia.",
+      "Durante un banchetto vide una mano scrivere sul muro.",
+      "Nessuno dei saggi sapeva leggere la scritta.",
+      "Daniele la interpretò: «Contato, pesato, diviso».",
+      "Fu ucciso la stessa notte in cui Babilonia cadde."
     ],
-    "fonte": "Daniele 5"
+    "fonte": "Bibbia TNM, Daniele 5; Perspicacia vol. 1: Baldassarre"
   },
   {
     "name": "Nabucodonosor",
     "alignment": "negative",
     "clues": [
-      "Fece costruire una statua d'oro alta sessanta cubiti.",
-      "Impazzì per sette anni e mangiò erba come un bue.",
-      "Distrusse il tempio di Gerusalemme.",
-      "Fece gettare tre giovani in una fornace ardente.",
-      "Era re di Babilonia."
+      "Il suo nome significa «O Nebo, proteggi l'erede!».",
+      "Regnò 43 anni, dal 624 al 582 a.E.V.",
+      "Vide in sogno una grande statua con i piedi di argilla.",
+      "Per sette tempi mangiò erba come un toro.",
+      "Distrusse Gerusalemme e il tempio nel 607 a.E.V."
     ],
-    "fonte": "Daniele 1–4; 2 Re 25"
+    "fonte": "Bibbia TNM, Daniele 1-4; Perspicacia vol. 2: Nabucodonosor"
   },
   {
     "name": "Sadrac",
     "alignment": "positive",
     "clues": [
-      "Rifiutò di inchinarsi alla statua d'oro del re.",
-      "Fu gettato in una fornace riscaldata sette volte di più.",
-      "Uscì dal fuoco senza un capello bruciato.",
-      "Era amico di Daniele.",
-      "Il suo nome babilonese era diverso."
+      "Il suo nome babilonese fu dato a un esiliato ebreo.",
+      "Insieme a Mesac e Abednego rifiutò di inchinarsi alla statua d'oro.",
+      "Il suo nome ebraico era Hanania.",
+      "Fu gettato in una fornace ardente.",
+      "Uscì illeso dalla fornace."
     ],
-    "fonte": "Daniele 3"
+    "fonte": "Bibbia TNM, Daniele 1-3; Perspicacia vol. 2: Sadrac"
   },
   {
     "name": "Daniele",
     "alignment": "positive",
     "clues": [
-      "Interpretò il sogno della statua con i piedi di argilla.",
-      "Fu gettato nella fossa dei leoni per aver pregato Dio.",
+      "Il suo nome significa «il mio giudice è Dio».",
+      "Fu portato a Babilonia da adolescente.",
       "Rifiutò di mangiare il cibo del re.",
-      "Vide la scritta «Mene, Tekel, Peres» sul muro.",
-      "Era un giovane ebreo deportato a Babilonia."
+      "Interpretò il sogno di Nabucodonosor.",
+      "Fu gettato nella fossa dei leoni."
     ],
-    "fonte": "Daniele"
+    "fonte": "Bibbia TNM, Daniele 1-6; Perspicacia vol. 1: Daniele"
   },
   {
     "name": "Gedeone",
     "alignment": "positive",
     "clues": [
-      "Chiese un segno con un vello bagnato e asciutto.",
-      "Ridusse il suo esercito a trecento uomini.",
-      "Abbatté l'altare di Baal di suo padre.",
-      "Si fece chiamare Ierubbaal.",
-      "Fu giudice d'Israele."
+      "Il suo nome significa «tagliatore; stroncatore».",
+      "Era figlio di Ioas, della famiglia di Abiezer, tribù di Manasse.",
+      "Si definiva «il più piccolo nella casa di mio padre».",
+      "Geova lo scelse con 300 uomini contro i madianiti.",
+      "Usò trombe e brocche con torce nascoste."
     ],
-    "fonte": "Giudici 6–8"
+    "fonte": "Bibbia TNM, Giudici 6-7; Perspicacia vol. 1: Gedeone"
   },
   {
     "name": "Debora",
     "alignment": "positive",
     "clues": [
-      "Sedeva sotto una palma per giudicare il popolo.",
-      "Cantò una canzone dopo la vittoria sul re Iabin.",
-      "Era una profetessa.",
-      "Mandò Barac a combattere contro Sisera.",
-      "Fu giudice d'Israele."
+      "Il suo nome significa «ape».",
+      "Era una profetessa, moglie di Lappidot.",
+      "Giudicava Israele sotto una palma tra Rama e Betel.",
+      "Mandò a chiamare Barac per combattere Sisera.",
+      "Compose con Barac un cantico di vittoria."
     ],
-    "fonte": "Giudici 4–5"
+    "fonte": "Bibbia TNM, Giudici 4-5; Perspicacia vol. 1: Debora"
   },
   {
     "name": "Barac",
     "alignment": "comparsa",
     "clues": [
-      "Non volle andare in guerra senza la profetessa.",
-      "Combatté contro Sisera sul monte Tabor.",
-      "Era figlio di Abinoam.",
-      "Fu lodato nel cantico di Debora.",
-      "Guidò diecimila uomini."
+      "Il suo nome significa «lampo».",
+      "Era figlio di Abinoam di Chedes, nel territorio di Neftali.",
+      "Fu chiamato da Debora a combattere contro Sisera.",
+      "Guidò 10.000 uomini sul monte Tabor.",
+      "Cantò con Debora dopo la vittoria."
     ],
-    "fonte": "Giudici 4–5"
+    "fonte": "Bibbia TNM, Giudici 4-5; Perspicacia vol. 1: Barac"
   },
   {
     "name": "Dalila",
     "alignment": "negative",
     "clues": [
-      "Ottenne il segreto della forza di un uomo con le lusinghe.",
-      "Fu pagata con denaro dai capi dei filistei.",
-      "Abitava nella valle di Sorek.",
-      "Fece tagliare i capelli al suo uomo mentre dormiva.",
-      "Era l'amante di Sansone."
+      "Il suo nome forse significa «penzolante».",
+      "Abitava nella valle del torrente di Sorec.",
+      "I capi filistei le offrirono 1.100 pezzi d'argento ciascuno.",
+      "Chiese più volte a Sansone il segreto della sua forza.",
+      "Lo fece addormentare e fece tagliare i suoi sette trecce."
     ],
-    "fonte": "Giudici 16"
+    "fonte": "Bibbia TNM, Giudici 16:4-20; Perspicacia vol. 1: Dalila"
   },
   {
     "name": "Sansone",
     "alignment": "positive",
     "clues": [
+      "Il suo nome significa «sole».",
+      "Era figlio di Manoa, della tribù di Dan.",
+      "Fu nazireo fin dalla nascita.",
       "Uccise un leone a mani nude.",
-      "Legò trecento volpi a due a due con torce.",
-      "Fu accecato dai filistei e portato al tempio di Dagon.",
-      "Crollò il tempio di Dagon su di sé e i filistei.",
-      "Era giudice d'Israele."
+      "Abbatté le colonne del tempio di Dagon."
     ],
-    "fonte": "Giudici 13–16"
+    "fonte": "Bibbia TNM, Giudici 13-16; Perspicacia vol. 2: Sansone"
   },
   {
     "name": "Ofni",
     "alignment": "negative",
     "clues": [
-      "Prendeva le parti migliori dei sacrifici per sé.",
+      "Il suo nome probabilmente viene da una parola egiziana che significa «girino».",
       "Era figlio del sommo sacerdote Eli.",
-      "Portò l'arca dell'alleanza in battaglia.",
-      "Morì insieme al fratello Fineas.",
-      "Era sacerdote a Silo."
+      "Lui e il fratello Fineas erano uomini cattivi.",
+      "Commettevano sacrilegi nel santuario di Silo.",
+      "Morì quando i filistei presero l'arca."
     ],
-    "fonte": "1 Samuele 2; 4"
+    "fonte": "Bibbia TNM, 1 Samuele 2:12-17, 34; 4:4, 11"
   },
   {
     "name": "Eli",
     "alignment": "comparsa",
     "clues": [
-      "Cadde dalla sedia e si ruppe il collo.",
-      "Era il sommo sacerdote di Silo.",
-      "Crebbe il piccolo Samuele nel tempio.",
-      "Non fermò i figli che disonoravano il sacerdozio.",
-      "Era anziano e quasi cieco."
+      "Il suo nome significa «asceso; salito».",
+      "Era sommo sacerdote a Silo.",
+      "Giudicò Israele per 40 anni.",
+      "Ebbe figli malvagi che disonoravano il santuario.",
+      "Udì il giovane Samuele chiamare nel tempio."
     ],
-    "fonte": "1 Samuele 1–4"
+    "fonte": "Perspicacia vol. 1: Eli; Bibbia TNM, 1 Samuele 1-4"
   },
   {
     "name": "Samuele",
     "alignment": "positive",
     "clues": [
-      "Fu udito da Dio mentre dormiva nel tempio.",
+      "Il suo nome significa «nome di Dio».",
+      "Sua madre Anna lo dedicò al servizio di Geova.",
+      "Da bambino prestava servizio nel tabernacolo di Silo.",
       "Unse Saul come primo re d'Israele.",
-      "Unse Davide tra i figli di Iesse.",
-      "Fu cresciuto da Eli nel tempio di Silo.",
-      "Era figlio di Anna."
+      "Unse Davide come futuro re."
     ],
-    "fonte": "1 Samuele 1–16"
+    "fonte": "Perspicacia vol. 2: Samuele; Bibbia TNM, 1 Samuele 1-16"
   },
   {
     "name": "Nabal",
     "alignment": "negative",
     "clues": [
-      "Il suo nome significa «stolto».",
-      "Rifiutò il cibo a Davide e ai suoi uomini.",
-      "Morì dopo dieci giorni di malore.",
-      "Aveva una moglie molto saggia.",
-      "Era un ricco di Carmel."
+      "Il suo nome significa «insensato; stupido».",
+      "Era un ricco proprietario di pecore a Carmelo.",
+      "Era discendente di Caleb.",
+      "Era aspro e cattivo nelle sue pratiche.",
+      "Rifiutò di aiutare Davide e i suoi uomini."
     ],
-    "fonte": "1 Samuele 25"
+    "fonte": "Perspicacia vol. 2: Nabal; Bibbia TNM, 1 Samuele 25"
   },
   {
     "name": "Abigail",
     "alignment": "positive",
     "clues": [
-      "Portò provviste a Davide per salvare il marito.",
-      "Sposò Davide dopo la morte del marito.",
-      "Si prostrò davanti a Davide e lo fermò dalla vendetta.",
-      "Era moglie di Nabal.",
-      "Era una donna saggia e bella."
+      "Il suo nome significa «mio padre si è rallegrato».",
+      "Era moglie di Nabal, prima di sposare Davide.",
+      "Era buona per discrezione e bella di forme.",
+      "Portò cibo a Davide per evitare un massacro.",
+      "Dopo la morte di Nabal sposò Davide."
     ],
-    "fonte": "1 Samuele 25"
+    "fonte": "Perspicacia vol. 1: Abigail; Bibbia TNM, 1 Samuele 25"
   },
   {
     "name": "Gionatan",
     "alignment": "positive",
     "clues": [
-      "Lanciò delle frecce per avvisare Davide.",
-      "Fece un patto d'amicizia con Davide.",
-      "Diede a Davide la sua veste e le sue armi.",
+      "Il suo nome significa «Geova ha dato».",
       "Era figlio del re Saul.",
-      "Morì sul monte Gelboe."
+      "Fece un patto di amicizia con Davide.",
+      "Gli diede il suo mantello e la sua armatura.",
+      "Cercò di proteggere Davide dall'ira del padre."
     ],
-    "fonte": "1 Samuele 18–20; 31"
+    "fonte": "Bibbia TNM, 1 Samuele 18-20; Perspicacia vol. 1: Gionatan"
   },
   {
     "name": "Saul",
     "alignment": "negative",
     "clues": [
-      "Consultò la negromante di Endor.",
-      "Lanciò la lancia contro Davide più volte.",
+      "Il suo nome significa «chiesto [a Dio]».",
+      "Era della tribù di Beniamino.",
       "Fu il primo re d'Israele.",
-      "Si gettò sulla propria spada.",
-      "Era figlio di Kis."
+      "Era un uomo alto e bello, più alto di tutti i suoi connazionali.",
+      "Perse il favore di Dio per disobbedienza."
     ],
-    "fonte": "1 Samuele 9–31"
+    "fonte": "Perspicacia vol. 2: Saul; Bibbia TNM, 1 Samuele 9-31"
   },
   {
     "name": "Iesse",
     "alignment": "comparsa",
     "clues": [
-      "Fece passare sette figli davanti a Samuele.",
-      "Il più giovane dei suoi figli era pastore.",
-      "Abitava a Betlemme.",
-      "Era padre di Davide.",
-      "Era nonno di Salomone."
+      "Era padre del re Davide.",
+      "Era della tribù di Giuda.",
+      "Era nipote di Ruth e di Boaz.",
+      "Ebbe otto figli.",
+      "Samuele lo visitò a Betlemme per ungere uno dei suoi figli."
     ],
-    "fonte": "1 Samuele 16"
+    "fonte": "Perspicacia vol. 1: Iesse; Bibbia TNM, 1 Samuele 16:1-13"
   },
   {
     "name": "Golia",
     "alignment": "negative",
     "clues": [
-      "Sfidava gli israeliti ogni mattina per quaranta giorni.",
-      "Era alto più di tre metri.",
-      "Portava un elmo e una corazza di bronzo.",
-      "Fu colpito alla fronte da una pietra.",
-      "Era un gigante filisteo di Gat."
+      "Era un gigante della città di Gat.",
+      "Era alto sei cubiti e una spanna.",
+      "Portava un'armatura di bronzo di circa 57 kg.",
+      "Sfidò per 40 giorni l'esercito d'Israele.",
+      "Fu colpito con una pietra da Davide."
     ],
-    "fonte": "1 Samuele 17"
+    "fonte": "Bibbia TNM, 1 Samuele 17; Perspicacia vol. 1: Golia"
   },
   {
     "name": "Davide",
     "alignment": "positive",
     "clues": [
-      "Suonava l'arpa per calmare il re.",
-      "Fece un patto con Gionatan.",
-      "Conquistò Gerusalemme e la fece capitale.",
-      "Fu unto re da Samuele quando era giovane.",
-      "Era figlio di Iesse."
+      "Il suo nome probabilmente significa «diletto».",
+      "Era figlio di Iesse, di Betlemme.",
+      "Fu il secondo re d'Israele.",
+      "Scrisse molti dei Salmi.",
+      "Ricevette da Geova la promessa di un regno eterno."
     ],
-    "fonte": "1 Samuele 16 – 2 Samuele"
+    "fonte": "Perspicacia vol. 1: Davide; Bibbia TNM, 1 Samuele 16 – 1 Re 2"
   },
   {
     "name": "Adonia",
     "alignment": "negative",
     "clues": [
-      "Si fece incoronare re mentre il padre era ancora vivo.",
-      "Chiese in sposa Abisag, la giovane del padre.",
-      "Fu ucciso per ordine di Salomone.",
-      "Era figlio di Davide e di Agghit.",
-      "Era il fratello maggiore di Salomone."
+      "Il suo nome significa «Geova è Signore».",
+      "Era il quarto figlio di Davide, nato a Ebron.",
+      "Era molto bello e ambizioso, come Absalom.",
+      "Si proclamò re mentre Davide era malato.",
+      "Fu messo a morte da Salomone."
     ],
-    "fonte": "1 Re 1–2"
+    "fonte": "Bibbia TNM, 1 Re 1-2; Perspicacia vol. 1: Adonia"
   },
   {
     "name": "Salomone",
     "alignment": "positive",
     "clues": [
-      "Chiese a Dio un cuore saggio.",
-      "Costruì il primo tempio a Gerusalemme.",
-      "La regina di Saba venne a metterlo alla prova.",
-      "Scrisse il Cantico dei cantici.",
-      "Era figlio di Davide e di Betsabea."
+      "Il suo nome significa «pace».",
+      "Era figlio di Davide e Betsabea.",
+      "Regnò su Israele dal 1037 al 998 a.E.V.",
+      "Chiese a Dio un cuore ubbidiente per governare.",
+      "Costruì il tempio a Gerusalemme."
     ],
-    "fonte": "1 Re 1–11"
+    "fonte": "Perspicacia vol. 2: Salomone; Bibbia TNM, 1 Re 1-11"
   },
   {
     "name": "Geroboamo",
     "alignment": "negative",
     "clues": [
-      "Fece due vitelli d'oro perché il popolo non andasse a Gerusalemme.",
-      "Fu il primo re del regno del nord.",
-      "Era un capo degli efraimiti.",
-      "Era servo di Salomone.",
-      "Un profeta gli predisse la divisione del regno."
+      "Era figlio di Nebat, della tribù di Efraim.",
+      "Fu il primo re del regno delle dieci tribù.",
+      "Lavorò come funzionario sotto Salomone.",
+      "Fece costruire due vitelli d'oro.",
+      "Regnò su Israele per 22 anni."
     ],
-    "fonte": "1 Re 11–14"
+    "fonte": "Bibbia TNM, 1 Re 11-14; Perspicacia vol. 1: Geroboamo"
   },
   {
     "name": "Roboamo",
     "alignment": "negative",
     "clues": [
-      "Rispose con durezza agli israeliti che chiedevano sollievo.",
-      "Perse dieci tribù d'Israele.",
-      "Fu il primo re di Giuda dopo la divisione.",
-      "Era figlio di Salomone.",
-      "Regnò su Gerusalemme."
+      "Il suo nome significa «allarga il popolo».",
+      "Era figlio di Salomone e di Naama, ammonita.",
+      "Salì al trono a 41 anni.",
+      "Rispose con durezza al popolo e perse le dieci tribù.",
+      "Fu l'ultimo re della monarchia unita."
     ],
-    "fonte": "1 Re 12"
+    "fonte": "Bibbia TNM, 1 Re 12-14; Perspicacia vol. 2: Roboamo"
   },
   {
     "name": "Elia",
     "alignment": "positive",
     "clues": [
-      "Chiuse il cielo per tre anni e mezzo.",
+      "Il suo nome significa «il mio Dio è Geova».",
+      "Era profeta di Tisbe, in Galaad.",
+      "Annunciò una siccità ad Acab.",
       "Sfidò i profeti di Baal sul monte Carmelo.",
-      "Fu portato in cielo su un carro di fuoco.",
-      "Fu sfamato da corvi al torrente Cherit.",
-      "Era profeta del Signore."
+      "Fu portato in cielo con un carro di fuoco."
     ],
-    "fonte": "1 Re 17–19; 2 Re 2"
+    "fonte": "Bibbia TNM, 1 Re 17-19; 2 Re 2; Perspicacia vol. 1: Elia"
   },
   {
     "name": "Eliseo",
     "alignment": "positive",
     "clues": [
-      "Raccolse il mantello del maestro dopo la sua partenza.",
-      "Divise le acque del Giordano con il mantello.",
-      "Guarì Naaman dalla lebbra.",
-      "Moltiplicò l'olio di una vedova.",
-      "Era discepolo di Elia."
+      "Il suo nome significa «Dio è salvezza».",
+      "Era figlio di Safat, di Abel-Meola.",
+      "Stava arando con dodici paia di buoi quando Elia gli gettò il mantello.",
+      "Chiese di ricevere una doppia parte dello spirito di Elia.",
+      "Risuscitò il figlio della donna di Sunem."
     ],
-    "fonte": "2 Re 2–13"
+    "fonte": "Bibbia TNM, 1 Re 19; 2 Re 2-13; Perspicacia vol. 1: Eliseo"
   },
   {
     "name": "Geremia",
     "alignment": "positive",
     "clues": [
-      "Fu gettato in una cisterna fangosa.",
-      "Dettò il suo libro al segretario Baruc.",
-      "Predisse settant'anni di esilio.",
-      "Pianse sulla distruzione di Gerusalemme.",
-      "Era un profeta di Anatot."
+      "Il suo nome forse significa «Geova esalta».",
+      "Fu profeta mentre Gerusalemme veniva distrutta.",
+      "Fu chiamato da Dio ancora giovane.",
+      "Fu gettato in una cisterna dai principi di Giuda.",
+      "Predisse 70 anni di esilio a Babilonia."
     ],
-    "fonte": "Geremia"
+    "fonte": "Bibbia TNM, Geremia 1; 36-38; Perspicacia vol. 1: Geremia"
   },
   {
     "name": "Baruc",
     "alignment": "comparsa",
     "clues": [
-      "Scrisse sotto dettatura del profeta.",
-      "Lesse un rotolo nel tempio.",
-      "Fu nascosto insieme al profeta da un re.",
       "Il suo nome significa «benedetto».",
-      "Era figlio di Neria."
+      "Era scriba e segretario di Geremia.",
+      "Scrisse sotto dettatura il messaggio di Geremia.",
+      "Lesse il rotolo al popolo nel tempio.",
+      "Era figlio di Neria e fratello di Seraia."
     ],
-    "fonte": "Geremia 32; 36"
+    "fonte": "Bibbia TNM, Geremia 32; 36; 45; Perspicacia vol. 1: Baruc"
   },
   {
     "name": "Ebed-Melec",
     "alignment": "positive",
     "clues": [
-      "Un etiope che salvò il profeta dalla cisterna.",
-      "Fu ricompensato dal Signore con la vita.",
-      "Era servitore del re Sedechia.",
-      "Tirò su il profeta con delle corde.",
-      "Era un eunuco di corte."
+      "Il suo nome significa «servitore del re».",
+      "Era un eunuco etiope della casa del re Sedechia.",
+      "Protestò presso il re per la sorte di Geremia.",
+      "Tirò fuori il profeta dalla cisterna con delle corde.",
+      "Ricevette la promessa che sarebbe stato protetto."
     ],
-    "fonte": "Geremia 38–39"
+    "fonte": "Bibbia TNM, Geremia 38:7-13; 39:15-18"
   },
   {
     "name": "Ismaele figlio di Netania",
     "alignment": "negative",
     "clues": [
-      "Uccise il governatore che Babilonia aveva nominato.",
-      "Fu sconfitto dal capitano Giovanni.",
-      "Era un discendente della casa reale.",
-      "Ingannò i commensali a Mispa.",
-      "Era figlio di Netania."
+      "Il suo nome significa «Dio ode».",
+      "Era di stirpe reale.",
+      "Uccise il governatore Gedalia a Mizpa.",
+      "Massacrò altri uomini che andavano al tempio.",
+      "Fu sconfitto da Giovanni, figlio di Carea."
     ],
-    "fonte": "Geremia 40–41"
+    "fonte": "Bibbia TNM, Geremia 40:13 – 41:15; Perspicacia vol. 1: Ismaele"
   },
   {
     "name": "Sedechia",
     "alignment": "negative",
     "clues": [
-      "Vide i suoi figli uccisi davanti ai suoi occhi.",
-      "Fu accecato e portato a Babilonia in catene.",
+      "Il suo nome significa «Geova è giustizia».",
       "Fu l'ultimo re di Giuda.",
-      "Si ribellò a Nabucodonosor.",
-      "Era figlio di Giosia."
+      "Fu messo sul trono da Nabucodonosor.",
+      "Si ribellò a Babilonia.",
+      "Gli furono accecati gli occhi e fu portato a Babilonia."
     ],
-    "fonte": "2 Re 24–25"
+    "fonte": "Bibbia TNM, 2 Re 24-25; Geremia 39; Perspicacia vol. 2: Sedechia"
   },
   {
-    "name": "Gioacim",
+    "name": "Ioiachim",
     "alignment": "negative",
     "clues": [
-      "Bruciò il rotolo di Geremia a pezzi.",
-      "Fu messo in catene dal re di Babilonia.",
-      "Era re di Giuda.",
-      "Fu fratello di Ioiachin.",
-      "Regnò a Gerusalemme ai tempi di Geremia."
+      "Il suo nome significa «forse, Geova innalza».",
+      "Era figlio di Giosia e di Zebida.",
+      "Il suo nome originario era Eliachim.",
+      "Regnò su Giuda per circa 11 anni, dal 628 al 618 a.E.V.",
+      "Il suo malgoverno fu segnato da ingiustizie e assassinii."
     ],
-    "fonte": "Geremia 36; 2 Re 23–24"
+    "fonte": "Perspicacia vol. 2: Ioiachim; Bibbia TNM, 2 Re 23:34-36; 2 Cronache 36:5-8"
   },
   {
     "name": "Ezechiele",
     "alignment": "positive",
     "clues": [
-      "Vide una visione di ruote dentro ruote.",
-      "Mangiò un rotolo scritto dentro e fuori.",
-      "Fu prigioniero a Babilonia sul fiume Chebar.",
-      "Vide la gloria di Dio lasciare il tempio.",
-      "Era un sacerdote."
+      "Il suo nome significa «Dio rafforza».",
+      "Era figlio del sacerdote Buzi.",
+      "Fu portato a Babilonia nel 617 a.E.V., insieme al re Ioiachin.",
+      "Ebbe le prime visioni di Dio presso il fiume Chebar.",
+      "Profetizzò agli esuli ebrei."
     ],
-    "fonte": "Ezechiele 1–3"
+    "fonte": "Perspicacia vol. 1: Ezechiele; Bibbia TNM, Ezechiele 1-3"
   },
   {
     "name": "Giona",
     "alignment": "positive",
     "clues": [
-      "Fu inghiottito da un grande pesce.",
-      "Non voleva annunciare la distruzione di Ninive.",
-      "Si lamentò per la pianta di ricino che seccò.",
-      "Fu mandato a Ninive.",
-      "Era profeta del nord."
+      "Il suo nome significa «colomba».",
+      "Era figlio di Amittai.",
+      "Era originario di Gat-Hefer, nel territorio di Zabulon.",
+      "Fuggì a Tarsis invece di andare a Ninive.",
+      "Fu gettato in mare e inghiottito da un grosso pesce."
     ],
-    "fonte": "Giona"
+    "fonte": "Bibbia TNM, Giona 1-4; 2 Re 14:25; Perspicacia vol. 1: Giona"
   },
   {
     "name": "Giacobbe",
     "alignment": "positive",
     "clues": [
-      "Lottò tutta la notte con un essere misterioso al guado dello Iabbok.",
-      "Ricevette il nome di Israele.",
-      "Comprò la primogenitura per un piatto di lenticchie.",
-      "Fu ingannato da Labano con la sposa sbagliata.",
-      "Era figlio di Isacco e Rebecca."
+      "Era figlio di Isacco e Rebecca.",
+      "Comprò la primogenitura da Esaù per un piatto di lenticchie.",
+      "Servì sette anni per avere Rachele e poi altri sette.",
+      "Lottò con un angelo e ricevette il nome Israele.",
+      "Diede origine alle dodici tribù d'Israele."
     ],
-    "fonte": "Genesi 25–35"
+    "fonte": "Bibbia TNM, Genesi 25-35; Perspicacia vol. 1: Giacobbe"
   },
   {
     "name": "Esaù",
     "alignment": "comparsa",
     "clues": [
-      "Vendette la primogenitura per un piatto di lenticchie.",
-      "Era un cacciatore abile e peloso.",
-      "Il padre Isacco gli voleva dare la benedizione.",
-      "Perse la benedizione a favore del fratello.",
-      "Era figlio di Isacco."
+      "Il suo nome significa «peloso».",
+      "Era primogenito di Isacco e Rebecca.",
+      "Era fratello gemello di Giacobbe.",
+      "Vendette la primogenitura per della minestra di lenticchie rosse.",
+      "Fu padre degli edomiti."
     ],
-    "fonte": "Genesi 25–27"
+    "fonte": "Bibbia TNM, Genesi 25-27; 36; Perspicacia vol. 1: Esaù"
   },
   {
     "name": "Isacco",
     "alignment": "positive",
     "clues": [
-      "Rischiò il sacrificio sul monte Moria.",
-      "Fu benedetto da suo padre per ingannare il fratello.",
-      "Sposò Rebecca.",
-      "Scavò pozzi nella terra di Gerar.",
-      "Era figlio di Abramo e Sara."
+      "Il suo nome significa «risata».",
+      "Era l'unico figlio di Abraamo e Sara.",
+      "Stava per essere sacrificato sul monte Moria.",
+      "Sposò Rebecca dopo essere stato scelto da Eliezer.",
+      "Morì all'età di 180 anni."
     ],
-    "fonte": "Genesi 21–27"
+    "fonte": "Perspicacia vol. 1: Isacco; Bibbia TNM, Genesi 21-27"
   },
   {
     "name": "Rebecca",
     "alignment": "positive",
     "clues": [
-      "Diede da bere al servo di Abramo e ai suoi cammelli.",
-      "Scelse di partire subito per sposare Isacco.",
-      "Aiutò il figlio minore a ottenere la benedizione.",
-      "Era figlia di Betuele.",
-      "Era moglie di Isacco."
+      "Il suo nome forse significa «vacca».",
+      "Era figlia di Betuel, pronipote di Abraamo.",
+      "Aveva un fratello di nome Labano.",
+      "Diede da bere al servitore e ai suoi cammelli al pozzo.",
+      "Fu la moglie di Isacco e madre di gemelli."
     ],
-    "fonte": "Genesi 24–27"
+    "fonte": "Perspicacia vol. 2: Rebecca; Bibbia TNM, Genesi 24"
   },
   {
     "name": "Lia",
     "alignment": "positive",
     "clues": [
-      "Fu data in sposa a Giacobbe con l'inganno.",
-      "Ebbe molti figli, tra cui Giuda.",
-      "Era la sorella maggiore di Rachele.",
+      "Era figlia maggiore di Labano.",
+      "Era la moglie meno amata di Giacobbe.",
       "Aveva gli occhi delicati.",
-      "Era figlia di Labano."
+      "Diede a Giacobbe sei figli maschi.",
+      "Il suo nome forse significa «stanca»."
     ],
-    "fonte": "Genesi 29–30"
+    "fonte": "Bibbia TNM, Genesi 29-30; Perspicacia vol. 2: Lia"
   },
   {
     "name": "Rachele",
     "alignment": "positive",
     "clues": [
-      "Nascose gli idoli di suo padre sotto la sella di un cammello.",
-      "Morì dando alla luce il suo secondo figlio.",
-      "Fu la moglie amata da Giacobbe.",
-      "Era la sorella minore di Lia.",
-      "Era figlia di Labano."
+      "Il suo nome significa «pecora».",
+      "Era figlia di Labano e sorella di Lia.",
+      "Era la moglie prediletta di Giacobbe.",
+      "Era bella di forme e bella di viso.",
+      "Morì di parto dando alla luce Beniamino."
     ],
-    "fonte": "Genesi 29–35"
+    "fonte": "Perspicacia vol. 2: Rachele; Bibbia TNM, Genesi 29-35"
   },
   {
     "name": "Ruben",
     "alignment": "comparsa",
     "clues": [
-      "Tentò di salvare Giuseppe dalla morte.",
-      "Perse la primogenitura per un fatto con la concubina del padre.",
-      "Era il primogenito di Giacobbe.",
-      "Era figlio di Lia.",
-      "Il suo nome ricorre tra le tribù d'Israele."
+      "Il suo nome significa «Vedi, un figlio!».",
+      "Era il primogenito dei dodici figli di Giacobbe.",
+      "Sua madre era Lia.",
+      "Cercò di salvare Giuseppe dai fratelli.",
+      "Perse il diritto di primogenitura per un fatto grave con la concubina del padre."
     ],
-    "fonte": "Genesi 29; 35; 37"
+    "fonte": "Perspicacia vol. 2: Ruben; Bibbia TNM, Genesi 29:32; 35:22; 37:21-22"
   },
   {
     "name": "Simeone",
     "alignment": "comparsa",
     "clues": [
-      "Fu tenuto prigioniero in Egitto come garanzia.",
-      "Partecipò con Levi alla vendetta contro Sichem.",
-      "Era il secondo figlio di Giacobbe.",
-      "Era figlio di Lia.",
-      "Il suo nome compare tra le dodici tribù."
+      "Il suo nome significa «udire; ascoltare».",
+      "Era il secondo figlio di Giacobbe e Lia.",
+      "Con Levi vendicò la violenza fatta a Dina.",
+      "Fu trattenuto in Egitto come garanzia.",
+      "Diede origine alla tribù di Simeone."
     ],
-    "fonte": "Genesi 29; 34; 42"
+    "fonte": "Perspicacia vol. 2: Simeone; Bibbia TNM, Genesi 29:33; 34:25-31"
   },
   {
     "name": "Levi",
     "alignment": "comparsa",
     "clues": [
-      "Dalla sua tribù sarebbero usciti i sacerdoti.",
-      "Partecipò alla vendetta contro Sichem.",
-      "Era il terzo figlio di Giacobbe.",
-      "Era figlio di Lia.",
-      "Non ricevette terra come le altre tribù."
+      "Era il terzo figlio di Giacobbe e Lia.",
+      "Il suo nome significa «unito».",
+      "Dalla sua discendenza vennero i leviti.",
+      "La sua tribù non ricevette terra in eredità.",
+      "Da lui discese la famiglia di Mosè e Aaronne."
     ],
-    "fonte": "Genesi 29; 34; Numeri 18"
+    "fonte": "Glossario nwtstg: Levi; Bibbia TNM, Genesi 29:34; Numeri 3"
   },
   {
     "name": "Giuda",
     "alignment": "positive",
     "clues": [
-      "Propose di vendere il fratello invece di ucciderlo.",
-      "Si offrì come schiavo al posto del figlio minore.",
-      "Dalla sua discendenza sarebbe nato il re Davide.",
-      "Era il quarto figlio di Giacobbe.",
-      "Era figlio di Lia."
+      "Era il quarto figlio di Giacobbe e Lia.",
+      "Propose di vendere Giuseppe invece di ucciderlo.",
+      "Si offrì di restare schiavo al posto di Beniamino.",
+      "Nella profezia di Giacobbe ricevette il comando sui fratelli.",
+      "Da lui discese Gesù."
     ],
-    "fonte": "Genesi 29; 37; 44; 49"
+    "fonte": "Glossario nwtstg: Giuda; Bibbia TNM, Genesi 29:35; 49:8-10"
   },
   {
     "name": "Beniamino",
     "alignment": "positive",
     "clues": [
-      "Fu l'ultimo figlio di Giacobbe.",
-      "Ricevette una coppa d'argento nel sacco.",
-      "Sua madre morì dandolo alla luce.",
-      "Era figlio di Rachele.",
-      "La sua tribù produsse il primo re d'Israele."
+      "Il suo nome significa «figlio della mano destra».",
+      "Era il dodicesimo figlio di Giacobbe.",
+      "Era fratello di Giuseppe, figlio di Rachele.",
+      "Nacque nel paese di Canaan.",
+      "Fu trattenuto in Egitto da Giuseppe nella coppa."
     ],
-    "fonte": "Genesi 35; 42–44"
+    "fonte": "Perspicacia vol. 1: Beniamino; Bibbia TNM, Genesi 35:16-18; 43-44"
   },
   {
     "name": "Potifar",
     "alignment": "negative",
     "clues": [
-      "Comprò uno schiavo ebreo in Egitto.",
-      "Era capitano delle guardie del faraone.",
-      "Credette alle false accuse della moglie.",
-      "Mise in prigione Giuseppe.",
-      "Era un ufficiale egiziano."
+      "Il suo nome è forma abbreviata di Potifera.",
+      "Era un funzionario egiziano.",
+      "Era capo della guardia del corpo del faraone.",
+      "Acquistò Giuseppe dai madianiti.",
+      "Mise Giuseppe a capo di tutta la sua casa."
     ],
-    "fonte": "Genesi 39"
+    "fonte": "Perspicacia vol. 2: Potifar; Bibbia TNM, Genesi 37:36; 39"
   },
   {
-    "name": "Aronne",
+    "name": "Aaronne",
     "alignment": "positive",
     "clues": [
+      "Era figlio di Amram e Iochebed, della tribù di Levi.",
+      "Era fratello maggiore di Mosè.",
+      "Parlò al faraone per conto di Mosè.",
       "Fece il vitello d'oro durante l'assenza di Mosè.",
-      "Era il portavoce di Mosè davanti al faraone.",
-      "Il suo bastone fiorì.",
-      "Fu il primo sommo sacerdote d'Israele.",
-      "Era fratello di Mosè."
+      "Fu primo sommo sacerdote d'Israele."
     ],
-    "fonte": "Esodo 4; 32; Numeri 17"
+    "fonte": "Perspicacia vol. 1: Aaronne; Bibbia TNM, Esodo 4-40"
   },
   {
     "name": "Miriam",
     "alignment": "positive",
     "clues": [
-      "Cantò un canto di vittoria con il tamburello.",
-      "Seguì la cesta del neonato sul Nilo.",
-      "Fu punita con la lebbra per aver parlato contro Mosè.",
-      "Era profetessa.",
-      "Era sorella di Mosè e Aronne."
+      "Il suo nome forse significa «ribelle».",
+      "Era sorella maggiore di Mosè e di Aaronne.",
+      "Vigilò sul piccolo Mosè deposto nel Nilo.",
+      "Guidò le donne in un canto dopo il Mar Rosso.",
+      "Fu colpita dalla lebbra per aver parlato contro Mosè."
     ],
-    "fonte": "Esodo 2; 15; Numeri 12"
+    "fonte": "Perspicacia vol. 2: Miriam; Bibbia TNM, Esodo 2:4; 15:20-21; Numeri 12"
   },
   {
     "name": "Rut",
     "alignment": "positive",
     "clues": [
-      "Raccolse spighe nei campi di Boaz.",
-      "Rimase con la suocera anche dopo la morte del marito.",
-      "Il suo nome significa «amica».",
-      "Era moabita.",
-      "Diventò bisnonna del re Davide."
+      "Era una donna moabita.",
+      "Sposò Malon, figlio di Naomi.",
+      "Seguì Naomi a Betleem dopo la morte del marito.",
+      "Raccolse spighe nel campo di Boaz.",
+      "Divenne l'antenata di Davide e di Gesù."
     ],
-    "fonte": "Libro di Rut"
+    "fonte": "Perspicacia vol. 2: Rut; Bibbia TNM, Rut 1-4"
   },
   {
-    "name": "Noemi",
+    "name": "Naomi",
     "alignment": "comparsa",
     "clues": [
-      "Cambiò il suo nome in Mara perché amara.",
-      "Tornò a Betlemme dal paese di Moab.",
-      "Consigliò alla nuora di cercare un marito nei campi di Boaz.",
-      "Era suocera di Rut.",
-      "Aveva perso il marito e i figli."
+      "Era una donna di Betleem di Giuda.",
+      "Si trasferì in Moab con il marito Elimelec.",
+      "Perse marito e figli in Moab.",
+      "Disse di chiamarsi Mara perché Dio l'aveva resa amara.",
+      "Tornò a Betleem con la nuora Rut."
     ],
-    "fonte": "Libro di Rut"
+    "fonte": "Perspicacia vol. 2: Naomi; Bibbia TNM, Rut 1-4"
   },
   {
     "name": "Boaz",
     "alignment": "positive",
     "clues": [
-      "Lasciò cadere spighe per la moabita.",
-      "Fu un parente con diritto di riscatto.",
-      "Benedisse i mietitori con il nome del Signore.",
-      "Sposò Rut.",
-      "Era un uomo ricco di Betlemme."
+      "Il suo nome forse significa «in forza».",
+      "Era un ricco proprietario terriero di Betleem.",
+      "Era figlio di Salma e di Raab.",
+      "Fu parente stretto di Naomi.",
+      "Sposò Rut ed ebbe Obed, nonno di Davide."
     ],
-    "fonte": "Libro di Rut"
+    "fonte": "Perspicacia vol. 1: Boaz; Bibbia TNM, Rut 2-4; Matteo 1:5"
   },
   {
     "name": "Giovanni Battista",
     "alignment": "positive",
     "clues": [
-      "Mangiava locuste e miele selvatico nel deserto.",
-      "Battezzava nel fiume Giordano.",
-      "Indicò Gesù come l'Agnello di Dio.",
-      "Fu decapitato in prigione.",
-      "Era il figlio di Zaccaria ed Elisabetta."
+      "Suo padre era il sacerdote Zaccaria.",
+      "Sua madre era Elisabetta, parente di Maria.",
+      "Predicava nel deserto di Giudea.",
+      "Battezzava nel Giordano.",
+      "Fu decapitato in prigione per ordine di Erode Antipa."
     ],
-    "fonte": "Vangeli"
+    "fonte": "Bibbia TNM, Luca 1:5-25, 57-66; Marco 1:4-9; Matteo 14:3-12"
   },
   {
     "name": "Pietro",
     "alignment": "positive",
     "clues": [
-      "Camminò sulle acque e cominciò ad affondare.",
-      "Rinnegò il maestro tre volte prima del canto del gallo.",
-      "Fu chiamato roccia.",
-      "Pescava sul lago di Galilea con il fratello.",
-      "Il suo nome era Simone."
+      "Il suo nome significa «frammento di roccia».",
+      "Il suo nome ebraico era Simone.",
+      "Era pescatore con il fratello Andrea.",
+      "Rinnegò Gesù tre volte.",
+      "Parlò alla folla il giorno di Pentecoste."
     ],
-    "fonte": "Vangeli; Atti"
+    "fonte": "Perspicacia vol. 2: Pietro; Bibbia TNM, Matteo 16:18; Atti 2"
   },
   {
     "name": "Giacomo il Maggiore",
     "alignment": "positive",
     "clues": [
-      "Fu ucciso di spada da Erode Agrippa.",
-      "Era figlio di Zebedeo.",
-      "Con il fratello fu chiamato «figli del tuono».",
-      "Pescava sul lago di Galilea.",
-      "Era uno dei primi apostoli."
+      "Era figlio di Zebedeo e fratello di Giovanni.",
+      "Era pescatore sul mar di Galilea.",
+      "Faceva parte dei tre apostoli più vicini a Gesù.",
+      "Fu presente alla trasfigurazione.",
+      "Fu messo a morte con la spada da Erode Agrippa."
     ],
-    "fonte": "Atti 12"
+    "fonte": "Bibbia TNM, Marco 1:19; 5:37; Atti 12:1-2"
   },
   {
     "name": "Giuda Iscariota",
     "alignment": "negative",
     "clues": [
-      "Ricevette trenta monete d'argento.",
-      "Si pentì e restituì il denaro.",
-      "Impiccò se stesso.",
-      "Era il tesoriere del gruppo.",
-      "Tradì il maestro con un bacio."
+      "Era figlio di Simone Iscariota.",
+      "Era il tesoriere del gruppo degli apostoli.",
+      "Rubava dalla cassa comune.",
+      "Tradì Gesù per denaro.",
+      "Il suo posto fu preso da Mattia."
     ],
-    "fonte": "Vangeli; Atti 1"
+    "fonte": "Bibbia TNM, Giovanni 6:71; 12:4-6; Atti 1:16-20"
   },
   {
     "name": "Tommaso",
     "alignment": "comparsa",
     "clues": [
-      "Chiese di mettere le dita nei fori dei chiodi.",
-      "Dichiarò: «Mio Signore e mio Dio».",
-      "Era chiamato Didimo, cioè gemello.",
-      "Fu un discepolo dubbioso dopo la risurrezione.",
-      "Era uno dei dodici."
+      "Il suo nome significa «gemello».",
+      "Era chiamato anche Didimo.",
+      "Disse: «Andiamo anche noi a morire con lui».",
+      "Dichiarò: «Se non vedo non crederò».",
+      "Dopo aver visto Gesù esclamò: «Mio Signore e mio Dio!»."
     ],
-    "fonte": "Giovanni 11; 20"
+    "fonte": "Bibbia TNM, Giovanni 11:16; 20:24-29"
   },
   {
     "name": "Lazzaro",
     "alignment": "positive",
     "clues": [
-      "Fu richiamato in vita dopo quattro giorni nel sepolcro.",
+      "Il suo nome significa «Dio ha aiutato».",
       "Era fratello di Marta e Maria.",
-      "Abitava a Betania.",
-      "Era amico di Gesù.",
-      "Uscì dal sepolcro ancora avvolto nelle bende."
+      "Abitava a Betania, vicino a Gerusalemme.",
+      "Fu risuscitato da Gesù dopo quattro giorni di sepoltura.",
+      "Gesù pianse prima di risuscitarlo."
     ],
-    "fonte": "Giovanni 11–12"
+    "fonte": "Bibbia TNM, Giovanni 11:1-44"
   },
   {
     "name": "Marta",
     "alignment": "positive",
     "clues": [
-      "Si lamentava perché la sorella non l'aiutava.",
-      "Era preoccupata per molte cose.",
-      "Disse: «Io credo che tu sei il Cristo».",
-      "Era sorella di Lazzaro.",
-      "Abitava a Betania."
+      "Era sorella di Lazzaro e di Maria.",
+      "Abitava a Betania.",
+      "Era molto occupata a servire gli ospiti.",
+      "Gesù la rimproverò per la sua eccessiva preoccupazione.",
+      "Dichiarò: «Io credo che tu sei il Cristo»."
     ],
-    "fonte": "Luca 10; Giovanni 11"
+    "fonte": "Bibbia TNM, Luca 10:38-42; Giovanni 11:1-27"
   },
   {
-    "name": "Maddalena",
+    "name": "Maria Maddalena",
     "alignment": "positive",
     "clues": [
-      "Da lei erano usciti sette demòni.",
-      "Fu la prima a vedere il Risorto.",
-      "Seguì Gesù fino alla croce.",
-      "Era di Magdala.",
-      "Andò al sepolcro al mattino presto."
+      "Era chiamata «la Maddalena», dal villaggio di Magdala.",
+      "Gesù le aveva scacciato sette demòni.",
+      "Seguiva Gesù e lo sosteneva con i suoi beni.",
+      "Era presente alla sua esecuzione.",
+      "Fu la prima a vedere Gesù dopo la risurrezione."
     ],
-    "fonte": "Luca 8; Giovanni 20"
+    "fonte": "Bibbia TNM, Luca 8:2; Giovanni 20:1-18"
   },
   {
     "name": "Nicodemo",
     "alignment": "positive",
     "clues": [
-      "Andò di notte a parlare con Gesù.",
-      "Portò una mistura di mirra e aloe per la sepoltura.",
-      "Era un fariseo.",
-      "Era un maestro d'Israele.",
-      "Difese Gesù davanti al Sinedrio."
+      "Il suo nome significa «conquistatore del popolo».",
+      "Era fariseo e membro del Sinedrio.",
+      "Andò di notte da Gesù.",
+      "Sentì dire da Gesù che bisognava nascere di nuovo.",
+      "Portò mirra e aloe per la sepoltura di Gesù."
     ],
-    "fonte": "Giovanni 3; 7; 19"
+    "fonte": "Bibbia TNM, Giovanni 3:1-21; 7:50-51; 19:39"
   },
   {
     "name": "Stefano",
     "alignment": "positive",
     "clues": [
-      "Morì lapidato con una preghiera per i nemici.",
-      "Vide il cielo aperto e il Figlio dell'uomo.",
-      "Era uno dei sette diaconi.",
-      "Il giovane Saulo custodiva i mantelli dei lapidatori.",
-      "Era pieno di Spirito Santo."
+      "Il suo nome significa «corona».",
+      "Fu uno dei sette uomini scelti per assistere le vedove.",
+      "Era pieno di fede e di spirito santo.",
+      "Pronunciò un lungo discorso davanti al Sinedrio.",
+      "Fu il primo martire cristiano, lapidato."
     ],
-    "fonte": "Atti 6–7"
+    "fonte": "Bibbia TNM, Atti 6:1-8:2"
   },
   {
     "name": "Filippo",
     "alignment": "comparsa",
     "clues": [
-      "Battezzò un funzionario etiope sulla strada di Gaza.",
+      "Il suo nome significa «amante dei cavalli».",
+      "Era dello stesso villaggio di Pietro e Andrea, Betsaida.",
+      "Gesù gli disse: «Seguimi».",
       "Portò Natanaele da Gesù.",
-      "Era di Betsaida.",
-      "Chiese: «Mostraci il Padre».",
-      "Era uno dei dodici apostoli."
+      "Chiese a Gesù: «Mostraci il Padre»."
     ],
-    "fonte": "Giovanni 1; 14; Atti 8"
+    "fonte": "Bibbia TNM, Giovanni 1:43-48; 14:8-9; Marco 3:18"
   },
   {
     "name": "Barnaba",
     "alignment": "positive",
     "clues": [
+      "Il suo nome significa «figlio di conforto».",
+      "Era un levita nativo di Cipro.",
       "Vendette un campo e ne portò il ricavato agli apostoli.",
-      "Presentò Saulo agli apostoli.",
-      "Il suo nome significa «figlio dell'esortazione».",
-      "Era di Cipro.",
-      "Accompagnò Paolo nel primo viaggio."
+      "Presentò Saulo agli apostoli a Gerusalemme.",
+      "Accompagnò Paolo nel primo viaggio missionario."
     ],
-    "fonte": "Atti 4; 9; 13–15"
+    "fonte": "Bibbia TNM, Atti 4:36-37; 9:27; 11:22-30; 15:36-40"
   },
   {
     "name": "Timoteo",
     "alignment": "positive",
     "clues": [
-      "Fu circonciso per non dare scandalo ai giudei.",
-      "Aveva una madre e una nonna credenti.",
-      "Paolo lo chiamava suo figlio nella fede.",
-      "Era di Listra.",
-      "Ricevette due lettere dall'apostolo."
+      "Il suo nome significa «uno che onora Dio».",
+      "Era figlio di una ebrea, Eunice, e di un padre greco.",
+      "Fin da piccolo conosceva gli scritti sacri.",
+      "Fu circonciso da Paolo.",
+      "Ricevette due lettere da Paolo."
     ],
-    "fonte": "Atti 16; 1–2 Timoteo"
+    "fonte": "Bibbia TNM, Atti 16:1-3; 2 Timoteo 1:5; 3:14-15"
   },
   {
-    "name": "Priscilla",
+    "name": "Prisca",
     "alignment": "positive",
     "clues": [
-      "Insieme al marito istruì Apollo sulla via di Dio.",
-      "Lavorava con il marito nel fabbricare tende.",
-      "Furono cacciati da Roma dall'imperatore Claudio.",
+      "Il suo nome significa «vecchia».",
       "Era moglie di Aquila.",
-      "Ospitò una comunità nella sua casa."
+      "Ospitava la congregazione nella sua casa.",
+      "Insieme al marito spiegò a Apollo la via di Dio più accuratamente.",
+      "Paolo la chiamava collaboratrice in Cristo Gesù."
     ],
-    "fonte": "Atti 18; Romani 16"
+    "fonte": "Bibbia TNM, Atti 18:2, 18, 26; Romani 16:3; Perspicacia vol. 2: Prisca"
   },
   {
     "name": "Giacomo il Minore",
     "alignment": "comparsa",
     "clues": [
-      "Fu leader della comunità di Gerusalemme.",
-      "Era chiamato «fratello del Signore».",
-      "Scrisse una lettera sulla fede e le opere.",
       "Era figlio di Alfeo.",
-      "Fu uno dei dodici apostoli."
+      "Era uno dei dodici apostoli.",
+      "Parlò al concilio di Gerusalemme.",
+      "Fu chiamato «il minore» per distinguerlo dall'altro Giacomo.",
+      "Scrisse una lettera che porta il suo nome."
     ],
-    "fonte": "Atti 15; Giacomo"
+    "fonte": "Bibbia TNM, Marco 3:18; Atti 15:13-21; Galati 1:19"
   },
   {
     "name": "Sara",
     "alignment": "positive",
     "clues": [
-      "Rise quando udì la promessa di un figlio a novant'anni.",
-      "Diede la sua serva ad Abramo per avere un figlio.",
       "Il suo nome significa «principessa».",
-      "Fu sposa di Abramo.",
-      "Morì a centoventisette anni."
+      "Prima si chiamava Sarai.",
+      "Era sorellastra e moglie di Abraamo.",
+      "Rimase sterile fino a un'età avanzata.",
+      "Rise quando udì la promessa di un figlio."
     ],
-    "fonte": "Genesi 11–23"
+    "fonte": "Perspicacia vol. 2: Sara; Bibbia TNM, Genesi 11-21"
   },
   {
     "name": "Agar",
     "alignment": "comparsa",
     "clues": [
-      "Un angelo la consolò nel deserto presso una fonte.",
-      "Chiamò il Signore «Dio che mi vede».",
-      "Fu scacciata dalla casa di Abramo con il figlio.",
-      "Era la serva egiziana di Sara.",
-      "Diede ad Abramo il figlio Ismaele."
+      "Era una schiava egiziana di Sara.",
+      "Divenne concubina di Abraamo.",
+      "Diede a Abraamo il figlio Ismaele.",
+      "Fuggì nel deserto per l'ostilità di Sara.",
+      "Un angelo le parlò presso una fonte d'acqua."
     ],
-    "fonte": "Genesi 16; 21"
+    "fonte": "Bibbia TNM, Genesi 16; 21:8-21; Perspicacia vol. 1: Agar"
   },
   {
     "name": "Gioele",
     "alignment": "positive",
     "clues": [
-      "Profetizzò una grande invasione di cavallette.",
-      "Annunciò che il Signore avrebbe effuso il suo Spirito su ogni uomo.",
-      "Era figlio di Petuel.",
-      "Il suo libro è tra i dodici profeti minori.",
-      "Parlò del giorno del Signore come un giorno di tenebre."
+      "Il suo nome significa «Geova è Dio».",
+      "Fu profeta di Giuda.",
+      "Descrisse una devastante invasione di cavallette.",
+      "Scrisse: «Effonderò il mio spirito su ogni sorta di carne».",
+      "Pietro citò le sue parole il giorno di Pentecoste."
     ],
-    "fonte": "Gioele"
+    "fonte": "Bibbia TNM, Gioele 1-3; Atti 2:16-21; Perspicacia vol. 1: Gioele"
   },
   {
     "name": "Sofonia",
     "alignment": "positive",
     "clues": [
-      "Il suo nome significa «il Signore ha nascosto».",
-      "Predisse il giorno del Signore contro Gerusalemme.",
-      "Era figlio di Cusi.",
-      "Il suo libro è tra i profeti minori.",
-      "Visse al tempo del re Giosia."
+      "Il suo nome significa «Geova ha nascosto».",
+      "Fu profeta di Giuda durante il regno di Giosia.",
+      "Profetizzò il «grande giorno di Geova».",
+      "Il suo libro è il nono dei profeti minori.",
+      "Era figlio di Cusi."
     ],
-    "fonte": "Sofonia 1"
+    "fonte": "Bibbia TNM, Sofonia 1:1; Perspicacia vol. 2: Sofonia"
   },
   {
     "name": "Nahum",
     "alignment": "positive",
     "clues": [
-      "Il suo libro annuncia la rovina di Ninive.",
       "Il suo nome significa «consolazione».",
       "Era originario di Elkosh.",
-      "Descrisse la città come «città di sangue».",
-      "Il suo libro è tra i profeti minori."
+      "Profetizzò la distruzione di Ninive.",
+      "Scrisse: «Guai alla città sanguinaria».",
+      "Il suo libro è il settimo dei profeti minori."
     ],
-    "fonte": "Nahum"
+    "fonte": "Bibbia TNM, Nahum 1:1; 3:1-7; Perspicacia vol. 2: Nahum"
   }
 ]

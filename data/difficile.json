@@ -3,840 +3,840 @@
     "name": "Abdia",
     "alignment": "positive",
     "clues": [
-      "Governa la casa di Acab, ma serve segretamente il Signore.",
-      "Nasconde cento profeti in due caverne, sottraendoli a Gezabele.",
-      "Porta Acab a incontrare il profeta Elia sul monte Carmelo.",
-      "Il suo libro annuncia la rovina di Edom per la violenza contro Giacobbe.",
-      "È il profeta del libro più breve dell'Antico Testamento."
+      "Il suo nome significa «servitore di Geova».",
+      "Era il maggiordomo di Acab.",
+      "Temeva Geova più di ogni cosa.",
+      "Nascose cento profeti in due caverne per salvarli da Izebel.",
+      "Fu incaricato da Acab di cercare acqua e foraggio durante la siccità."
     ],
-    "fonte": "1 Re 18; Abdia"
+    "fonte": "Perspicacia vol. 1: Abdia; Bibbia TNM, 1 Re 18:3-16"
   },
   {
     "name": "Iabin",
     "alignment": "negative",
     "clues": [
-      "Il suo esercito contava novecento carri di ferro.",
-      "Regnava ad Hazor, città del nord di Canaan.",
-      "Per vent'anni oppresse i figli d'Israele.",
-      "Il suo comandante fu ucciso da una donna con un chiodo della tenda.",
-      "Fu sconfitto da Barac sotto la guida di Debora."
+      "Era re di Hazor, nella parte settentrionale di Canaan.",
+      "Formò una coalizione contro Giosuè.",
+      "Opprimeva gli israeliti per vent'anni.",
+      "Il suo comandante era Sisera.",
+      "Fu sconfitto per opera di Barac e Debora."
     ],
-    "fonte": "Giudici 4"
+    "fonte": "Perspicacia vol. 1: Iabin; Bibbia TNM, Giosuè 11; Giudici 4"
   },
   {
     "name": "Sisera",
     "alignment": "negative",
     "clues": [
-      "Morì nella tenda di una donna che gli offrì latte.",
       "Era il comandante dell'esercito di Iabin.",
-      "Il suo esercito aveva novecento carri di ferro.",
-      "Fu sconfitto sul fiume Kison durante un temporale.",
-      "Il Cantico di Debora lo ricorda."
+      "Aveva 900 carri di ferro.",
+      "Abitava ad Aroset.",
+      "Fuggì durante la battaglia del monte Tabor.",
+      "Morì per mano di una donna mentre dormiva in una tenda."
     ],
-    "fonte": "Giudici 4–5"
+    "fonte": "Perspicacia vol. 2: Sisera; Bibbia TNM, Giudici 4-5"
   },
   {
-    "name": "Giael",
+    "name": "Iael",
     "alignment": "positive",
     "clues": [
-      "Il suo nome compare in un canto di vittoria.",
-      "Uccise il nemico d'Israele con un chiodo della tenda.",
-      "Invitò il nemico dentro la sua tenda.",
-      "Gli offrì latte e lo fece coricare.",
-      "È una donna, moglie di Eber il chenita."
+      "Il suo nome significa «capra di montagna».",
+      "Era moglie di Heber il chenita.",
+      "Accolse Sisera nella sua tenda.",
+      "Gli diede latte e lo fece coprire con un mantello.",
+      "Gli conficcò un piolo della tenda nella tempia."
     ],
-    "fonte": "Giudici 4–5"
+    "fonte": "Perspicacia vol. 1: Iael; Bibbia TNM, Giudici 4:17-22; 5:24-27"
   },
   {
     "name": "Eglon",
     "alignment": "negative",
     "clues": [
-      "Era un re di Moab dal corpo molto grasso.",
-      "Fu ucciso da un mancino nel suo palazzo estivo.",
-      "Oppresse Israele per diciotto anni.",
-      "Il giudice Ehud gli portò un tributo.",
-      "Il suo regno era oltre il Mar Morto."
+      "Il suo nome significa «vitello».",
+      "Era re di Moab.",
+      "Oppresse Israele per 18 anni.",
+      "Era un uomo molto grasso.",
+      "Fu ucciso da Ehud con un pugnale."
     ],
-    "fonte": "Giudici 3"
+    "fonte": "Bibbia TNM, Giudici 3:12-30; Perspicacia vol. 1: Eglon"
   },
   {
     "name": "Ehud",
     "alignment": "positive",
     "clues": [
-      "Era mancino e si fece un pugnale a doppio taglio.",
-      "Portò il tributo al re di Moab.",
-      "Uccise il re Eglon in una stanza fresca.",
-      "Fu giudice d'Israele dopo Otniel.",
-      "Suonò il corno per radunare gli israeliti."
+      "Era un giudice della tribù di Beniamino.",
+      "Era mancino.",
+      "Portava di nascosto un pugnale di un cubito sotto la veste destra.",
+      "Consegnò il tributo a Eglon, re di Moab.",
+      "Liberò Israele dal dominio di Moab."
     ],
-    "fonte": "Giudici 3"
+    "fonte": "Bibbia TNM, Giudici 3:12-30; Perspicacia vol. 1: Ehud"
   },
   {
     "name": "Abimelec (figlio di Gedeone)",
     "alignment": "negative",
     "clues": [
-      "Uccise settanta dei suoi fratelli su una stessa pietra.",
-      "Si fece re a Sichem con l'aiuto dei parenti di sua madre.",
-      "Fu colpito alla testa da una macina tirata da una donna.",
-      "Era figlio di Gedeone e di una concubina.",
-      "Voleva essere re d'Israele, ma morì a Tebes."
+      "Il suo nome significa «mio padre è re».",
+      "Era figlio di Gedeone, nato da una concubina a Sichem.",
+      "Uccise settanta fratelli su un unico masso.",
+      "Si proclamò re di Sichem.",
+      "Morì quando una donna gli lanciò una pietra di mola sul capo."
     ],
-    "fonte": "Giudici 9"
+    "fonte": "Bibbia TNM, Giudici 9; Perspicacia vol. 1: Abimelec"
   },
   {
     "name": "Ahitofel",
     "alignment": "negative",
     "clues": [
-      "Il suo consiglio era considerato come un oracolo di Dio.",
-      "Consigliò ad Absalom di unirsi alle concubine del padre.",
-      "Si impiccò quando il suo consiglio fu respinto.",
-      "Era nonno di Betsabea.",
-      "Era consigliere di Davide, poi passò al ribelle Absalom."
+      "Il suo nome forse significa «fratello di follia».",
+      "Era nativo di Ghilo, sulle colline di Giuda.",
+      "Il suo consiglio era considerato come la parola di Dio.",
+      "Consigliò Absalom di prendere le concubine di Davide.",
+      "Si impiccò quando il suo consiglio non fu seguito."
     ],
-    "fonte": "2 Samuele 15–17"
+    "fonte": "Bibbia TNM, 2 Samuele 15:12; 16:23; 17:23; Perspicacia vol. 1: Ahitofel"
   },
   {
     "name": "Cusai l'Arachita",
     "alignment": "positive",
     "clues": [
-      "Fu l'amico fidato di Davide che lo ingannò per proteggerlo.",
-      "Il suo consiglio fu preferito a quello di Ahitofel.",
-      "Mandò avvisi ai sacerdoti Sadoc e Abiatar.",
-      "Si presentò ad Absalom come suo nuovo consigliere.",
-      "Era chiamato «amico del re»."
+      "Era amico fedele di Davide.",
+      "Era arachita, cioè di Arca.",
+      "Fu inviato da Davide a Gerusalemme come spia.",
+      "Consigliò Absalom in modo da far fallire il piano di Ahitofel.",
+      "Avvertì Davide del pericolo."
     ],
-    "fonte": "2 Samuele 15–17"
+    "fonte": "Bibbia TNM, 2 Samuele 15:32-37; 16:16-19; 17:5-16"
   },
   {
     "name": "Ziba",
     "alignment": "negative",
     "clues": [
-      "Era servo di Saul, poi calunniò il figlio di Gionatan.",
-      "Ebbe i beni di Mefiboset.",
-      "Portò a Davide asini e provviste mentre fuggiva.",
-      "Aveva quindici figli e venti servi.",
-      "Davide gli affidò le terre di Saul."
+      "Era un servitore della casa di Saul.",
+      "Davide gli affidò l'eredità di Mefiboset.",
+      "Aveva quindici figli e venti servitori.",
+      "Accusò falsamente Mefiboset davanti a Davide.",
+      "Si appropriò delle terre del suo padrone."
     ],
-    "fonte": "2 Samuele 9; 16; 19"
+    "fonte": "Bibbia TNM, 2 Samuele 9:2-12; 16:1-4; 19:24-30; Perspicacia vol. 2: Ziba"
   },
   {
-    "name": "Ieftè",
+    "name": "Iefte",
     "alignment": "positive",
     "clues": [
-      "Fece un voto che costò la vita alla figlia.",
-      "Era figlio di una prostituta e fu cacciato dai fratelli.",
-      "Sconfisse gli ammoniti.",
-      "Gli efraimiti lo accusarono di non averli chiamati in guerra.",
-      "Fu giudice d'Israele per sei anni."
+      "Il suo nome significa «Dio apre».",
+      "Era giudice d'Israele della tribù di Manasse.",
+      "Era figlio di una prostituta, e fu cacciato dai fratelli.",
+      "Fece un voto a Geova prima della battaglia contro gli ammoniti.",
+      "Amministrò la giustizia nel territorio di Galaad per sei anni."
     ],
-    "fonte": "Giudici 11–12"
+    "fonte": "Bibbia TNM, Giudici 11-12; Perspicacia vol. 1: Iefte"
   },
   {
     "name": "Mical",
     "alignment": "comparsa",
     "clues": [
-      "Salvò il marito calandolo da una finestra.",
-      "Ingannò i soldati mettendo una statua nel letto.",
-      "Fu moglie di Davide, poi derisa per la danza.",
-      "Era figlia di Saul.",
-      "Non ebbe figli."
+      "Il suo nome forse significa «chi è simile a Dio?».",
+      "Era figlia minore del re Saul.",
+      "Si innamorò di Davide.",
+      "Calò Davide da una finestra per salvarlo.",
+      "Disprezzò Davide per la sua danza davanti all'arca."
     ],
-    "fonte": "1 Samuele 19; 2 Samuele 6"
+    "fonte": "Bibbia TNM, 1 Samuele 18:20-28; 2 Samuele 6:16-23; Perspicacia vol. 2: Mical"
   },
   {
     "name": "Uria l'ittita",
     "alignment": "positive",
     "clues": [
-      "Era un soldato fedele che non volle dormire in casa sua.",
-      "Fu mandato in prima linea e morì in battaglia.",
-      "Fu marito di una donna che Davide desiderava.",
-      "Era uno dei trenta prodi di Davide.",
-      "Sua moglie si chiamava Betsabea."
+      "Era un soldato dell'esercito di Davide.",
+      "Era ittita di origine straniera.",
+      "Era marito di Betsabea.",
+      "Rifiutò di andare a casa mentre l'arca e i soldati erano in battaglia.",
+      "Fu messo in prima linea e ucciso."
     ],
-    "fonte": "2 Samuele 11"
+    "fonte": "Bibbia TNM, 2 Samuele 11; Perspicacia vol. 2: Uria"
   },
   {
-    "name": "Semei",
+    "name": "Simei",
     "alignment": "negative",
     "clues": [
-      "Lanciò sassi e polvere contro il re che fuggiva.",
-      "Insultò Davide mentre fuggiva da Absalom.",
-      "Era della casa di Saul.",
-      "Maledisse il re lungo il cammino.",
-      "Davide gli perdonò la vita."
+      "Il suo nome significa «Geova ha udito».",
+      "Era un beniaminita della casa di Saul.",
+      "Maledisse Davide mentre fuggiva da Absalom.",
+      "Lanciò sassi e polvere contro il re.",
+      "Davide, sul letto di morte, chiese a Salomone di non lasciarlo impunito."
     ],
-    "fonte": "2 Samuele 16"
+    "fonte": "Bibbia TNM, 2 Samuele 16:5-13; 19:16-23; 1 Re 2:36-46"
   },
   {
     "name": "Ioab",
     "alignment": "negative",
     "clues": [
-      "Uccise il generale Abner in un momento di vendetta.",
-      "Guidava l'esercito di Davide.",
+      "Il suo nome significa «Geova è padre».",
+      "Era il comandante dell'esercito di Davide.",
+      "Era figlio di Zeruia, sorella di Davide.",
       "Uccise Absalom contro l'ordine del re.",
-      "Fu ucciso da Salomone mentre era aggrappato all'altare.",
-      "Era nipote di Davide."
+      "Morì sul corno dell'altare, ucciso per ordine di Salomone."
     ],
-    "fonte": "2 Samuele 2–3; 18; 1 Re 2"
+    "fonte": "Bibbia TNM, 2 Samuele 2-3; 18:9-15; 1 Re 2:28-34; Perspicacia vol. 1: Ioab"
   },
   {
     "name": "Ioiada",
     "alignment": "positive",
     "clues": [
+      "Il suo nome significa «Geova conosca».",
+      "Era il sommo sacerdote durante il regno di Atalia.",
       "Nascose il piccolo Ioas nel tempio per sei anni.",
-      "Guidò una rivolta contro una regina.",
-      "Fece incoronare un re bambino.",
-      "Fece uccidere Atalia fuori dal tempio.",
-      "Era sommo sacerdote a Gerusalemme."
+      "Mise sul trono Ioas e fece un patto tra Geova, il re e il popolo.",
+      "Fece uccidere Atalia."
     ],
-    "fonte": "2 Re 11"
+    "fonte": "Bibbia TNM, 2 Re 11-12; Perspicacia vol. 1: Ioiada"
   },
   {
     "name": "Atalia",
     "alignment": "negative",
     "clues": [
-      "Sterminò la stirpe reale per prendere il potere.",
-      "Era figlia di Acab e di Gezabele.",
-      "Regnò sei anni su Giuda.",
-      "Fu uccisa fuori dal tempio.",
-      "Fu l'unica regina di Giuda."
+      "Era regina di Giuda, figlia di Acab e Izebel.",
+      "Era nipote di Omri.",
+      "Fece uccidere la discendenza reale di Giuda.",
+      "Regnò per sei anni.",
+      "Fu messa a morte fuori dal tempio dopo la sua caduta."
     ],
-    "fonte": "2 Re 11"
+    "fonte": "Bibbia TNM, 2 Re 8:18, 26; 11; Perspicacia vol. 1: Atalia"
   },
   {
     "name": "Naaman",
     "alignment": "positive",
     "clues": [
-      "Fu guarito dalla lebbra dopo sette immersioni.",
-      "Era comandante dell'esercito del re di Aram.",
-      "Una ragazza israelita gli suggerì di andare dal profeta.",
-      "Si offese perché il profeta non gli fece un gesto spettacolare.",
-      "Il profeta Eliseo gli disse di lavarsi nel Giordano."
+      "Il suo nome significa «essere piacevole».",
+      "Era il comandante dell'esercito del re di Siria.",
+      "Era lebbroso.",
+      "Eliseo gli disse di immergersi sette volte nel Giordano.",
+      "Fu guarito e riconobbe il Dio d'Israele."
     ],
-    "fonte": "2 Re 5"
+    "fonte": "Bibbia TNM, 2 Re 5; Luca 4:27; Perspicacia vol. 2: Naaman"
   },
   {
     "name": "Giezi",
     "alignment": "negative",
     "clues": [
-      "Prese per sé dei doni che il profeta aveva rifiutato.",
-      "Fu colpito dalla lebbra di Naaman.",
-      "Era il servo di Eliseo.",
-      "Mentì al profeta dicendo di non essere andato da nessuno.",
-      "Il suo inganno gli costò caro."
+      "Il suo nome forse significa «valle della visione».",
+      "Era il servitore di Eliseo.",
+      "Era avido e cercò di ottenere denaro da Naaman.",
+      "Mentì al suo padrone.",
+      "Fu colpito dalla lebbra di Naaman."
     ],
-    "fonte": "2 Re 5:20–27"
+    "fonte": "Bibbia TNM, 2 Re 5:20-27; Perspicacia vol. 1: Giezi"
   },
   {
     "name": "Nabot",
     "alignment": "positive",
     "clues": [
-      "Rifiutò di vendere la vigna dei padri al re.",
-      "Fu falsamente accusato di aver maledetto Dio e il re.",
-      "Gezabele ne organizzò la morte.",
-      "Fu lapidato fuori dalla città.",
-      "Era un vignaiolo di Izreel."
+      "Il suo nome significa «frutto».",
+      "Era un uomo di Izreel.",
+      "Possedeva una vigna vicina al palazzo di Acab.",
+      "Rifiutò di vendere la vigna ad Acab, perché Geova lo aveva vietato.",
+      "Fu accusato falsamente e lapidato per ordine di Izebel."
     ],
-    "fonte": "1 Re 21"
+    "fonte": "Bibbia TNM, 1 Re 21; Perspicacia vol. 2: Nabot"
   },
   {
     "name": "Acab",
     "alignment": "negative",
     "clues": [
-      "Edificò una casa d'avorio a Samaria.",
-      "Sposò Gezabele, figlia del re di Sidone.",
-      "Fu rimproverato da Elia per la vigna di Nabot.",
-      "Morì in battaglia contro Aram a Ramot di Galaad.",
-      "Era re d'Israele."
+      "Il suo nome significa «fratello del padre».",
+      "Era figlio di Omri, re del regno settentrionale d'Israele.",
+      "Regnò 22 anni in Samaria.",
+      "Sposò Izebel e tollerò la falsa adorazione.",
+      "Morì in battaglia contro i siri a Ramot-Galaad."
     ],
-    "fonte": "1 Re 16–22"
+    "fonte": "Bibbia TNM, 1 Re 16:29-22:40; Perspicacia vol. 1: Acab"
   },
   {
-    "name": "Gezabele",
+    "name": "Izebel",
     "alignment": "negative",
     "clues": [
-      "Fece scrivere lettere con il sigillo del re.",
-      "Era una principessa fenicia.",
-      "Minacciò il profeta Elia.",
-      "I cani mangiarono il suo corpo a Izreel.",
-      "Era moglie di Acab."
+      "Era figlia del re di Sidone.",
+      "Era moglie del re Acab.",
+      "Promosse la falsa adorazione di Baal in Israele.",
+      "Fece uccidere i profeti di Geova.",
+      "Morì gettata giù da una finestra."
     ],
-    "fonte": "1 Re 19; 21; 2 Re 9"
+    "fonte": "Bibbia TNM, 1 Re 16:31; 18:4; 21; 2 Re 9:30-37"
   },
   {
     "name": "Ezechia",
     "alignment": "positive",
     "clues": [
-      "Fece distruggere il serpente di bronzo di Mosè.",
-      "Fece scavare un tunnel per portare l'acqua in città.",
-      "Ricevette una delegazione dal re babilonese Merodac-Baladan.",
-      "Gli fu allungata la vita di quindici anni.",
-      "Era re di Giuda."
+      "Il suo nome significa «Geova rafforza».",
+      "Era re di Giuda dal 745 al 717 a.E.V.",
+      "Abolì la falsa adorazione e fece a pezzi il serpente di bronzo.",
+      "Ricevette da Isaia la promessa che l'Assiria non avrebbe preso Gerusalemme.",
+      "Ottenne 15 anni in più di vita."
     ],
-    "fonte": "2 Re 18–20"
+    "fonte": "Bibbia TNM, 2 Re 18-20; 2 Cronache 29-32; Perspicacia vol. 1: Ezechia"
   },
   {
     "name": "Manasse",
     "alignment": "negative",
     "clues": [
-      "Fece passare i figli nel fuoco.",
-      "Fu portato prigioniero a Babilonia con ganci.",
-      "Costruì altari agli astri nei cortili del tempio.",
-      "Si pentì e fu riportato a Gerusalemme.",
-      "Regnò a lungo su Giuda."
+      "Il suo nome significa «uno che fa dimenticare».",
+      "Era figlio di Ezechia e re di Giuda.",
+      "Regnò per 55 anni, il più lungo regno di Giuda.",
+      "Ricostruì gli altari della falsa adorazione.",
+      "Fu preso prigioniero dagli assiri ma si pentì."
     ],
-    "fonte": "2 Re 21; 2 Cr 33"
+    "fonte": "Bibbia TNM, 2 Re 21; 2 Cronache 33; Perspicacia vol. 2: Manasse"
   },
   {
     "name": "Giosia",
     "alignment": "positive",
     "clues": [
-      "Trovò il libro della legge nel tempio durante i lavori.",
-      "Fece una Pasqua come non se ne erano mai fatte.",
-      "Morì in battaglia a Meghiddo.",
-      "Distrusse gli altari idolatrici di Betel.",
-      "Era re di Giuda da bambino."
+      "Il suo nome significa «Geova ha sanato».",
+      "Divenne re di Giuda a otto anni.",
+      "Fece riparare il tempio.",
+      "Durante i lavori fu ritrovato il libro della Legge.",
+      "Morì in battaglia a Meghiddo."
     ],
-    "fonte": "2 Re 22–23"
+    "fonte": "Bibbia TNM, 2 Re 22-23; 2 Cronache 34-35; Perspicacia vol. 1: Giosia"
   },
   {
     "name": "Ester",
     "alignment": "positive",
     "clues": [
-      "Fu scelta come regina tra le giovani del re.",
-      "Digiunò tre giorni prima di presentarsi al re.",
-      "Sventò un complotto contro il re Assuero.",
-      "Era cugina di Mardocheo.",
-      "Salvò il suo popolo dallo sterminio."
+      "Il suo nome ebraico era Adassa, che significa «mirto».",
+      "Era una ragazza ebrea orfana della tribù di Beniamino.",
+      "Era cugina e figlia adottiva di Mardocheo.",
+      "Fu scelta come regina del re Assuero.",
+      "Chiese al re di salvare il suo popolo dal decreto di Aman."
     ],
-    "fonte": "Ester"
+    "fonte": "Bibbia TNM, Ester 2-9; Perspicacia vol. 1: Ester"
   },
   {
     "name": "Mardocheo",
     "alignment": "positive",
     "clues": [
-      "Rifiutò di inchinarsi davanti ad Aman.",
-      "Avvertì la regina di un pericolo per il popolo.",
-      "Fu onorato con un corteo a cavallo.",
-      "Allevò una giovane cugina come una figlia.",
-      "Viveva a Susa."
+      "Era un ebreo esiliato, cugino di Ester.",
+      "Si rifiutò di inchinarsi davanti ad Aman.",
+      "Scoprì un complotto contro il re.",
+      "Fu elevato a grande posizione alla corte del re.",
+      "Disse a Ester: «Chi sa che tu non sia diventata regina proprio per un tempo come questo?»."
     ],
-    "fonte": "Ester"
+    "fonte": "Bibbia TNM, Ester 2-10; Esdra 2:2; Perspicacia vol. 2: Mardocheo"
   },
   {
     "name": "Aman",
     "alignment": "negative",
     "clues": [
-      "Fece preparare una forca alta cinquanta cubiti.",
-      "Fu onorato dal re, poi umiliato.",
-      "Odiava Mardocheo e tutti gli ebrei.",
-      "Era il primo ministro di Assuero.",
-      "Il suo piano prevedeva di sterminare gli ebrei."
+      "Era discendente di Agag, re amalechita.",
+      "Era l'uomo più importante alla corte del re Assuero.",
+      "Pretendeva che tutti si inchinassero davanti a lui.",
+      "Odiava Mardocheo e gli ebrei.",
+      "Fu impiccato sulla forca che aveva preparato per Mardocheo."
     ],
-    "fonte": "Ester 3–7"
+    "fonte": "Bibbia TNM, Ester 3-7; Perspicacia vol. 1: Aman"
   },
   {
     "name": "Vasti",
     "alignment": "comparsa",
     "clues": [
-      "Si rifiutò di presentarsi al banchetto del re.",
-      "Fu deposta per aver disobbedito al re.",
-      "Era la regina prima di Ester.",
-      "Il suo nome compare nel libro di Ester.",
-      "Regnava in Persia al tempo di Assuero."
+      "Era moglie del re Assuero, detto anche Serse I.",
+      "Organizzò un banchetto per le donne del palazzo.",
+      "Rifiutò di presentarsi davanti ai nobili quando il re la convocò.",
+      "Per questo fu deposta come regina.",
+      "Fu sostituita da Ester."
     ],
-    "fonte": "Ester 1"
+    "fonte": "Bibbia TNM, Ester 1:9-22; Perspicacia vol. 2: Vasti"
   },
   {
     "name": "Neemia",
     "alignment": "positive",
     "clues": [
-      "Ricostruì le mura di Gerusalemme in cinquantadue giorni.",
-      "Era coppiere del re Artaserse.",
-      "Ottenne il permesso di tornare a Gerusalemme dal re.",
-      "Lavorò con la spada in una mano e la cazzuola nell'altra.",
-      "Guidò la ricostruzione con Esdra."
+      "Il suo nome significa «Iah conforta».",
+      "Era coppiere del re di Persia Artaserse.",
+      "Pianse per le mura di Gerusalemme rovinate.",
+      "Ottenne il permesso di ricostruirle.",
+      "Le mura furono completate in 52 giorni."
     ],
-    "fonte": "Neemia"
+    "fonte": "Bibbia TNM, Neemia 1-13; Perspicacia vol. 2: Neemia"
   },
   {
     "name": "Esdra",
     "alignment": "positive",
     "clues": [
-      "Era scriba esperto della legge di Mosè.",
-      "Lesse la legge al popolo radunato alla porta dell'acqua.",
-      "Ottenne un decreto per tornare a Gerusalemme.",
-      "Riportò a Gerusalemme oro e argento per il tempio.",
-      "Ricostruì la vita religiosa dopo l'esilio."
+      "Il suo nome significa «aiuto».",
+      "Era sacerdote discendente di Aaronne ed esperto scriba della Legge.",
+      "Tornò a Gerusalemme con un gruppo di esuli.",
+      "Lesse la Legge al popolo.",
+      "Ristabilì la vera adorazione e combatté i matrimoni misti."
     ],
-    "fonte": "Esdra 7–10; Neemia 8"
+    "fonte": "Bibbia TNM, Esdra 7-10; Neemia 8; Perspicacia vol. 1: Esdra"
   },
   {
     "name": "Zorobabele",
     "alignment": "positive",
     "clues": [
-      "Ricostruì il tempio insieme al sommo sacerdote Giosuè.",
-      "Era discendente della casa reale di Davide.",
-      "Guidò il primo gruppo di esuli tornati dalla Babilonia.",
-      "Il suo nome significa «nato a Babilonia».",
-      "Fu governatore di Giuda."
+      "Il suo nome è di origine babilonese, forse «seme di Babele».",
+      "Era governatore degli ebrei tornati dall'esilio.",
+      "Era discendente del re Davide.",
+      "Guidò la ricostruzione del tempio.",
+      "Fu chiamato da Geova un sigillo, scelto da lui."
     ],
-    "fonte": "Esdra 3–5; Aggeo"
+    "fonte": "Bibbia TNM, Esdra 3-5; Aggeo 2:20-23; Zaccaria 4:6-10; Perspicacia vol. 2: Zorobabele"
   },
   {
     "name": "Ciro",
     "alignment": "positive",
     "clues": [
-      "Emanò un editto che permise agli esuli di tornare.",
-      "Re di Persia, conquistò Babilonia.",
-      "Il profeta Isaia lo chiamò «unto» del Signore.",
-      "Restituì agli esuli gli arredi sacri del tempio.",
-      "Fondò l'impero persiano."
+      "Era fondatore dell'impero persiano.",
+      "Conquistò Babilonia.",
+      "Isaia predisse il suo nome circa 150 anni prima.",
+      "Emanò un decreto che permetteva agli ebrei di tornare a Gerusalemme.",
+      "Restituì agli ebrei gli arredi del tempio."
     ],
-    "fonte": "Isaia 44–45; Esdra 1"
+    "fonte": "Bibbia TNM, Isaia 44:28; 45:1; Esdra 1:1-4; Perspicacia vol. 1: Ciro"
   },
   {
     "name": "Ahimelec (sacerdote di Nob)",
     "alignment": "positive",
     "clues": [
-      "Diede a Davide il pane della presentazione.",
-      "Fu sterminato con tutti i sacerdoti della sua città.",
-      "Era figlio di Achitub.",
-      "Il suo nome compare nella fuga di Davide da Saul.",
-      "Era sacerdote a Nob."
+      "Il suo nome significa «mio fratello è re».",
+      "Era sommo sacerdote a Nob.",
+      "Diede a Davide pane consacrato e la spada di Golia.",
+      "Fu accusato da Saul di tradimento.",
+      "Fu messo a morte con 84 sacerdoti per ordine di Saul."
     ],
-    "fonte": "1 Samuele 21–22"
+    "fonte": "Bibbia TNM, 1 Samuele 21-22; Perspicacia vol. 1: Ahimelec"
   },
   {
     "name": "Bileam",
     "alignment": "negative",
     "clues": [
-      "Un'asina gli parlò lungo la strada.",
-      "Voleva maledire Israele per denaro.",
-      "Fu chiamato dal re di Moab.",
-      "Un angelo con la spada lo fermò sul cammino.",
-      "Era un indovino."
+      "Il suo nome forse significa «inghiottitore».",
+      "Era un profeta non israelita.",
+      "Il suo asino parlò e gli impedì di proseguire.",
+      "Fu pagato da Balak per maledire Israele.",
+      "Consigliò ai moabiti di indurre Israele all'immoralità."
     ],
-    "fonte": "Numeri 22–24"
+    "fonte": "Bibbia TNM, Numeri 22-24; 31:8; Perspicacia vol. 1: Bileam"
   },
   {
     "name": "Balak",
     "alignment": "negative",
     "clues": [
-      "Chiamò un indovino per maledire Israele.",
+      "Il suo nome significa «devastatore».",
       "Era re di Moab.",
-      "Si arrabbiò quando le benedizioni uscirono dalla bocca dell'indovino.",
-      "Era figlio di Zippor.",
-      "Regnava nelle steppe di Moab."
+      "Chiamò Bileam perché maledicesse Israele.",
+      "Offrì denaro e onori a Bileam.",
+      "Fu sconfitto con il popolo di Madian."
     ],
-    "fonte": "Numeri 22–24"
+    "fonte": "Bibbia TNM, Numeri 22-24; 25:1-3; 31:8; Perspicacia vol. 1: Balak"
   },
   {
     "name": "Cozbi",
     "alignment": "negative",
     "clues": [
-      "Fu uccisa insieme al suo uomo da Finees.",
-      "Era una principessa madianita.",
-      "Portò il popolo a prostituirsi con Baal-Peor.",
-      "Era figlia di un capo madianita.",
-      "Fu causa di una grave piaga."
+      "Era una figlia di Zur, capo madianita.",
+      "Fu condotta nella tenda da Zimri, un simeonita.",
+      "Il popolo era stato colpito dalla pestilenza.",
+      "Fineas uccise lei e Zimri con una lancia.",
+      "La sua morte placò l'ira di Geova."
     ],
-    "fonte": "Numeri 25"
+    "fonte": "Bibbia TNM, Numeri 25:6-15; Perspicacia vol. 1: Cozbi"
   },
   {
     "name": "Eliab",
     "alignment": "comparsa",
     "clues": [
-      "Si arrabbiò con il fratellino quando andò a combattere Golia.",
-      "Era il fratello maggiore di Davide.",
-      "Samuele lo guardò per essere unto re, ma Dio disse di no.",
-      "Era figlio di Iesse.",
-      "Era un ufficiale dell'esercito di Saul."
+      "Il suo nome significa «il mio Dio è padre».",
+      "Era figlio di Helon, della tribù di Zabulon.",
+      "Era uno dei dodici capi designati per il censimento.",
+      "Comandava l'esercito della sua tribù.",
+      "Fu offerto per la tenda di adunanza."
     ],
-    "fonte": "1 Samuele 16–17"
+    "fonte": "Bibbia TNM, Numeri 1:9; 2:7; Perspicacia vol. 1: Eliab"
   },
   {
     "name": "Abner",
     "alignment": "negative",
     "clues": [
-      "Fu ucciso da Ioab per vendetta.",
-      "Era cugino di Saul e comandante del suo esercito.",
-      "Passò dalla parte di Davide poco prima di morire.",
-      "Fu sepolto a Ebron tra i lamenti del re.",
-      "Era figlio di Ner."
+      "Il suo nome significa «padre è una lampada».",
+      "Era figlio di Ner, della tribù di Beniamino.",
+      "Era comandante dell'esercito di Saul.",
+      "Passò dalla parte di Davide dopo la morte di Is-Boset.",
+      "Fu ucciso da Ioab per vendetta."
     ],
-    "fonte": "2 Samuele 2–3"
+    "fonte": "Bibbia TNM, 1 Samuele 14:50; 2 Samuele 2-3; Perspicacia vol. 1: Abner"
   },
   {
     "name": "Hanun",
     "alignment": "negative",
     "clues": [
-      "Fece radere la metà della barba agli inviati di Davide.",
       "Era re degli ammoniti.",
-      "Scatenò una guerra umiliando i servi di Davide.",
       "Era figlio di Naas.",
-      "Governava Rabba."
+      "Fece rasare la metà della barba agli inviati di Davide.",
+      "Mandò a chiamare i siri in suo aiuto.",
+      "Fu sconfitto da Ioab e Abisai."
     ],
-    "fonte": "2 Samuele 10"
+    "fonte": "Bibbia TNM, 2 Samuele 10; 1 Cronache 19; Perspicacia vol. 1: Hanun"
   },
   {
     "name": "Absalom",
     "alignment": "negative",
     "clues": [
-      "Fece uccidere il fratello Amnon per vendetta.",
-      "Si fece proclamare re a Ebron.",
-      "Restò impigliato con i capelli in una quercia.",
-      "Era figlio di Davide e di Maaca.",
-      "Si ribellò al padre."
+      "Il suo nome significa «padre è pace».",
+      "Era il terzo figlio di Davide nato a Ebron.",
+      "Era figlio di Maaca, figlia del re di Ghesur.",
+      "Vendicò la sorella Tamar uccidendo Amnon.",
+      "Si ribellò al padre Davide e fu ucciso da Ioab mentre era appeso a una quercia."
     ],
-    "fonte": "2 Samuele 13–18"
+    "fonte": "Bibbia TNM, 2 Samuele 13-18; Perspicacia vol. 1: Absalom"
   },
   {
     "name": "Tamar (figlia di Davide)",
     "alignment": "comparsa",
     "clues": [
-      "Fu violentata dal fratellastro e rimase sola.",
-      "Portava una tunica lunga di molti colori.",
-      "Era sorella di Absalom.",
-      "Era figlia di Davide.",
-      "Il suo nome significa «palma»."
+      "Il suo nome significa «palma».",
+      "Era figlia di Davide e sorella di Absalom.",
+      "Il fratellastro Amnon si finse malato per averla con sé.",
+      "Fu violentata da Amnon.",
+      "Dopo l'abuso rimase in casa di Absalom, desolata."
     ],
-    "fonte": "2 Samuele 13"
+    "fonte": "Bibbia TNM, 2 Samuele 13:1-22; Perspicacia vol. 2: Tamar"
   },
   {
     "name": "Amnon",
     "alignment": "negative",
     "clues": [
-      "Si finse malato per farsi portare il cibo da una sorella.",
-      "Fu ucciso per vendetta dal fratello Absalom.",
+      "Il suo nome significa «degno di fede».",
       "Era il figlio primogenito di Davide.",
-      "Violentò la sorellastra Tamar.",
-      "Era figlio di Davide."
+      "Era nato a Ebron da Ahinoam l'izreelita.",
+      "Si ammalò per il desiderio verso la sorella Tamar.",
+      "Fu ucciso da Absalom per ordine di quest'ultimo."
     ],
-    "fonte": "2 Samuele 13"
+    "fonte": "Bibbia TNM, 2 Samuele 13; 1 Cronache 3:1; Perspicacia vol. 1: Amnon"
   },
   {
-    "name": "Sceba",
+    "name": "Seba",
     "alignment": "negative",
     "clues": [
-      "Suonò il corno e gridò che non c'era parte per Davide.",
-      "Si ribellò a Davide dopo la rivolta di Absalom.",
-      "Era figlio di Bicri, un beniaminita.",
-      "Fu inseguito e decapitato ad Abel-Bet-Maaca.",
-      "Era un uomo di Beniamino."
+      "Era un beniaminita figlio di Bicri.",
+      "Fu definito un uomo buono a nulla.",
+      "Guidò una rivolta contro Davide dopo la ribellione di Absalom.",
+      "Chiamò il popolo d'Israele a seguirlo.",
+      "Fu decapitato dagli abitanti di Abel-Bet-Maaca."
     ],
-    "fonte": "2 Samuele 20"
+    "fonte": "Bibbia TNM, 2 Samuele 20:1-22; Perspicacia vol. 2: Seba"
   },
   {
-    "name": "Ioas (re di Giuda)",
+    "name": "Ioas",
     "alignment": "positive",
     "clues": [
-      "Fu nascosto nel tempio dalla zia per sei anni.",
-      "Fu incoronato a sette anni.",
-      "Fece riparare il tempio con i soldi raccolti dal popolo.",
-      "Fu ucciso dai suoi servitori.",
-      "Era figlio di Acazia."
+      "Il suo nome significa «Geova ha dato».",
+      "Era re di Giuda per 40 anni.",
+      "Fu nascosto per sei anni nel tempio dalla zia Ioseba.",
+      "Fu incoronato da Ioiada a sette anni.",
+      "Fece riparare il tempio, ma in seguito si allontanò dalla vera adorazione."
     ],
-    "fonte": "2 Re 11–12"
+    "fonte": "Bibbia TNM, 2 Re 11-12; 2 Cronache 24; Perspicacia vol. 1: Ioas"
   },
   {
     "name": "Acan",
     "alignment": "negative",
     "clues": [
-      "Tenne per sé un mantello e argento dal bottino proibito.",
-      "Fu lapidato nella valle di Acor.",
-      "La sua colpa fece perdere la battaglia contro Ai.",
+      "Il suo nome è forse un gioco di parole con Acar, «portatore di guai».",
       "Era della tribù di Giuda.",
-      "Rubò parte del bottino di Gerico."
+      "Dopo la presa di Gerico prese e nascose oggetti proibiti.",
+      "Il suo furto portò sconfitta all'esercito d'Israele ad Ai.",
+      "Fu lapidato insieme alla sua famiglia nella valle di Acor."
     ],
-    "fonte": "Giosuè 7"
+    "fonte": "Bibbia TNM, Giosuè 6-7; 1 Cronache 2:7; Perspicacia vol. 1: Acan"
   },
   {
-    "name": "Rahab",
+    "name": "Raab",
     "alignment": "positive",
     "clues": [
-      "Nascose due spie sotto gli steli di lino sul tetto.",
-      "Fu risparmiata quando crollarono le mura di Gerico.",
-      "Il suo nome compare nella genealogia di Gesù.",
-      "Calò una cordicella scarlatta dalla finestra.",
-      "Abitava a Gerico."
+      "Il suo nome forse significa «ampio» o «superbo».",
+      "Viveva a Gerico.",
+      "Nascose due esploratori israeliti sul tetto.",
+      "Li fece scendere con una corda dalla finestra.",
+      "Fu salvata con la sua famiglia quando cadde Gerico."
     ],
-    "fonte": "Giosuè 2; 6; Matteo 1"
+    "fonte": "Bibbia TNM, Giosuè 2; 6:17-25; Ebrei 11:31; Giacomo 2:25; Perspicacia vol. 2: Raab"
   },
   {
     "name": "Hazael",
     "alignment": "negative",
     "clues": [
-      "Soffocò il re con un panno bagnato.",
-      "Oppresse Israele per tutti i giorni di Ioacaz.",
-      "Diventò re di Aram dopo Ben-Adad.",
-      "Era un servitore del re di Aram.",
-      "Il profeta Eliseo pianse vedendo le sue crudeltà."
+      "Era re di Siria.",
+      "Usurpò il trono dopo aver ucciso Ben-Adad.",
+      "Ricevette da Eliseo la profezia del male che avrebbe fatto a Israele.",
+      "Attaccò Gat e opprimeva Israele per molti anni.",
+      "Ioas di Israele dovette pagargli un tributo."
     ],
-    "fonte": "2 Re 8–13"
+    "fonte": "Bibbia TNM, 2 Re 8-13; Perspicacia vol. 1: Hazael"
   },
   {
     "name": "Natan",
     "alignment": "positive",
     "clues": [
-      "Svelò a Davide il suo peccato con una parabola.",
-      "Annunciò che il figlio di Davide avrebbe costruito il tempio.",
-      "Aiutò Betsabea a far incoronare Salomone.",
+      "Il suo nome significa «Dio ha dato».",
       "Era profeta alla corte di Davide.",
-      "Il suo nome compare nel libro di Samuele."
+      "Fece a Davide la promessa di una discendenza eterna.",
+      "Rimproverò Davide per il peccato con Betsabea.",
+      "Consigliò Betsabea perché facesse salire Salomone al trono."
     ],
-    "fonte": "2 Samuele 7; 12; 1 Re 1"
+    "fonte": "Bibbia TNM, 2 Samuele 7; 12; 1 Re 1; Perspicacia vol. 2: Natan"
   },
   {
     "name": "Mefiboset",
     "alignment": "positive",
     "clues": [
-      "Era zoppo fin da bambino per una caduta.",
-      "Mangiava sempre alla tavola del re.",
-      "Ricevette le terre del nonno Saul.",
       "Era figlio di Gionatan.",
-      "Era nipote di Saul."
+      "Era rimasto zoppo da bambino.",
+      "Davide gli concesse le terre di Saul e gli fece mangiare alla sua tavola.",
+      "Fu accusato falsamente dal servitore Ziba.",
+      "Fu risparmiato da Davide per il patto con Gionatan."
     ],
-    "fonte": "2 Samuele 4; 9; 16; 19"
+    "fonte": "Bibbia TNM, 2 Samuele 4:4; 9:1-13; 21:7; Perspicacia vol. 2: Mefiboset"
   },
   {
     "name": "Ioram (re d'Israele)",
     "alignment": "negative",
     "clues": [
-      "Fu ucciso con una freccia da Iehu.",
-      "Era figlio di Acab.",
-      "Regnò in Samaria per dodici anni.",
-      "Fu ferito in battaglia contro Aram a Ramot.",
-      "Era re d'Israele."
+      "Il suo nome significa «Geova è alto».",
+      "Era figlio di Acab e Izebel.",
+      "Fu ferito in battaglia a Ramot-Galaad.",
+      "Fu colpito da una freccia di Ieu.",
+      "Il suo cadavere fu gettato nel campo di Nabot."
     ],
-    "fonte": "2 Re 9"
+    "fonte": "Bibbia TNM, 2 Re 3; 8:16-29; 9:14-26; Perspicacia vol. 1: Ioram"
   },
   {
-    "name": "Ocozia",
+    "name": "Acazia",
     "alignment": "negative",
     "clues": [
-      "Regnò solo un anno e morì dopo una caduta.",
-      "Era figlio di Atalia.",
-      "Fu ucciso da Iehu mentre fuggiva.",
-      "Visitò Ioram, figlio di Acab, durante la guerra.",
-      "Era re di Giuda."
+      "Il suo nome significa «Geova ha afferrato».",
+      "Era figlio di Acab e Izebel.",
+      "Seguì i genitori nell'adorazione di Baal.",
+      "Cadde dalla finestra del palazzo a Samaria.",
+      "Consultò Baal-Zebub, dio di Ekron, per guarire."
     ],
-    "fonte": "2 Re 8–9"
+    "fonte": "Bibbia TNM, 1 Re 22:51-53; 2 Re 1; 9:27; Perspicacia vol. 1: Acazia"
   },
   {
-    "name": "Iehu",
+    "name": "Ieu",
     "alignment": "negative",
     "clues": [
-      "Fece strage della casa di Acab a Izreel.",
-      "Guidava i suoi carri con grande furia.",
-      "Distrusse i sacerdoti di Baal.",
-      "Fu unto da un giovane profeta.",
-      "Fu re d'Israele."
+      "Il suo nome forse significa «Geova è egli».",
+      "Era figlio di Giosafat.",
+      "Fu unto re d'Israele da un profeta.",
+      "Guidava i carri con furia.",
+      "Uccise la famiglia di Acab e distrusse il culto di Baal."
     ],
-    "fonte": "2 Re 9–10"
+    "fonte": "Bibbia TNM, 2 Re 9-10; Perspicacia vol. 1: Ieu"
   },
   {
     "name": "Sanballat",
     "alignment": "negative",
     "clues": [
-      "Derise i costruttori delle mura di Gerusalemme.",
-      "Era governatore di Samaria.",
-      "Si alleò con Tobia contro Neemia.",
-      "Tramò per fermare la ricostruzione.",
-      "Era un nemico di Neemia."
+      "Il suo nome è di origine accadica: «il dio Luna ha salvato».",
+      "Era oronita, probabilmente di Bet-Oron.",
+      "Si oppose agli sforzi di Neemia per riparare le mura.",
+      "Cercò di attirare Neemia in un incontro in pianura.",
+      "Si alleò con Tobia e Ghesem per ostacolare il lavoro."
     ],
-    "fonte": "Neemia 2–6"
+    "fonte": "Bibbia TNM, Neemia 2:10, 19; 4:1-8; 6:1-14; Perspicacia vol. 2: Sanballat"
   },
   {
-    "name": "Tobia l'Ammonita",
+    "name": "Tobia l'ammonita",
     "alignment": "negative",
     "clues": [
-      "Aveva una stanza nel tempio, prima che Neemia la svuotasse.",
-      "Era alleato di Sanballat.",
-      "Era un ammonita.",
-      "Scrisse lettere per intimidire Neemia.",
-      "Era un nemico della ricostruzione."
+      "Era un funzionario ammonita, servitore del re di Persia.",
+      "Derideva i lavori di ricostruzione di Gerusalemme.",
+      "Era imparentato con il sommo sacerdote Eliasib.",
+      "Aveva amici in Gerusalemme che parlavano bene di lui.",
+      "Fu cacciato dal tempio da Neemia."
     ],
-    "fonte": "Neemia 2; 13"
+    "fonte": "Bibbia TNM, Neemia 2:10, 19; 4:3; 6:17-19; 13:4-9; Perspicacia vol. 2: Tobia"
   },
   {
     "name": "Giosuè",
     "alignment": "positive",
     "clues": [
-      "Fermò il sole sopra Gabaon.",
-      "Fu il successore di Mosè.",
-      "Mandò due spie a Gerico.",
-      "Guidò il popolo ad attraversare il Giordano.",
-      "Fece cadere le mura di Gerico."
+      "Il suo nome significa «Geova è salvezza».",
+      "Era della tribù di Efraim.",
+      "Era servitore di Mosè.",
+      "Guidò gli israeliti nella conquista di Canaan.",
+      "Fece fermare il sole su Gabaon."
     ],
-    "fonte": "Giosuè"
+    "fonte": "Bibbia TNM, Esodo 33:11; Giosuè 1-24; Perspicacia vol. 1: Giosuè"
   },
   {
     "name": "Caleb",
     "alignment": "positive",
     "clues": [
-      "A ottantacinque anni chiese una montagna da conquistare.",
-      "Tornò dalla terra promessa con un grappolo gigante.",
-      "Era un esploratore della tribù di Giuda.",
-      "Era figlio di Iefunne.",
-      "Entrò nella terra promessa con Giosuè."
+      "Il suo nome significa «cane».",
+      "Era figlio di Iefunne, della tribù di Giuda.",
+      "Fu uno dei dodici esploratori mandati nella terra di Canaan.",
+      "Con Giosuè fu l'unico a dire che Israele poteva conquistare la terra.",
+      "Ricevette la città di Hebron come eredità."
     ],
-    "fonte": "Numeri 13; Giosuè 14"
+    "fonte": "Bibbia TNM, Numeri 13-14; Giosuè 14:6-15; Perspicacia vol. 1: Caleb"
   },
   {
     "name": "Otniel",
     "alignment": "positive",
     "clues": [
-      "Fu il primo giudice d'Israele.",
-      "Sconfisse il re di Aram Naharaim.",
-      "Era nipote di Caleb.",
-      "Ottenne in sposa la figlia di Caleb.",
-      "Liberò Israele dall'oppressione."
+      "Il suo nome forse significa «Dio è forza».",
+      "Era fratello minore di Caleb, o suo nipote.",
+      "Fu il primo giudice d'Israele dopo Giosuè.",
+      "Liberò Israele dal re di Mesopotamia Cusan-Risataim.",
+      "Giudicò Israele per 40 anni."
     ],
-    "fonte": "Giudici 3"
+    "fonte": "Bibbia TNM, Giudici 1:13; 3:7-11; Perspicacia vol. 2: Otniel"
   },
   {
     "name": "Ibzan",
     "alignment": "comparsa",
     "clues": [
-      "Fu giudice per sette anni e aveva molti figli.",
+      "Il suo nome è di origine ebraica, forse «splendente».",
+      "Era il successore di Iefte come giudice.",
       "Era di Betlemme.",
-      "Maritò trenta figlie fuori dalla famiglia.",
       "Ebbe trenta figli e trenta figlie.",
-      "Fu giudice d'Israele dopo Iefte."
+      "Giudicò Israele per sette anni."
     ],
-    "fonte": "Giudici 12:8–10"
+    "fonte": "Bibbia TNM, Giudici 12:8-10; Perspicacia vol. 1: Ibzan"
   },
   {
     "name": "Abdon",
     "alignment": "positive",
     "clues": [
-      "Ebbe quaranta figli e trenta nipoti che cavalcavano asini.",
-      "Fu giudice per otto anni.",
-      "Era del monte Efraim.",
-      "Ebbe figli e nipoti su settanta asini.",
-      "Governò Israele dopo Ibzan."
+      "Il suo nome significa «servire».",
+      "Era figlio di Hillel il piratonita.",
+      "Era di Efraim.",
+      "Ebbe quaranta figli e trenta nipoti che cavalcavano settanta asini.",
+      "Giudicò Israele per otto anni."
     ],
-    "fonte": "Giudici 12:13–15"
+    "fonte": "Bibbia TNM, Giudici 12:13-15; Perspicacia vol. 1: Abdon"
   },
   {
     "name": "Tola",
     "alignment": "positive",
     "clues": [
-      "Fu giudice d'Israele per ventitré anni.",
-      "Era figlio di Puà.",
-      "Viveva a Samir, sul monte Efraim.",
+      "Il suo nome significa «panno cremisi».",
       "Era della tribù di Issacar.",
-      "Fu giudice dopo Abimelec."
+      "Era figlio di Puah e viveva a Samir, in Efraim.",
+      "Liberò Israele dopo Abimelec.",
+      "Giudicò Israele per ventitré anni."
     ],
-    "fonte": "Giudici 10:1–2"
+    "fonte": "Bibbia TNM, Giudici 10:1-2; Perspicacia vol. 2: Tola"
   },
   {
     "name": "Melchisedec",
     "alignment": "positive",
     "clues": [
-      "Offrì pane e vino ad Abramo.",
-      "Era re di Salem e sacerdote del Dio altissimo.",
-      "Benedisse Abramo dopo la vittoria.",
       "Il suo nome significa «re di giustizia».",
-      "Abramo gli diede la decima."
+      "Era re di Salem e sacerdote dell'Iddio Altissimo.",
+      "Benedisse Abraamo dopo la vittoria sui re.",
+      "Abraamo gli diede la decima di tutto.",
+      "Il suo nome compare nella profezia del Salmo 110."
     ],
-    "fonte": "Genesi 14; Salmo 110"
+    "fonte": "Bibbia TNM, Genesi 14:18-20; Salmo 110:4; Ebrei 7:1-17; Perspicacia vol. 2: Melchisedec"
   },
   {
     "name": "Lot",
     "alignment": "positive",
     "clues": [
-      "La moglie si voltò a guardare la città e divenne una statua di sale.",
-      "Abitava a Sodoma.",
-      "Ospitò due angeli nella sua casa.",
-      "Fuggì con le figlie da Sodoma.",
-      "Era nipote di Abramo."
+      "Era nipote di Tera e figlio di Haran.",
+      "Era nipote di Abraamo.",
+      "Lasciò Ur con Abraamo.",
+      "Scelse di abitare a Sodoma.",
+      "Fu salvato dalla distruzione, ma sua moglie si voltò e divenne una statua di sale."
     ],
-    "fonte": "Genesi 13; 18–19"
+    "fonte": "Bibbia TNM, Genesi 11-19; Luca 17:28-32; Perspicacia vol. 2: Lot"
   },
   {
     "name": "Lamec",
     "alignment": "negative",
     "clues": [
-      "Uccise un uomo per una ferita e un giovane per un livido.",
-      "Fu padre di Iabal e di Iubal.",
+      "Il suo nome forse significa «potente».",
       "Era discendente di Caino.",
-      "Cantò un canto di vendetta alle sue mogli.",
-      "Era figlio di Metusael."
+      "Fu il primo poligamo menzionato nella Bibbia.",
+      "Le sue mogli erano Ada e Zilla.",
+      "Era padre di Noè."
     ],
-    "fonte": "Genesi 4:19–24"
+    "fonte": "Bibbia TNM, Genesi 4:17-24; 5:25-31; Perspicacia vol. 2: Lamec"
   },
   {
     "name": "Enoc",
     "alignment": "positive",
     "clues": [
-      "Non morì, ma fu portato via da Dio.",
-      "Camminò con Dio per trecento anni.",
-      "Era il settimo dopo Adamo.",
-      "Era padre di Metusalemme.",
-      "Il suo nome compare nella genealogia di Noè."
+      "Il suo nome significa «addestrato; dedicato».",
+      "Era il settimo uomo dopo Adamo.",
+      "Camminò con il vero Dio.",
+      "Profetizzò contro gli empi.",
+      "Fu trasportato via senza morire."
     ],
-    "fonte": "Genesi 5:18–24"
+    "fonte": "Bibbia TNM, Genesi 5:18-24; Ebrei 11:5; Giuda 14; Perspicacia vol. 1: Enoc"
   },
   {
     "name": "Obed",
     "alignment": "positive",
     "clues": [
-      "Fu nonno di Davide.",
-      "Era figlio di Rut e Boaz.",
       "Il suo nome significa «servitore».",
-      "Compare nella genealogia di Gesù.",
-      "Fu padre di Iesse."
+      "Era figlio di Boaz e di Rut.",
+      "Era padre di Iesse.",
+      "Era nonno di Davide.",
+      "Era antenato di Gesù."
     ],
-    "fonte": "Rut 4"
+    "fonte": "Bibbia TNM, Rut 4:17-22; Matteo 1:5; Perspicacia vol. 2: Obed"
   },
   {
-    "name": "Abia (re di Giuda)",
+    "name": "Abia",
     "alignment": "negative",
     "clues": [
-      "Combatté contro Geroboamo e vinse una battaglia.",
+      "Il suo nome significa «mio padre è Geova».",
       "Era figlio di Roboamo.",
-      "Regnò tre anni su Gerusalemme.",
-      "Ebbe il cuore non perfetto davanti al Signore.",
-      "Fu padre di Asa."
+      "Era re di Giuda per tre anni.",
+      "Combatté contro Geroboamo.",
+      "Fu sconfitto e morì."
     ],
-    "fonte": "1 Re 14–15; 2 Cronache 13"
+    "fonte": "Bibbia TNM, 1 Re 14:31; 15:1-8; 2 Cronache 13; Perspicacia vol. 1: Abia"
   },
   {
     "name": "Asa",
     "alignment": "positive",
     "clues": [
-      "Tolse gli idoli e fece tagliare il palo della dea Ascera.",
-      "Fece cercare il Signore con tutto il cuore.",
-      "Pregò il Signore quando venne attaccato dal re d'Etiopia.",
-      "Fece deporre sua madre dal ruolo di regina madre.",
-      "Era figlio di Abia."
+      "Era figlio di Abia e nipote di Roboamo.",
+      "Fu il terzo re di Giuda dopo la divisione.",
+      "Regnò per 41 anni.",
+      "Eliminò gli idoli dal paese.",
+      "Sconfisse l'esercito etiope di Zerac con l'aiuto di Geova."
     ],
-    "fonte": "1 Re 15; 2 Cronache 14–16"
+    "fonte": "Bibbia TNM, 1 Re 15:8-24; 2 Cronache 14-16; Perspicacia vol. 1: Asa"
   },
   {
     "name": "Baasa",
     "alignment": "negative",
     "clues": [
-      "Uccise il re Nadab e sterminò la casa di Geroboamo.",
-      "Costruì Rama per bloccare i movimenti di Asa.",
-      "Il profeta Ieu lo condannò per i suoi peccati.",
-      "Regnò su Israele per ventiquattro anni.",
-      "Era un comandante dell'esercito di Issacar."
+      "Era figlio di Ahia.",
+      "Era della tribù di Issacar.",
+      "Uccise il re Nadab e prese il trono.",
+      "Sterminò tutta la casa di Geroboamo.",
+      "Il profeta Ieu annunciò la sua rovina."
     ],
-    "fonte": "1 Re 15–16"
+    "fonte": "Bibbia TNM, 1 Re 15:27-34; 16:1-7; Perspicacia vol. 1: Baasa"
   },
   {
-    "name": "Gedalia",
+    "name": "Ghedalia",
     "alignment": "comparsa",
     "clues": [
+      "Il suo nome significa «Geova è grande».",
       "Fu nominato governatore di Giuda dai babilonesi.",
-      "Il suo nome compare nella rivolta di Ismaele.",
-      "Era figlio di Achicam.",
-      "Fu ucciso durante un banchetto a Mispa.",
-      "Invitò i giudei rimasti a servire Babilonia."
+      "Aveva sede a Mizpa.",
+      "Consigliò ai giudei rimasti di sottomettersi a Babilonia.",
+      "Fu ucciso da Ismaele, figlio di Netania."
     ],
-    "fonte": "2 Re 25; Geremia 40–41"
+    "fonte": "Bibbia TNM, 2 Re 25:22-25; Geremia 40-41; Perspicacia vol. 1: Ghedalia"
   }
 ]

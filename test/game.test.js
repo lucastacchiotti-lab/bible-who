@@ -71,6 +71,7 @@ async function startGame(turnsPerPlayer = 1) {
   const started = await emit(host, 'start');
   assert.equal(started.ok, true);
   await waitFor(() => host.last?.phase === 'turn', 'fase turn');
+  await waitFor(() => guest.last?.phase === 'turn', 'fase turn per l\'ospite');
   const narratorId = host.last.turn.narratorId;
   const narrator = narratorId === created.playerId ? host : guest;
   const other = narrator === host ? guest : host;
