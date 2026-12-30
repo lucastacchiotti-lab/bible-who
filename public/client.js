@@ -277,7 +277,7 @@ function coverInfo(canSwipe, shown) {
   let hint;
   const sub = ''; // nessuna didascalia sotto lo scorrimento: resta solo il testo in grassetto
   if (state.isNarrator) {
-    hint = canSwipe ? (done ? 'RIVELA' : `Scorri per scoprire l'indizio ${shown + 1}`) : `Aspettano: ${waiting}`;
+    hint = canSwipe ? (done ? 'RIVELA' : `Scorri per scoprire l'indizio ${shown + 1}`) : `In attesa di: ${waiting}`;
   } else {
     hint = done ? 'Il narratore sta per rivelare' : `Il narratore sta per scoprire l'indizio ${shown + 1}`;
   }

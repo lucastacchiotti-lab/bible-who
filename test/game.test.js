@@ -325,3 +325,13 @@ test('creare una stanza richiede il PIN corretto', async () => {
   assert.equal(none.ok, false);
   close(sock);
 });
+
+test('tutti hanno risposto (senza passo): un solo scorrimento porta alla rivelazione', async () => {
+  const g = await startGame();
+  await emit(g.narrator, 'showClue');
+  await waitFor(() => g.narrator.last.turn.clueIndex === 1, 'indizio 1');
+  await emit(g.other, 'guess', { text: 'risposta' });
+  assert.equal((await emit(g.narrator, 'showClue')).ok, true);
+  await waitFor(() => g.other.last.phase === 'approving', 'rivelazione');
+  close(g.host, g.guest);
+});
