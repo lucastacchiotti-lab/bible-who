@@ -63,7 +63,7 @@ async function waitFor(pred, what = 'condizione') {
 async function startGame(turnsPerPlayer = 1) {
   const host = await connect();
   const guest = await connect();
-  const created = await emit(host, 'create', { name: 'Anna', numPlayers: 2, turnsPerPlayer });
+  const created = await emit(host, 'create', { pin: '19142414', name: 'Anna', numPlayers: 2, turnsPerPlayer });
   assert.equal(created.ok, true);
   const joined = await emit(guest, 'join', { code: created.code, name: 'Bruno' });
   assert.equal(joined.ok, true);
@@ -89,7 +89,7 @@ after(() => server && server.kill());
 
 test('creazione stanza: codice a 4 lettere e lobby', async () => {
   const host = await connect();
-  const res = await emit(host, 'create', { name: 'Anna', numPlayers: 3, turnsPerPlayer: 2 });
+  const res = await emit(host, 'create', { pin: '19142414', name: 'Anna', numPlayers: 3, turnsPerPlayer: 2 });
   assert.equal(res.ok, true);
   assert.match(res.code, /^[A-HJ-NP-Z]{4}$/);
   await waitFor(() => host.last, 'stato iniziale');
@@ -101,7 +101,7 @@ test('creazione stanza: codice a 4 lettere e lobby', async () => {
 test('join: secondo giocatore entra e la stanza è in lobby', async () => {
   const host = await connect();
   const guest = await connect();
-  const created = await emit(host, 'create', { name: 'Anna', numPlayers: 2, turnsPerPlayer: 1 });
+  const created = await emit(host, 'create', { pin: '19142414', name: 'Anna', numPlayers: 2, turnsPerPlayer: 1 });
   const res = await emit(guest, 'join', { code: created.code.toLowerCase(), name: 'Bruno' });
   assert.equal(res.ok, true);
   await waitFor(() => host.last?.players.length === 2, 'due giocatori');
@@ -243,3 +243,13 @@ for (let k = 1; k <= 5; k++) {
     close(g.host, g.guest);
   });
 }
+
+test('creare una stanza richiede il PIN corretto', async () => {
+  const sock = await connect();
+  const wrong = await emit(sock, 'create', { pin: '0000', name: 'Anna', numPlayers: 2, turnsPerPlayer: 1 });
+  assert.equal(wrong.ok, false);
+  assert.match(wrong.error, /PIN/);
+  const none = await emit(sock, 'create', { name: 'Anna', numPlayers: 2, turnsPerPlayer: 1 });
+  assert.equal(none.ok, false);
+  close(sock);
+});

@@ -272,3 +272,8 @@ ol.rows { list-style: none; margin: 0; padding: 0; flex: 1; min-height: 0; displ
   .icon-btn { width: 36px; height: 36px; }
   .cover.compact .hint { font-size: 18px; }
 }
+
+/* Banner "Crea una stanza": riservato all'organizzatore */
+button.banner { display: flex; align-items: center; gap: 14px; text-align: left; background: var(--yellow); color: var(--ink); padding: 16px; margin: 14px 0; }
+button.banner small { display: block; font-size: 13px; font-weight: 800; margin-top: 2px; }
+.bn-ico { flex: 0 0 auto; width: 44px; height: 44px; display: grid; place-items: center; background: var(--paper); border: var(--bw) solid var(--ink); border-radius: 10px; font-size: 26px; font-weight: 900; line-height: 1; }

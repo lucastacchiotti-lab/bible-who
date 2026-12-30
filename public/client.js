@@ -44,12 +44,22 @@ function nameOf(id) {
   return state?.players.find((p) => p.id === id)?.name ?? '?';
 }
 
+// Creazione stanza: solo dopo il PIN organizzatore (tenuto in memoria, mai salvato)
+let showCreate = false;
+let createPin = null;
+
 function createRoom() {
   const name = document.getElementById('name').value;
   const numPlayers = Number(document.getElementById('numPlayers').value);
   const turnsPerPlayer = Number(document.getElementById('turnsPerPlayer').value);
-  socket.emit('create', { name, numPlayers, turnsPerPlayer }, (res) => {
-    if (!res.ok) return alert(res.error);
+  socket.emit('create', { name, numPlayers, turnsPerPlayer, pin: createPin }, (res) => {
+    if (!res.ok) {
+      if (/PIN/.test(res.error)) createPin = null; // PIN errato: si richiede di nuovo
+      alert(res.error);
+      return render();
+    }
+    showCreate = false;
+    createPin = null;
     saveSession({ code: res.code, playerId: res.playerId });
   });
 }
@@ -106,22 +116,33 @@ function optionsHtml(from, to, selected) {
 }
 
 function home() {
-  return `${title()}
-    <section class="panel">
-      <h3>Crea una stanza</h3>
-      <label class="field"><span>Il tuo nome</span><input id="name" type="text" maxlength="20" placeholder="Es. Anna"></label>
-      <div class="row2">
-        <label class="field"><span>Giocatori</span><select id="numPlayers">${optionsHtml(2, 10, 4)}</select></label>
-        <label class="field"><span>Turni a testa</span><select id="turnsPerPlayer">${optionsHtml(1, 10, 2)}</select></label>
-      </div>
-      <button class="gold" data-act="create">Crea stanza</button>
-    </section>
-    <section class="panel">
+  const join = `<section class="panel">
       <h3>Entra in una stanza</h3>
       <label class="field"><span>Il tuo nome</span><input id="joinName" type="text" maxlength="20" placeholder="Es. Bruno"></label>
       <label class="field"><span>Codice stanza</span><input id="code" class="code-input" type="text" maxlength="4" placeholder="ABCD" autocapitalize="characters"></label>
-      <button data-act="join">Entra</button>
+      <button class="gold" data-act="join">Entra</button>
     </section>`;
+  let create;
+  if (!showCreate) {
+    create = `<button class="banner" data-act="openCreate"><span class="bn-ico">+</span><span><b>Crea una stanza</b><small>Riservato all'organizzatore</small></span></button>`;
+  } else if (!createPin) {
+    create = `<section class="panel">
+        <h3>PIN organizzatore</h3>
+        <label class="field"><span>PIN</span><input id="pin" type="password" inputmode="numeric" maxlength="12" placeholder="••••••••"></label>
+        <div class="actions"><button class="ghost" data-act="closeCreate">Annulla</button><button class="gold" data-act="pin">Continua</button></div>
+      </section>`;
+  } else {
+    create = `<section class="panel">
+        <h3>Crea una stanza</h3>
+        <label class="field"><span>Il tuo nome</span><input id="name" type="text" maxlength="20" placeholder="Es. Anna"></label>
+        <div class="row2">
+          <label class="field"><span>Giocatori</span><select id="numPlayers">${optionsHtml(2, 10, 4)}</select></label>
+          <label class="field"><span>Turni a testa</span><select id="turnsPerPlayer">${optionsHtml(1, 10, 2)}</select></label>
+        </div>
+        <div class="actions"><button class="ghost" data-act="closeCreate">Annulla</button><button class="gold" data-act="create">Crea stanza</button></div>
+      </section>`;
+  }
+  return `${title()}${join}${create}`;
 }
 
 function lobby() {
@@ -531,6 +552,14 @@ document.addEventListener('click', (e) => {
   if (!el) return;
   switch (el.dataset.act) {
     case 'create': return createRoom();
+    case 'openCreate': showCreate = true; return render();
+    case 'closeCreate': showCreate = false; createPin = null; return render();
+    case 'pin': {
+      const v = document.getElementById('pin').value.trim();
+      if (!v) return;
+      createPin = v;
+      return render();
+    }
     case 'join': return joinRoom();
     case 'leave': return clearSession();
     case 'configure':

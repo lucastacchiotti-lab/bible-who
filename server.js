@@ -11,6 +11,8 @@ const MIN_PLAYERS = 2;
 const MAX_PLAYERS = 10;
 const MAX_TURNS = 10;
 const ROOM_TTL_MS = 30 * 60 * 1000;
+// PIN per creare le stanze: solo chi lo conosce può crearne. Su Render si può cambiare con la variabile CREATE_PIN.
+const CREATE_PIN = process.env.CREATE_PIN || '19142414';
 
 const app = express();
 app.use(express.static(path.join(__dirname, 'public')));
@@ -124,7 +126,8 @@ io.on('connection', (socket) => {
     return Boolean(r && (r.phase === 'turn' || r.phase === 'approving') && narrator(r).id === playerId);
   };
 
-  socket.on('create', ({ name, numPlayers, turnsPerPlayer } = {}, ack) => {
+  socket.on('create', ({ name, numPlayers, turnsPerPlayer, pin } = {}, ack) => {
+    if (String(pin ?? '') !== CREATE_PIN) return fail(ack, 'PIN non valido');
     const nm = cleanName(name);
     const n = Number(numPlayers);
     const t = Number(turnsPerPlayer);
