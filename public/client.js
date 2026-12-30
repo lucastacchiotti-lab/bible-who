@@ -134,7 +134,7 @@ function home() {
     </section>`;
   let create;
   if (!showCreate) {
-    create = `<button class="banner" data-act="openCreate"><span class="bn-ico">+</span><span><b>Crea una stanza</b><small>Riservato all'organizzatore</small></span></button>`;
+    create = `<button class="banner" data-act="openCreate"><span class="bn-ico">+</span><span><b>Crea una stanza</b><small>PIN richiesto</small></span></button>`;
   } else if (!createPin) {
     create = `<section class="panel">
         <h3>PIN organizzatore</h3>
@@ -153,7 +153,7 @@ function home() {
         <div class="actions"><button class="ghost" data-act="closeCreate">Annulla</button><button class="gold" data-act="create">Crea stanza</button></div>
       </section>`;
   }
-  const cards = `<button class="banner" data-act="schede"><span class="bn-ico">≡</span><span><b>Schede personaggi</b><small>Riservato all'organizzatore · PIN richiesto</small></span></button>`;
+  const cards = `<button class="banner" data-act="schede"><span class="bn-ico">≡</span><span><b>Schede personaggi</b><small>PIN richiesto</small></span></button>`;
   return `${title()}${join}${create}${cards}`;
 }
 
@@ -275,13 +275,11 @@ function coverInfo(canSwipe, shown) {
   const done = shown >= CLUE_ROWS;
   const waiting = (state.turn?.waitingIds ?? []).map(nameOf).join(', ');
   let hint;
-  let sub;
+  const sub = ''; // nessuna didascalia sotto lo scorrimento: resta solo il testo in grassetto
   if (state.isNarrator) {
     hint = canSwipe ? (done ? 'RIVELA' : `Scorri per scoprire l'indizio ${shown + 1}`) : `Aspettano: ${waiting}`;
-    sub = canSwipe ? 'Un gesto, un indizio' : 'Risposta o passo di tutti';
   } else {
     hint = done ? 'Il narratore sta per rivelare' : `Il narratore sta per scoprire l'indizio ${shown + 1}`;
-    sub = 'Attendi il narratore';
   }
   return { hint, sub, done, swipe: canSwipe };
 }
