@@ -348,6 +348,7 @@ let enterNext = false; // la prossima schermata "approving" sale dal basso
 
 function revealStage() {
   revealing = true;
+  lastPhase = 'reveal'; // altrimenti render() rilancia la rivelazione in loop
   app.innerHTML = turnView(true); // slot risposta vuoto durante la rivelazione
   finishRender(); // velo sulla riga della parola
   const screen = document.querySelector('.screen');
