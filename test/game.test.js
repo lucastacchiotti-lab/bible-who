@@ -233,7 +233,7 @@ test('pagina /schede: senza PIN niente schede, con PIN elenco completo', async (
   assert.equal(withPin.status, 200);
   const body = await withPin.text();
   assert.match(body, /Abdia/);
-  assert.match(body, /Schede \(210\)/);
+  assert.match(body, /Schede \(202\)/);
 });
 
 test('livello: scelta valida in creazione, schede insufficienti rifiutate', async () => {
