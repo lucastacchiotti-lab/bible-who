@@ -175,13 +175,13 @@ io.on('connection', (socket) => {
 
   socket.on('join', ({ code, name, playerId: savedId } = {}, ack) => {
     const r = rooms.get(String(code || '').toUpperCase().trim());
-    if (!r) return fail(ack, 'Stanza non trovata');
+    if (!r) return fail(ack, 'Saletta non trovata');
     let p = savedId ? r.players.find((x) => x.id === savedId) : null;
     if (!p) {
       if (r.phase !== 'lobby') return fail(ack, 'Partita già iniziata');
       const nm = cleanName(name);
       if (!nm) return fail(ack, 'Inserisci un nome');
-      if (r.players.length >= r.numPlayers) return fail(ack, 'Stanza piena');
+      if (r.players.length >= r.numPlayers) return fail(ack, 'Saletta piena');
       p = { id: randomId(), name: nm, score: 0, socketId: null };
       r.players.push(p);
     }

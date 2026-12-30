@@ -127,14 +127,14 @@ function optionsHtml(from, to, selected) {
 
 function home() {
   const join = `<section class="panel">
-      <h3>Entra in una stanza</h3>
+      <h3>Entra in una saletta</h3>
       <label class="field"><span>Il tuo nome</span><input id="joinName" type="text" maxlength="20" placeholder="Es. Charles T. Russel"></label>
-      <label class="field"><span>Codice stanza</span><input id="code" class="code-input" type="text" maxlength="4" placeholder="ABCD" autocapitalize="characters"></label>
+      <label class="field"><span>Codice saletta</span><input id="code" class="code-input" type="text" maxlength="4" placeholder="ABCD" autocapitalize="characters"></label>
       <button class="gold" data-act="join">Entra</button>
     </section>`;
   let create;
   if (!showCreate) {
-    create = `<button class="banner" data-act="openCreate"><span class="bn-ico">+</span><span><b>Crea una stanza</b><small>Riservato all'organizzatore</small></span></button>`;
+    create = `<button class="banner" data-act="openCreate"><span class="bn-ico">+</span><span><b>Crea una saletta</b><small>Riservato all'organizzatore</small></span></button>`;
   } else if (!createPin) {
     create = `<section class="panel">
         <h3>PIN organizzatore</h3>
@@ -143,14 +143,14 @@ function home() {
       </section>`;
   } else {
     create = `<section class="panel">
-        <h3>Crea una stanza</h3>
+        <h3>Crea una saletta</h3>
         <label class="field"><span>Il tuo nome</span><input id="name" type="text" maxlength="20" placeholder="Es. Charles T. Russel"></label>
         <div class="row2">
           <label class="field"><span>Giocatori</span><select id="numPlayers">${optionsHtml(2, 10, 4)}</select></label>
           <label class="field"><span>Turni a testa</span><select id="turnsPerPlayer">${optionsHtml(1, 10, 2)}</select></label>
         </div>
         <label class="field"><span>Schede</span><select id="level">${levelOptions('misto')}</select></label>
-        <div class="actions"><button class="ghost" data-act="closeCreate">Annulla</button><button class="gold" data-act="create">Crea stanza</button></div>
+        <div class="actions"><button class="ghost" data-act="closeCreate">Annulla</button><button class="gold" data-act="create">Crea saletta</button></div>
       </section>`;
   }
   const cards = `<button class="banner" data-act="schede"><span class="bn-ico">≡</span><span><b>Schede personaggi</b><small>Riservato all'organizzatore</small></span></button>`;
@@ -183,7 +183,7 @@ function lobby() {
     : `<section class="panel"><p class="muted">In attesa che l'host avvii la partita: ${cfg.numPlayers} giocatori, ${cfg.turnsPerPlayer} turni a testa, schede: ${esc(levelLabel(cfg.level))}.</p></section>`;
   return `<section class="lobby-hero"><div class="kicker">Sala d'attesa</div></section>${title()}
     <section class="code-tile">
-      <div class="label">Codice stanza</div>
+      <div class="label">Codice saletta</div>
       <div class="code">${esc(state.code)}</div>
       <div class="sub">Condividilo con gli amici</div>
       <button class="copy-btn ghost" data-act="copy">Copia codice</button>
@@ -191,7 +191,7 @@ function lobby() {
     <h4 class="sec-h">Giocatori ${state.players.length}/${cfg.numPlayers}</h4>
     <div class="seats">${seats}${empty}</div>
     ${controls}
-    <p class="leave"><button class="small danger" data-act="leave">Esci dalla stanza</button></p>`;
+    <p class="leave"><button class="small danger" data-act="leave">Esci dalla saletta</button></p>`;
 }
 
 // Barra in alto: titolo e pulsante Punti (la classifica si apre e si chiude toccando altrove)
