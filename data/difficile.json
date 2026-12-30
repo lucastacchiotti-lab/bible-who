@@ -15,7 +15,7 @@
     "name": "Iabin",
     "alignment": "negative",
     "clues": [
-      "Il suo nome forse significa «che discerne; che ha intendimento».",
+      "Formò una coalizione di re del nord di Canaan.",
       "Formò una coalizione di re del nord di Canaan contro Giosuè.",
       "Fu sconfitto alle acque di Merom.",
       "Era re di Hazor, città cananea.",
@@ -39,9 +39,9 @@
     "name": "Iael",
     "alignment": "positive",
     "clues": [
-      "Il suo nome significa «capra di montagna».",
-      "Era moglie di Heber il chenita, quindi non israelita.",
       "Diede a Sisera del latte cagliato in una grande scodella da banchetto.",
+      "Era moglie di Heber il chenita, quindi non israelita.",
+      "Il suo nome significa «capra di montagna».",
       "Lo coprì con una coperta e gli chiese di fare la guardia all'ingresso della tenda.",
       "Uccise Sisera mentre dormiva."
     ],
@@ -51,7 +51,7 @@
     "name": "Eglon",
     "alignment": "negative",
     "clues": [
-      "Il suo nome significa «vitello».",
+      "Il mancino Eud gli disse: «Ho una parola segreta per te, o re».",
       "Era re di Moab e oppresse Israele per 18 anni.",
       "Capeggiò una coalizione di Moab, Ammon e Amalec.",
       "Fu ucciso nella fresca camera sulla terrazza del suo palazzo.",
@@ -75,9 +75,9 @@
     "name": "Abimelec (figlio di Gedeone)",
     "alignment": "negative",
     "clues": [
-      "Il suo nome significa «mio padre è re».",
-      "Era figlio di Gedeone, nato da una concubina a Sichem.",
       "Uccise settanta fratelli su un unico masso.",
+      "Era figlio di Gedeone, nato da una concubina a Sichem.",
+      "Il suo nome significa «mio padre è re».",
       "Si proclamò re di Sichem.",
       "Morì quando una donna gli lanciò una pietra di mola sul capo."
     ],
@@ -135,7 +135,7 @@
     "name": "Mical",
     "alignment": "comparsa",
     "clues": [
-      "Il suo nome forse significa «chi è simile a Dio?».",
+      "Saul le offrì in cambio cento prepuzi di filistei, che Davide gliene portò 200.",
       "Era figlia minore di Saul.",
       "Saul la offrì a Davide in cambio di cento prepuzi di filistei.",
       "Davide ne presentò 200, e sposò Mical.",
@@ -147,7 +147,7 @@
     "name": "Uria l'ittita",
     "alignment": "positive",
     "clues": [
-      "Il suo nome significa «la mia luce è Geova».",
+      "Era uno dei guerrieri stranieri di Davide.",
       "Era ittita, uno dei guerrieri stranieri di Davide.",
       "Probabilmente aveva abbracciato l'adorazione di Geova.",
       "Rifiutò di andare a casa, anche quando Davide lo fece ubriacare.",
@@ -171,9 +171,9 @@
     "name": "Ioab",
     "alignment": "negative",
     "clues": [
-      "Il suo nome significa «Geova è padre».",
-      "Era figlio di Seraia, discendente di Chenaz della tribù di Giuda.",
       "Era nipote di Davide, figlio della sorella Zeruia.",
+      "Era figlio di Seraia, discendente di Chenaz della tribù di Giuda.",
+      "Il suo nome significa «Geova è padre».",
       "Aveva due fratelli, Abisai e Asael.",
       "Era chiamato «padre» della valle degli artigiani, Ghe-Arasim."
     ],
@@ -183,7 +183,7 @@
     "name": "Ioiada",
     "alignment": "positive",
     "clues": [
-      "Il suo nome è forma abbreviata di Ieoiada, «Geova conosca».",
+      "Lavorò alla riparazione della Porta della Città Vecchia al tempo di Neemia.",
       "Aiutò a riparare la Porta della Città Vecchia.",
       "Era pronipote di Iesua.",
       "Un suo figlio sposò una figlia di Sanballat, e Neemia lo cacciò.",
@@ -207,7 +207,7 @@
     "name": "Naaman",
     "alignment": "positive",
     "clues": [
-      "Il suo nome forse significa «essere piacevole».",
+      "Era comandante dell'esercito siro nel X secolo a.E.V.",
       "Servì durante il regno di Ben-Adad II in Siria.",
       "Fu comandante dell'esercito siro nel X secolo a.E.V.",
       "Per mezzo di lui Geova diede salvezza alla Siria.",
@@ -219,9 +219,9 @@
     "name": "Giezi",
     "alignment": "negative",
     "clues": [
-      "Il suo nome forse significa «valle della visione».",
-      "Era il servitore di Eliseo.",
       "Era avido e cercò di ottenere denaro da Naaman.",
+      "Era il servitore di Eliseo.",
+      "Il suo nome forse significa «valle della visione».",
       "Mentì al suo padrone.",
       "Fu colpito dalla lebbra di Naaman."
     ],
@@ -243,7 +243,7 @@
     "name": "Acab",
     "alignment": "negative",
     "clues": [
-      "Il suo nome significa «fratello del padre».",
+      "Regnò 22 anni in Samaria, a partire dal 940 a.E.V. circa.",
       "Regnò 22 anni in Samaria a partire dal 940 a.E.V. circa.",
       "Sposò Izebel, figlia di Etbaal re di Sidone.",
       "Continuò il culto dei vitelli d'oro istituito da Geroboamo.",
@@ -255,8 +255,8 @@
     "name": "Izebel",
     "alignment": "negative",
     "clues": [
-      "Il suo nome forse significa «Dov'è il sublime?».",
       "Era figlia di Etbaal, re di Sidone.",
+      "Il suo nome forse significa «Dov'è il sublime?».",
       "Fu una fervente sostenitrice del baalismo.",
       "Era moglie di Acab, re di Israele.",
       "Ordinò che fossero uccisi tutti i profeti di Geova, ma Abdia ne nascose cento."
@@ -267,9 +267,9 @@
     "name": "Ezechia",
     "alignment": "positive",
     "clues": [
-      "Il suo nome significa «Geova rafforza».",
-      "Salì al trono nel «terzo anno di Oshea» re d'Israele.",
       "Promosse la vera adorazione anche nel territorio d'Israele.",
+      "Salì al trono nel «terzo anno di Oshea» re d'Israele.",
+      "Il suo nome significa «Geova rafforza».",
       "Fu re di Giuda dal 745 al 717 a.E.V.",
       "Si tenne stretto a Geova, come Davide suo antenato."
     ],
@@ -279,9 +279,9 @@
     "name": "Manasse",
     "alignment": "negative",
     "clues": [
-      "Il suo nome significa «uno che fa dimenticare».",
-      "Giuseppe disse: «Dio mi ha fatto dimenticare tutto il mio affanno».",
       "Giacobbe anteppose Efraim a lui nella benedizione.",
+      "Giuseppe disse: «Dio mi ha fatto dimenticare tutto il mio affanno».",
+      "Il suo nome significa «uno che fa dimenticare».",
       "Era figlio di Giuseppe e di Asenat, figlia di Potifera sacerdote di On.",
       "Era il figlio primogenito di Giuseppe."
     ],
@@ -291,7 +291,7 @@
     "name": "Giosia",
     "alignment": "positive",
     "clues": [
-      "Il suo nome forse significa «Geova ha sanato».",
+      "A soli otto anni diventò re di Giuda.",
       "Ebbe due mogli, Amutal e Zebida.",
       "Nell'8º anno del suo regno si accinse a conoscere la volontà di Geova.",
       "Salì al trono a otto anni, dopo l'assassinio del padre.",
@@ -303,9 +303,9 @@
     "name": "Ester",
     "alignment": "positive",
     "clues": [
-      "Il suo nome ebraico era Adassa, che significa «mirto».",
-      "Era una ragazza ebrea orfana della tribù di Beniamino.",
       "Era cugina e figlia adottiva di Mardocheo.",
+      "Era una ragazza ebrea orfana della tribù di Beniamino.",
+      "Il suo nome ebraico era Adassa, che significa «mirto».",
       "Fu scelta come regina del re Assuero.",
       "Chiese al re di salvare il suo popolo dal decreto di Aman."
     ],
@@ -363,7 +363,7 @@
     "name": "Esdra",
     "alignment": "positive",
     "clues": [
-      "Il suo nome significa «aiuto».",
+      "Era sacerdote aaronnico, discendente di Eleazaro e Fineas.",
       "Era sacerdote discendente di Eleazaro e Fineas.",
       "Conosceva bene l'ebraico e l'aramaico.",
       "Probabilmente scrisse anche i due libri di Cronache.",
@@ -375,7 +375,7 @@
     "name": "Zorobabele",
     "alignment": "positive",
     "clues": [
-      "Il suo nome è di origine accadica e significa «seme di Babele».",
+      "Era legalmente figlio di Sealtiel, ma probabilmente di Pedaia.",
       "Probabilmente era figlio di Pedaia, ma fu riconosciuto come figlio di Sealtiel.",
       "Sembra che il suo nome ufficiale o babilonese fosse Sesbazzar.",
       "Ebbe sette figli e una figlia, Selomit.",
@@ -399,9 +399,9 @@
     "name": "Ahimelec (sacerdote di Nob)",
     "alignment": "positive",
     "clues": [
-      "Il suo nome significa «mio fratello è re».",
-      "Era figlio di Ahitub e discendente di Eli.",
       "Era sommo sacerdote presso il tabernacolo a Nob.",
+      "Era figlio di Ahitub e discendente di Eli.",
+      "Il suo nome significa «mio fratello è re».",
       "Aiutò Davide senza sapere che era ricercato da Saul.",
       "Fu massacrato da Doeg l'edomita, insieme a 84 sacerdoti."
     ],
@@ -411,9 +411,9 @@
     "name": "Bileam",
     "alignment": "negative",
     "clues": [
-      "Il suo nome forse significa «inghiottitore».",
-      "Era un profeta non israelita.",
       "Il suo asino parlò e gli impedì di proseguire.",
+      "Era un profeta non israelita.",
+      "Il suo nome forse significa «inghiottitore».",
       "Fu pagato da Balak per maledire Israele.",
       "Consigliò ai moabiti di indurre Israele all'immoralità."
     ],
@@ -423,9 +423,9 @@
     "name": "Balak",
     "alignment": "negative",
     "clues": [
-      "Il suo nome significa «devastatore».",
-      "Era re di Moab.",
       "Chiamò Bileam perché maledicesse Israele.",
+      "Era re di Moab.",
+      "Il suo nome significa «devastatore».",
       "Offrì denaro e onori a Bileam.",
       "Fu sconfitto con il popolo di Madian."
     ],
@@ -447,8 +447,8 @@
     "name": "Eliab",
     "alignment": "comparsa",
     "clues": [
-      "Il suo nome significa «il mio Dio è padre».",
       "Il terzo giorno presentò la sua offerta per l'inaugurazione dell'altare.",
+      "Il suo nome significa «il mio Dio è padre».",
       "Comandava l'esercito della sua tribù, nella divisione di Giuda.",
       "Fu uno dei 12 capi principali che aiutarono Mosè a contare i figli d'Israele.",
       "Era figlio di Helon, della tribù di Zabulon."
@@ -459,7 +459,7 @@
     "name": "Abner",
     "alignment": "negative",
     "clues": [
-      "Il suo nome significa «padre è una lampada».",
+      "Giuseppe Flavio lo considerava cugino di Saul.",
       "Era figlio di Ner, della tribù di Beniamino.",
       "Comandava l'esercito di Saul, che a volte contava 200.000 uomini.",
       "Sedeva a tavola accanto al re in occasioni speciali.",
@@ -483,9 +483,9 @@
     "name": "Absalom",
     "alignment": "negative",
     "clues": [
-      "Il suo nome significa «padre [cioè, Dio] è pace».",
-      "Sua madre Maaca era figlia di Talmai re di Ghesur.",
       "La sua capigliatura, tagliata una volta all'anno, pesava circa 2,3 kg.",
+      "Sua madre Maaca era figlia di Talmai re di Ghesur.",
+      "Il suo nome significa «padre [cioè, Dio] è pace».",
       "Era il terzo dei sei figli di Davide nati a Ebron.",
       "Ebbe tre figli e una figlia."
     ],
@@ -555,7 +555,7 @@
     "name": "Raab",
     "alignment": "positive",
     "clues": [
-      "Il suo nome forse significa «ampia; larga».",
+      "Ospitò due spie israelite nella primavera del 1473 a.E.V.",
       "Il termine ebraico usato per lei implica sempre una relazione illecita.",
       "Nella primavera del 1473 a.E.V. due spie israelite trovarono alloggio in casa sua.",
       "Ospitò le spie a Gerico e divenne adoratrice di Geova.",
@@ -567,7 +567,7 @@
     "name": "Hazael",
     "alignment": "negative",
     "clues": [
-      "Il suo nome significa «Dio ha guardato».",
+      "Cominciò a regnare all'epoca di Ieoram re d'Israele, ca. 917 a.E.V.",
       "Non era di stirpe reale: era alto funzionario di Ben-Adad II.",
       "Elia ricevette l'ordine di ungerlo re sulla Siria.",
       "Fu mandato a Damasco con un dono per il profeta Eliseo.",
@@ -591,7 +591,7 @@
     "name": "Mefiboset",
     "alignment": "positive",
     "clues": [
-      "Era chiamato anche Merib-Baal.",
+      "Era uno dei due figli di Saul e di Rizpa, figlia di Aia.",
       "Era figlio zoppo di Gionatan.",
       "Davide lo fece portare a Gerusalemme.",
       "Fu calunniato da Ziba, come racconta la Bibbia.",
@@ -603,9 +603,9 @@
     "name": "Ioram (re d'Israele)",
     "alignment": "negative",
     "clues": [
-      "Il suo nome significa «Geova è alto».",
-      "Era figlio di Acab e Izebel.",
       "Fu ferito in battaglia a Ramot-Galaad.",
+      "Era figlio di Acab e Izebel.",
+      "Il suo nome significa «Geova è alto».",
       "Fu colpito da una freccia di Ieu.",
       "Il suo cadavere fu gettato nel campo di Nabot."
     ],
@@ -615,7 +615,7 @@
     "name": "Acazia",
     "alignment": "negative",
     "clues": [
-      "Il suo nome significa «Geova ha afferrato».",
+      "Ebbe un incidente e morì prematuramente, senza soggiogare Moab.",
       "Seguì i genitori idolatri nell'adorazione di Baal.",
       "Moab si ribellò alla sua morte, ed egli non tentò di soggiogarlo.",
       "Fu re d'Israele per due anni a partire dal 919 a.E.V. circa.",
@@ -627,9 +627,9 @@
     "name": "Ieu",
     "alignment": "negative",
     "clues": [
-      "Il suo nome forse significa «Geova è egli».",
-      "Elia ricevette l'ordine di ungere tre uomini, fra cui Ieu come re d'Israele.",
       "Era figlio di Giosafat e nipote di Nimsi.",
+      "Elia ricevette l'ordine di ungere tre uomini, fra cui Ieu come re d'Israele.",
+      "Il suo nome forse significa «Geova è egli».",
       "Fu re d'Israele dal 904 circa fino all'877 a.E.V.",
       "Era un re di Israele, non di Giuda."
     ],
@@ -639,7 +639,7 @@
     "name": "Sanballat",
     "alignment": "negative",
     "clues": [
-      "Il suo nome significa «[il dio-luna] Sin ha salvato».",
+      "Cospirò con altri oppositori per combattere contro Gerusalemme.",
       "Era oronita, forse di Bet-Oron o Oronaim.",
       "Un papiro di Elefantina lo identifica come governatore di Samaria.",
       "Insieme a Tobia e Ghesem derideva gli ebrei come ribelli al re di Persia.",
@@ -663,7 +663,7 @@
     "name": "Giosuè",
     "alignment": "positive",
     "clues": [
-      "In origine si chiamava Oshea.",
+      "Nel 1513 a.E.V. era a Refidim con gli israeliti, poco dopo la liberazione dall'Egitto.",
       "Il suo nome significa «Geova è salvezza».",
       "Era efraimita e ministro di Mosè.",
       "Assunse il comando contro gli amalechiti a Refidim.",
@@ -675,7 +675,7 @@
     "name": "Caleb",
     "alignment": "positive",
     "clues": [
-      "Il suo nome significa «cane».",
+      "A 40 anni fu uno dei 12 esploratori mandati da Mosè a Canaan.",
       "Esplorò il paese di Canaan per 40 giorni insieme a Giosuè.",
       "Affrontò l'opposizione di tutti gli altri esploratori.",
       "Era zio di Otniel.",
@@ -711,7 +711,7 @@
     "name": "Abdon",
     "alignment": "positive",
     "clues": [
-      "Il suo nome significa «servire».",
+      "Giuseppe Flavio disse che gli anni del suo giudizio furono di pace.",
       "Era figlio di Hillel il piratonita, di Efraim.",
       "Aveva 40 figli e 30 nipoti che cavalcavano settanta asini adulti.",
       "Giudicò Israele per otto anni, in un periodo di pace.",
@@ -723,7 +723,7 @@
     "name": "Tola",
     "alignment": "positive",
     "clues": [
-      "Il suo nome significa «panno cremisi».",
+      "I suoi discendenti furono detti tolaiti.",
       "Era figlio di Pua.",
       "Era discendente di Issacar, ma visse e fu sepolto in Efraim.",
       "Fu giudice per 23 anni.",
@@ -735,7 +735,7 @@
     "name": "Melchisedec",
     "alignment": "positive",
     "clues": [
-      "Il suo nome significa «re di giustizia».",
+      "Re di Salem, incontrò Abramo dopo la sconfitta di Chedorlaomer.",
       "Era re di Salem e sacerdote dell'Iddio Altissimo.",
       "È il primo sacerdote menzionato nelle Scritture.",
       "Salem significa «pace», e Paolo lo chiama «Re di pace».",
@@ -783,7 +783,7 @@
     "name": "Obed",
     "alignment": "positive",
     "clues": [
-      "Il suo nome significa «servitore; uno che rende servizio».",
+      "Era il padre di Iesse.",
       "Il libro di Rut narra la sua nascita.",
       "Era figlio di Boaz e Rut.",
       "Fu antenato di Gesù Cristo.",
@@ -795,7 +795,7 @@
     "name": "Abia",
     "alignment": "negative",
     "clues": [
-      "Il suo nome significa «mio padre è Geova».",
+      "Era nipote di Beniamino, settimo nell'elenco dei figli di Becher.",
       "Era figlio di Roboamo.",
       "Era re di Giuda per tre anni.",
       "Combatté contro Geroboamo.",

@@ -111,7 +111,7 @@
     "name": "Anna (profetessa)",
     "alignment": "positive",
     "clues": [
-      "Il suo nome è la forma greca di «Hannah».",
+      "Dava testimonianza riguardo al bambino Gesù a quelli che aspettavano la liberazione.",
       "Era figlia di Fanuel, della tribù di Aser.",
       "Rimase vedova dopo solo sette anni di matrimonio.",
       "Alla presentazione di Gesù al tempio aveva 84 anni.",
@@ -327,7 +327,7 @@
     "name": "Maria, madre di Gesù",
     "alignment": "positive",
     "clues": [
-      "Il suo nome ebraico forse significa «ribelle».",
+      "Era della tribù di Giuda e discendente di Davide.",
       "Secondo una tradizione sua cugina era Elisabetta, madre di Giovanni il Battezzatore.",
       "Alcuni ritengono che Salome, moglie di Zebedeo, fosse sua sorella.",
       "Era discendente di Davide, della tribù di Giuda.",
@@ -387,7 +387,7 @@
     "name": "Anna (madre di Samuele)",
     "alignment": "positive",
     "clues": [
-      "Il suo nome significa «favore, grazia».",
+      "Peninna, l'altra moglie di Elcana, la scherniva perché era sterile.",
       "Fece voto a Geova di dedicare un figlio al suo servizio.",
       "Il sommo sacerdote Eli dapprima la credette ubriaca, poi le augurò che la richiesta fosse esaudita.",
       "Presentò Samuele a Geova con un toro di tre anni, un'efa di farina e una grossa giara di vino.",
@@ -459,7 +459,7 @@
     "name": "Bartolomeo",
     "alignment": "comparsa",
     "clues": [
-      "Il suo nome significa «figlio di Tolmai», un patronimico.",
+      "Alcuni lo identificano con Natanaele.",
       "Matteo, Marco e Luca lo collegano a Filippo.",
       "Giovanni lo chiama Natanaele.",
       "Gli scrittori cristiani successivi usano indifferentemente i due nomi.",
@@ -567,8 +567,8 @@
     "name": "Cornelio",
     "alignment": "positive",
     "clues": [
-      "Il suo nome suggerisce che potesse essere di famiglia nobile romana.",
       "Nell'autunno del 36 E.V. gli apparve in visione un angelo.",
+      "Il suo nome suggerisce che potesse essere di famiglia nobile romana.",
       "Davanti a Pietro riunì i suoi parenti e i suoi intimi amici.",
       "Fu tra i primi non ebrei a ricevere il gratuito dono dello spirito santo.",
       "Era centurione al comando di 100 uomini della coorte italica."
@@ -591,8 +591,8 @@
     "name": "Gazzella (Dorcas)",
     "alignment": "positive",
     "clues": [
-      "Il suo nome in greco è Dorcas e in aramaico Tabita.",
       "È l'unica donna delle Scritture a cui sia applicato il femminile di «discepola».",
+      "Il suo nome in greco è Dorcas e in aramaico Tabita.",
       "Probabilmente all'epoca della sua morte non era sposata.",
       "I discepoli di Ioppe mandarono a chiamare Pietro, che si trovava a Lidda.",
       "Confezionava vesti e mantelli per le vedove bisognose."
@@ -651,9 +651,9 @@
     "name": "Gamaliele",
     "alignment": "comparsa",
     "clues": [
-      "Il suo nome forse significa «ricompensa di Dio».",
-      "La Mishnà dice che alla sua morte la gloria della Legge si offuscò.",
       "Fu il primo a cui fu conferito il titolo di «Rabban».",
+      "La Mishnà dice che alla sua morte la gloria della Legge si offuscò.",
+      "Il suo nome forse significa «ricompensa di Dio».",
       "Paolo fu istruito ai suoi piedi secondo il rigore della Legge.",
       "Era membro del Sinedrio e fariseo."
     ],
@@ -711,9 +711,9 @@
     "name": "Eliezer",
     "alignment": "positive",
     "clues": [
-      "Il suo nome significa «il mio Dio è un aiuto».",
-      "Abraamo lo chiamò «un figlio della mia casa».",
       "Le tavolette di Nuzi spiegano perché Abraamo lo considerava erede.",
+      "Abraamo lo chiamò «un figlio della mia casa».",
+      "Il suo nome significa «il mio Dio è un aiuto».",
       "Probabilmente era il servitore anziano mandato a Nahor in cerca di una moglie per Isacco.",
       "Era il figlio minore di Mosè."
     ],
