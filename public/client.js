@@ -9,9 +9,9 @@ const CLUE_ROWS = 5;
 const SWIPE_MIN = 10; // px di scorrimento: anche un po' basta, al rilascio l'indizio si scopre tutto
 const COLORS = ['#13817a', '#e4572e', '#7b4fb8', '#2a4d7a', '#b8861b', '#2f5d3a', '#c2185b', '#4a6fa5', '#8b3a2b', '#3d7a3d'];
 const ALIGN = {
-  positive: { label: 'Personaggio positivo', color: '#22a06b' },
-  negative: { label: 'Personaggio negativo', color: '#e0604b' },
-  comparsa: { label: 'Comparsa biblica', color: '#3b82f6' },
+  positive: { label: 'Personaggio positivo', color: '#5d7a3a' },
+  negative: { label: 'Personaggio negativo', color: '#b84a24' },
+  comparsa: { label: 'Comparsa biblica', color: '#2f5f8a' },
 };
 
 let swipe = null; // scorrimento in corso sul velo: { y0, dy, max }
