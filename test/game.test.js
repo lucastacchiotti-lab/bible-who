@@ -210,15 +210,15 @@ test('payload turn: niente deck, niente nome; indizi non scoperti visibili solo 
   close(g.host, g.guest);
 });
 
-test('anagrafica: 210 schede in tre livelli, valide', () => {
+test('anagrafica: 202 schede in tre livelli, valide', () => {
   const all = [];
   for (const lv of ['facile', 'medio', 'difficile']) {
     const cs = require(path.join(ROOT, 'data', `${lv}.json`));
     assert.ok(cs.length >= 60, `livello ${lv} troppo corto`);
     all.push(...cs);
   }
-  assert.equal(all.length, 210);
-  assert.equal(new Set(all.map((c) => c.name)).size, 210, 'nomi duplicati');
+  assert.equal(all.length, 202);
+  assert.equal(new Set(all.map((c) => c.name)).size, 202, 'nomi duplicati');
   for (const c of all) {
     assert.ok(['positive', 'negative', 'comparsa'].includes(c.alignment), `allineamento di ${c.name}`);
     assert.equal(c.clues.length, 5, `indizi di ${c.name}`);

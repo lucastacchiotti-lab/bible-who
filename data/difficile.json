@@ -72,18 +72,6 @@
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
   {
-    "name": "Abimelec (figlio di Gedeone)",
-    "alignment": "negative",
-    "clues": [
-      "Uccise settanta fratelli su un unico masso.",
-      "Era figlio di Gedeone, nato da una concubina a Sichem.",
-      "Il suo nome significa «mio padre è re».",
-      "Si proclamò re di Sichem.",
-      "Morì quando una donna gli lanciò una pietra di mola sul capo."
-    ],
-    "fonte": "DA VERIFICARE: indizi non ancora tratti dalla biblioteca JW"
-  },
-  {
     "name": "Ahitofel",
     "alignment": "negative",
     "clues": [
@@ -94,18 +82,6 @@
       "Chiese di radunare 12.000 uomini per uccidere Davide mentre era debole."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
-  },
-  {
-    "name": "Cusai l'Arachita",
-    "alignment": "positive",
-    "clues": [
-      "Era amico fedele di Davide.",
-      "Era arachita, cioè di Arca.",
-      "Fu inviato da Davide a Gerusalemme come spia.",
-      "Consigliò Absalom in modo da far fallire il piano di Ahitofel.",
-      "Avvertì Davide del pericolo."
-    ],
-    "fonte": "DA VERIFICARE: indizi non ancora tratti dalla biblioteca JW"
   },
   {
     "name": "Ziba",
@@ -216,16 +192,16 @@
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
   {
-    "name": "Giezi",
-    "alignment": "negative",
+    "name": "Eunice",
+    "alignment": "positive",
     "clues": [
-      "Era avido e cercò di ottenere denaro da Naaman.",
-      "Era il servitore di Eliseo.",
-      "Il suo nome forse significa «valle della visione».",
-      "Mentì al suo padrone.",
-      "Fu colpito dalla lebbra di Naaman."
+      "Paolo probabilmente la incontrò a Listra durante il primo viaggio missionario.",
+      "Era moglie di un greco non credente.",
+      "Insegnò al figlio gli scritti sacri fin dall'infanzia.",
+      "La sua fede era «senza ipocrisia».",
+      "Era madre di Timoteo."
     ],
-    "fonte": "DA VERIFICARE: indizi non ancora tratti dalla biblioteca JW"
+    "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
   {
     "name": "Nabot",
@@ -298,18 +274,6 @@
       "Il suo primogenito Ioanan non divenne re."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
-  },
-  {
-    "name": "Ester",
-    "alignment": "positive",
-    "clues": [
-      "Era cugina e figlia adottiva di Mardocheo.",
-      "Era una ragazza ebrea orfana della tribù di Beniamino.",
-      "Il suo nome ebraico era Adassa, che significa «mirto».",
-      "Fu scelta come regina del re Assuero.",
-      "Chiese al re di salvare il suo popolo dal decreto di Aman."
-    ],
-    "fonte": "DA VERIFICARE: indizi non ancora tratti dalla biblioteca JW"
   },
   {
     "name": "Mardocheo",
@@ -408,28 +372,16 @@
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
   {
-    "name": "Bileam",
-    "alignment": "negative",
+    "name": "Abiatar",
+    "alignment": "positive",
     "clues": [
-      "Il suo asino parlò e gli impedì di proseguire.",
-      "Era un profeta non israelita.",
-      "Il suo nome forse significa «inghiottitore».",
-      "Fu pagato da Balak per maledire Israele.",
-      "Consigliò ai moabiti di indurre Israele all'immoralità."
+      "Scampò al massacro di Nob, unico della sua famiglia.",
+      "Davide si addossò la colpa della strage e lo accolse con sé.",
+      "Portò con sé un efod, forse quello del sommo sacerdote con Urim e Tummim.",
+      "Ebbe due figli, Gionatan e Ahimelec.",
+      "Fu sommo sacerdote durante il regno di Davide."
     ],
-    "fonte": "DA VERIFICARE: indizi non ancora tratti dalla biblioteca JW"
-  },
-  {
-    "name": "Balak",
-    "alignment": "negative",
-    "clues": [
-      "Chiamò Bileam perché maledicesse Israele.",
-      "Era re di Moab.",
-      "Il suo nome significa «devastatore».",
-      "Offrì denaro e onori a Bileam.",
-      "Fu sconfitto con il popolo di Madian."
-    ],
-    "fonte": "DA VERIFICARE: indizi non ancora tratti dalla biblioteca JW"
+    "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
   {
     "name": "Cozbi",
@@ -468,16 +420,16 @@
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
   {
-    "name": "Hanun",
-    "alignment": "negative",
+    "name": "Loide",
+    "alignment": "positive",
     "clues": [
-      "Era re degli ammoniti.",
-      "Era figlio di Naas.",
-      "Fece rasare la metà della barba agli inviati di Davide.",
-      "Mandò a chiamare i siri in suo aiuto.",
-      "Fu sconfitto da Gioab e Abisai."
+      "Che fosse la nonna materna è indicato dalla versione siriaca.",
+      "Insegnava le Scritture al nipote Timoteo.",
+      "Fu lodata da Paolo per la sua fede senza ipocrisia.",
+      "La famiglia abitava a Listra.",
+      "Era madre di Eunice."
     ],
-    "fonte": "DA VERIFICARE: indizi non ancora tratti dalla biblioteca JW"
+    "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
   {
     "name": "Absalom",
@@ -600,18 +552,6 @@
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
   {
-    "name": "Ioram (re d'Israele)",
-    "alignment": "negative",
-    "clues": [
-      "Fu ferito in battaglia a Ramot-Galaad.",
-      "Era figlio di Acab e Izebel.",
-      "Il suo nome significa «Geova è alto».",
-      "Fu colpito da una freccia di Ieu.",
-      "Il suo cadavere fu gettato nel campo di Nabot."
-    ],
-    "fonte": "DA VERIFICARE: indizi non ancora tratti dalla biblioteca JW"
-  },
-  {
     "name": "Acazia",
     "alignment": "negative",
     "clues": [
@@ -646,18 +586,6 @@
       "Si oppose agli sforzi di Neemia di riparare le mura di Gerusalemme."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
-  },
-  {
-    "name": "Tobia l'ammonita",
-    "alignment": "negative",
-    "clues": [
-      "Era un funzionario ammonita, servitore del re di Persia.",
-      "Derideva i lavori di ricostruzione di Gerusalemme.",
-      "Era imparentato con il sommo sacerdote Eliasib.",
-      "Aveva amici in Gerusalemme che parlavano bene di lui.",
-      "Fu cacciato dal tempio da Neemia."
-    ],
-    "fonte": "DA VERIFICARE: indizi non ancora tratti dalla biblioteca JW"
   },
   {
     "name": "Giosuè",
@@ -795,13 +723,13 @@
     "name": "Abia",
     "alignment": "negative",
     "clues": [
-      "Era nipote di Beniamino, settimo nell'elenco dei figli di Becher.",
-      "Era figlio di Roboamo.",
-      "Era re di Giuda per tre anni.",
-      "Combatté contro Geroboamo.",
-      "Fu sconfitto e morì."
+      "Era uno dei 28 figli di Roboamo.",
+      "Sua madre Maaca era nipote di Absalom.",
+      "Fu scelto come successore pur non essendo il primogenito.",
+      "Regnò dal 980 al 978 a.E.V., secondo re di Giuda.",
+      "Era chiamato anche Abiam."
     ],
-    "fonte": "DA VERIFICARE: indizi non ancora tratti dalla biblioteca JW"
+    "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
   {
     "name": "Asa",
