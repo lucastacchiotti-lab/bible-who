@@ -165,7 +165,7 @@ function header() {
   return `<header class="top">
       <span class="brand">BIBLE <b>WHO?</b></span>
       <span class="turnmini">${label}</span>
-      <button class="pill" data-act="scores">Punti</button>
+      <button class="icon-btn" data-act="scores" aria-label="Classifica"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg></button>
     </header>
     <div class="scores-panel" id="scores">${scoresList()}</div>`;
 }
@@ -285,6 +285,7 @@ function ended() {
 
 function render() {
   app.classList.toggle('game-mode', Boolean(session && state && (state.phase === 'turn' || state.phase === 'approving')));
+  document.documentElement.classList.toggle('in-game', app.classList.contains('game-mode'));
   if (!session) {
     viewKey = null;
     app.innerHTML = home();
@@ -421,7 +422,8 @@ function commitSwipe() {
 
 function bindCover() {
   const cover = document.querySelector('.screen.swipeable #cover');
-  if (!cover) return;
+  if (!cover || cover.dataset.bound) return; // una sola volta per elemento: niente doppi listener
+  cover.dataset.bound = '1';
   cover.addEventListener('touchstart', (e) => swipeStart(e.touches[0].clientY), { passive: true });
   cover.addEventListener('touchmove', (e) => {
     if (!swipe) return;
@@ -475,7 +477,20 @@ document.addEventListener('click', (e) => {
       return document.querySelector('.app-turn')?.classList.remove('sheet-open');
     case 'guess': return sendGuess();
     case 'decide': return send('decide', { guessId: el.dataset.id, approved: el.dataset.yes === '1' });
-    case 'close': return send('closeTurn');
+    case 'close': {
+      // Due tocchi: il primo arma il pulsante, il secondo passa al personaggio successivo
+      if (!el.classList.contains('armed')) {
+        el.classList.add('armed');
+        el.textContent = 'Tocca di nuovo per confermare';
+        setTimeout(() => {
+          if (!el.isConnected) return;
+          el.classList.remove('armed');
+          el.textContent = 'Prossimo personaggio';
+        }, 3000);
+        return;
+      }
+      return send('closeTurn');
+    }
   }
 });
 
