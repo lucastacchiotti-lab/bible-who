@@ -6,7 +6,7 @@ let state = null;
 let viewKey = null; // fase + numero turno dell'ultima schermata completa
 
 const CLUE_ROWS = 5;
-const SWIPE_THRESHOLD = 60; // px di scorrimento verso il basso per scoprire la riga successiva
+const SWIPE_MIN = 10; // px di scorrimento: anche un po' basta, al rilascio l'indizio si scopre tutto
 const COLORS = ['#13817a', '#e4572e', '#7b4fb8', '#2a4d7a', '#b8861b', '#2f5d3a', '#c2185b', '#4a6fa5', '#8b3a2b', '#3d7a3d'];
 const ALIGN = {
   positive: { label: 'Personaggio positivo', color: '#2f5d3a' },
@@ -20,8 +20,7 @@ let busy = false; // azione inviata, in attesa del nuovo stato
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const initial = (name) => esc(String(name || '?').trim().charAt(0).toUpperCase());
-const colorOf = (i) => COLORS[i % COLORS.length];
-const avatar = (p, i) => `<span class="av" style="--c:${colorOf(i)}">${initial(p.name)}</span>`;
+const avatar = (p, i) => `<span class="av" style="--c:${COLORS[i % COLORS.length]}">${initial(p.name)}</span>`;
 
 function saveSession(data) {
   session = data;
@@ -64,13 +63,11 @@ function joinRoom() {
   });
 }
 
+// Rientro automatico: se la stanza non esiste più (riavvio del server), si pulisce la sessione senza avvisi
 socket.on('connect', () => {
   if (!session) return render();
   socket.emit('join', { code: session.code, playerId: session.playerId }, (res) => {
-    if (!res.ok) {
-      alert(res.error);
-      clearSession();
-    }
+    if (!res.ok) clearSession();
   });
 });
 
@@ -102,6 +99,12 @@ function fitTitle() {
   });
 }
 
+function optionsHtml(from, to, selected) {
+  let html = '';
+  for (let i = from; i <= to; i++) html += `<option value="${i}" ${i === selected ? 'selected' : ''}>${i}</option>`;
+  return html;
+}
+
 function home() {
   return `${title()}
     <section class="panel">
@@ -121,12 +124,6 @@ function home() {
     </section>`;
 }
 
-function optionsHtml(from, to, selected) {
-  let html = '';
-  for (let i = from; i <= to; i++) html += `<option value="${i}" ${i === selected ? 'selected' : ''}>${i}</option>`;
-  return html;
-}
-
 function lobby() {
   const cfg = state.config;
   const seats = state.players.map((p, i) => `
@@ -139,9 +136,9 @@ function lobby() {
          <h3>Impostazioni</h3>
          <div class="row2">
            <div class="field"><span>Giocatori</span>
-             <div class="stepper"><button class="ghost" data-step="cfgPlayers" data-d="-1">−</button><b id="cfgPlayers" data-min="${Math.max(2, state.players.length)}" data-max="10">${cfg.numPlayers}</b><button class="ghost" data-step="cfgPlayers" data-d="1">+</button></div></div>
+             <div class="stepper"><button data-step="cfgPlayers" data-d="-1">−</button><b id="cfgPlayers" data-min="${Math.max(2, state.players.length)}" data-max="10">${cfg.numPlayers}</b><button data-step="cfgPlayers" data-d="1">+</button></div></div>
            <div class="field"><span>Turni a testa</span>
-             <div class="stepper"><button class="ghost" data-step="cfgTurns" data-d="-1">−</button><b id="cfgTurns" data-min="1" data-max="10">${cfg.turnsPerPlayer}</b><button class="ghost" data-step="cfgTurns" data-d="1">+</button></div></div>
+             <div class="stepper"><button data-step="cfgTurns" data-d="-1">−</button><b id="cfgTurns" data-min="1" data-max="10">${cfg.turnsPerPlayer}</b><button data-step="cfgTurns" data-d="1">+</button></div></div>
          </div>
          <div class="actions">
            <button class="ghost" data-act="configure">Salva impostazioni</button>
@@ -161,60 +158,47 @@ function lobby() {
     <p style="text-align:center;margin-top:auto"><button class="small danger" data-act="leave">Esci</button></p>`;
 }
 
-// Barra in alto: punteggi sempre visibili, ✓ su chi ha già risposto
-function topbar() {
+// Barra in alto: titolo e pulsante Punti (la classifica si apre e si chiude toccando altrove)
+function header() {
   const t = state.turn;
-  const chips = state.players.map((p, i) => {
-    const answered = state.phase === 'turn' && state.guessedIds?.includes(p.id);
-    return `<div class="chip ${p.id === state.you ? 'me' : ''} ${p.online ? '' : 'offline'}">
-      ${avatar(p, i)}<span>${esc(p.name)}</span>
-      ${p.id === t.narratorId ? '<span class="crown" title="Narratore">✦</span>' : ''}
-      <b>${p.score}</b>${answered ? '<span class="tick" title="Risposta inviata">✓</span>' : ''}</div>`;
-  }).join('');
-  return `<div class="topbar">${chips}</div>
-    <div class="turnline"><h2>Turno ${t.number} di ${t.total}</h2><p>Narratore: ${esc(nameOf(t.narratorId))}${state.isNarrator ? ' (tu)' : ''}</p></div>`;
+  const label = state.phase === 'turn' ? `Turno ${t.number}/${t.total}` : 'Rivelato';
+  return `<header class="top">
+      <span class="brand">BIBLE <b>WHO?</b></span>
+      <span class="turnmini">${label}</span>
+      <button class="pill" data-act="scores">Punti</button>
+    </header>
+    <div class="scores-panel" id="scores">${scoresList()}</div>`;
 }
 
-// Parte bassa: risposta (se non ancora inviata) oppure, in approvazione, il riepilogo
-function dockMode() {
-  if (state.phase === 'approving') return 'approve';
-  if (state.isNarrator) return 'none';
-  if (state.turn.clueIndex < 1) return 'wait';
-  if (state.guessedIds.includes(state.you)) return 'sent';
-  return 'guess';
+function scoresList() {
+  const sorted = [...state.players].sort((a, b) => b.score - a.score);
+  const rows = sorted.map((p, i) => `<li class="${p.id === state.you ? 'me' : ''}">
+      ${avatar(p, state.players.indexOf(p))}<span class="nm">${esc(p.name)}${p.id === state.you ? ' <em>(tu)</em>' : ''}</span><b>${p.score}</b></li>`).join('');
+  return `<h4>Classifica</h4><ol class="board">${rows}</ol>`;
 }
 
-function dock() {
-  const mode = dockMode();
-  const body = {
-    approve: approvalBlock,
-    none: () => '',
-    wait: () => '<p class="wait">Aspetta il primo indizio…</p>',
-    sent: () => '', // risposta inviata: niente pannello, la spunta è in alto
-    guess: () => `<div class="guess-row">
-        <input id="guessText" type="text" maxlength="60" placeholder="Chi è?" autocomplete="off">
+// Risposta del giocatore: pulsante sopra il velo, poi la conferma in basso nel blocco
+function answerBar() {
+  if (state.guesses.length) return ''; // la risposta è mostrata nel blocco
+  if (state.turn.clueIndex < 1) return '<button class="ghost" disabled>Aspetta il primo indizio</button>';
+  return '<button class="gold" data-act="openSheet">✍ Rispondi</button>';
+}
+
+function sheet() {
+  return `<div class="sheet" data-act="closeSheet"><div class="sheet-inner">
+      <h3>La tua risposta</h3>
+      <input id="guessText" type="text" maxlength="60" placeholder="Chi è?" autocomplete="off">
+      <div class="sheet-btns">
+        <button class="ghost" data-act="closeSheet">Indietro</button>
         <button class="gold" data-act="guess">Invia</button>
-      </div>`,
-  }[mode];
-  return { mode, html: body() };
+      </div>
+    </div></div>`;
 }
 
-function approvalBlock() {
-  const rows = state.guesses.map((g) => {
-    const pts = g.status === 'ok' ? 6 - g.clueIndex : 0;
-    const verdict = state.isNarrator
-      ? `<div class="approve-box"><button class="gold" data-act="decide" data-id="${g.id}" data-yes="1" ${g.status === 'ok' ? 'disabled' : ''}>✔</button><button class="danger" data-act="decide" data-id="${g.id}" data-yes="0" ${g.status === 'no' ? 'disabled' : ''}>✘</button></div>`
-      : (g.status === 'ok' ? '<span class="ok">Corretta</span>' : g.status === 'no' ? '<span class="no">Errata</span>' : '<span class="muted">In attesa</span>');
-    return `<tr><td>${esc(g.name)}</td><td>${esc(g.text)}</td><td>${g.clueIndex}</td><td>${pts}</td><td>${verdict}</td></tr>`;
-  }).join('');
-  const pending = state.guesses.some((g) => g.status === 'pending');
-  const table = state.guesses.length
-    ? `<table><tr><th>Giocatore</th><th>Risposta</th><th>Indizio</th><th>Pt</th><th></th></tr>${rows}</table>`
-    : '<p class="muted">Nessuna risposta.</p>';
-  const close = state.isNarrator
-    ? `<div style="margin-top:10px"><button class="gold" data-act="close" ${pending ? 'disabled' : ''}>Chiudi turno</button></div>`
-    : '';
-  return `<section class="panel"><h3>Risposte</h3>${table}${close}</section>`;
+function myAnswerHtml() {
+  const g = state.guesses[0];
+  if (!g) return '';
+  return `<div class="my-answer">Hai risposto: <b>${esc(g.text)}</b> <span>indizio ${g.clueIndex}</span></div>`;
 }
 
 // Telefono: righe degli indizi, coperte dal velo. Il narratore vede il testo sotto il velo, gli altri no.
@@ -226,10 +210,7 @@ function phone() {
   const canSwipe = state.isNarrator && state.phase === 'turn';
   const rows = Array.from({ length: CLUE_ROWS }, (_, i) => rowHtml(i, card, shown)).join('');
   const nameRow = `<li class="row name" data-row="${CLUE_ROWS}"><span class="num">?</span><span class="txt">${named ? esc(state.character) : ''}</span></li>`;
-  const head = `<div class="screen-head"><span class="cat">${a.label}</span><span class="count">${state.phase === 'approving' ? 'Rivelato' : `${shown}/${CLUE_ROWS}`}</span></div>`;
-  if (state.phase === 'approving') {
-    return `<div class="phone"><div class="screen" style="--accent:${a.color}" data-cover="${CLUE_ROWS}">${head}<ol class="rows">${rows}${nameRow}</ol></div></div>`;
-  }
+  const head = `<div class="screen-head"><span class="cat">${a.label}</span><span class="count">${shown}/${CLUE_ROWS}</span></div>`;
   const hint = canSwipe
     ? (shown >= CLUE_ROWS ? 'Scorri giù per rivelare il personaggio' : `Scorri giù per scoprire l'indizio ${shown + 1}`)
     : (shown >= CLUE_ROWS ? 'Il narratore sta per rivelare il personaggio' : `Il narratore sta per scoprire l'indizio ${shown + 1}`);
@@ -244,8 +225,8 @@ function phone() {
           <span class="sub">${sub}</span>
           ${canSwipe ? '<span class="arrow">↓</span>' : ''}
         </div>
+        ${myAnswerHtml()}
       </div>
-      <div class="${canSwipe ? 'tab' : 'tab ghost'}">${canSwipe ? 'SCORRI' : 'IN ATTESA'}</div>
     </div>`;
 }
 
@@ -256,9 +237,43 @@ function rowHtml(i, card, shown) {
   return `<li class="row ${open ? 'open' : ''}" data-row="${i}"><span class="num">${i + 1}</span><span class="txt">${esc(text)}</span></li>`;
 }
 
-function turn() {
-  const d = dock();
-  return `<div class="game"><div id="head">${topbar()}</div><div class="stage">${phone()}</div><div class="dock" data-mode="${d.mode}">${d.html}</div></div>`;
+function turnView() {
+  return `<div class="app-turn">${header()}
+    <div class="answer-slot" id="answerSlot">${answerBar()}</div>
+    <div class="stage">${phone()}</div>
+    ${sheet()}
+  </div>`;
+}
+
+// Dopo il personaggio: risposte di tutti, conferme del narratore, pulsante prossimo personaggio
+function answersList() {
+  if (!state.guesses.length) return '<p class="muted">Nessuna risposta in questo turno.</p>';
+  return state.guesses.map((g) => {
+    const pts = g.status === 'ok' ? 6 - g.clueIndex : 0;
+    const verdict = state.isNarrator
+      ? `<div class="verdict-btns"><button class="ok-btn" data-act="decide" data-id="${g.id}" data-yes="1" ${g.status === 'ok' ? 'disabled' : ''}>✔</button><button class="no-btn" data-act="decide" data-id="${g.id}" data-yes="0" ${g.status === 'no' ? 'disabled' : ''}>✘</button></div>`
+      : `<span class="status ${g.status}">${g.status === 'ok' ? 'Corretta' : g.status === 'no' ? 'Errata' : 'In attesa'}</span>`;
+    return `<div class="ans ${g.status}">
+      <div class="who"><b>${esc(g.name)}</b><span class="txt">«${esc(g.text)}»</span><small>indizio ${g.clueIndex} · ${pts} pt</small></div>
+      ${verdict}</div>`;
+  }).join('');
+}
+
+function approvingView() {
+  const pending = state.guesses.some((g) => g.status === 'pending');
+  const a = ALIGN[state.card.alignment] || ALIGN.positive;
+  const foot = state.isNarrator
+    ? `<button class="gold big" data-act="close" ${pending ? 'disabled' : ''}>Prossimo personaggio</button>
+       ${pending ? '<p class="hint-line">Decidi tutte le risposte per continuare.</p>' : ''}`
+    : '<p class="wait">In attesa del narratore…</p>';
+  return `<div class="app-turn approving">${header()}
+    <section class="reveal" style="--accent:${a.color}">
+      <span class="cat">${a.label}</span>
+      <h2 class="who">${esc(state.character)}</h2>
+    </section>
+    <section class="answers"><h3>Risposte</h3>${answersList()}</section>
+    <footer class="foot">${foot}</footer>
+  </div>`;
 }
 
 function ended() {
@@ -269,13 +284,19 @@ function ended() {
 }
 
 function render() {
+  app.classList.toggle('game-mode', Boolean(session && state && (state.phase === 'turn' || state.phase === 'approving')));
   if (!session) {
     viewKey = null;
     app.innerHTML = home();
     return finishRender();
   }
   if (!state) return (app.innerHTML = '<p class="loading">Connessione in corso…</p>');
-  const views = { lobby, turn, approving: turn, ended };
+  const views = {
+    lobby: lobby,
+    turn: turnView,
+    approving: approvingView,
+    ended: ended,
+  };
   app.innerHTML = views[state.phase]();
   viewKey = `${state.phase}:${state.turn?.number ?? 0}`;
   finishRender();
@@ -293,15 +314,15 @@ function finishRender() {
   bindCover();
 }
 
-// Aggiornamento senza ricostruire lo schermo: il velo continua l'animazione
-function patchTurn() {
+// Aggiornamento senza ricostruire lo schermo: il velo e il campo risposta restano attivi
+function patchTurnOrRender() {
   const screen = document.querySelector('.screen');
-  if (!screen || !state.card) return render();
+  if (state.phase !== 'turn' || viewKey !== `turn:${state.turn.number}` || !screen || !state.card) return render();
+  app.classList.add('game-mode');
   const card = state.card;
   const shown = card.clues.length;
   const canSwipe = state.isNarrator && state.phase === 'turn';
-  const rows = screen.querySelectorAll('li.row');
-  rows.forEach((li, i) => {
+  screen.querySelectorAll('li.row').forEach((li, i) => {
     if (i >= CLUE_ROWS) return;
     const wasOpen = li.classList.contains('open');
     const open = i < shown;
@@ -315,22 +336,23 @@ function patchTurn() {
       setTimeout(() => li.classList.remove('fresh'), 600);
     }
   });
-  const nameLi = screen.querySelector('li.row.name .txt');
-  if (state.character && nameLi.textContent !== state.character) nameLi.textContent = state.character;
+  const nameTxt = screen.querySelector('li.row.name .txt');
+  if (state.character && nameTxt.textContent !== state.character) nameTxt.textContent = state.character;
   screen.dataset.cover = String(shown);
   screen.querySelector('.count').textContent = `${shown}/${CLUE_ROWS}`;
   const hintEl = screen.querySelector('.hint');
   if (hintEl && canSwipe) {
     hintEl.textContent = shown >= CLUE_ROWS ? 'Scorri giù per rivelare il personaggio' : `Scorri giù per scoprire l'indizio ${shown + 1}`;
   }
-  document.getElementById('head').innerHTML = topbar();
-  // il campo risposta si ricostruisce solo se cambia modalità: così non perde il testo digitato
-  const dockEl = document.querySelector('.dock');
-  const d = dock();
-  if (dockEl.dataset.mode !== d.mode) {
-    dockEl.dataset.mode = d.mode;
-    dockEl.innerHTML = d.html;
-  }
+  const oldAns = screen.querySelector('.my-answer');
+  if (oldAns) oldAns.remove();
+  screen.insertAdjacentHTML('beforeend', myAnswerHtml());
+  document.querySelector('.turnmini').textContent = `Turno ${state.turn.number}/${state.turn.total}`;
+  document.getElementById('scores').innerHTML = scoresList();
+  const slot = document.getElementById('answerSlot');
+  const bar = answerBar();
+  if (slot.innerHTML !== bar) slot.innerHTML = bar;
+  if (state.guesses.length) document.querySelector('.app-turn').classList.remove('sheet-open');
   placeCover(restCoverTop());
   bindCover();
 }
@@ -372,20 +394,15 @@ function swipeEnd() {
   const { dy } = swipe;
   swipe = null;
   document.getElementById('cover')?.classList.remove('dragging');
-  if (dy >= SWIPE_THRESHOLD) return commitSwipe();
+  if (dy >= SWIPE_MIN) return commitSwipe(); // scoperto tutto: niente ritorno indietro
   if (renderAfterSwipe) {
     renderAfterSwipe = false;
     return patchTurnOrRender();
   }
-  placeCover(restCoverTop()); // torna su: animato dal CSS
+  placeCover(restCoverTop()); // scorrimento nullo: torna su, animato dal CSS
 }
 
-function patchTurnOrRender() {
-  if (state.phase === 'turn' && viewKey === `turn:${state.turn.number}`) return patchTurn();
-  render();
-}
-
-// Scorrimento completato: anima il velo alla riga successiva e chiede al server
+// Scorrimento completato: il velo va alla riga successiva e il server registra lo step
 function commitSwipe() {
   if (busy || !state) return;
   busy = true;
@@ -420,6 +437,12 @@ function bindCover() {
 document.addEventListener('mousemove', (e) => swipe && swipeMove(e.clientY));
 document.addEventListener('mouseup', () => swipe && swipeEnd());
 
+// Classifica: si chiude toccando un punto qualsiasi fuori dal pannello
+document.addEventListener('pointerdown', (e) => {
+  const open = document.querySelector('.app-turn.scores-open');
+  if (open && !e.target.closest('#scores, [data-act="scores"]')) open.classList.remove('scores-open');
+});
+
 document.addEventListener('click', (e) => {
   const step = e.target.closest('[data-step]');
   if (step) {
@@ -440,6 +463,16 @@ document.addEventListener('click', (e) => {
         turnsPerPlayer: Number(document.getElementById('cfgTurns').textContent),
       });
     case 'start': return send('start');
+    case 'scores': return document.querySelector('.app-turn')?.classList.toggle('scores-open');
+    case 'openSheet': {
+      const app_ = document.querySelector('.app-turn');
+      app_.classList.add('sheet-open');
+      setTimeout(() => document.getElementById('guessText')?.focus(), 50);
+      return;
+    }
+    case 'closeSheet':
+      if (e.target !== el) return; // tocco dentro del foglio: non chiudere
+      return document.querySelector('.app-turn')?.classList.remove('sheet-open');
     case 'guess': return sendGuess();
     case 'decide': return send('decide', { guessId: el.dataset.id, approved: el.dataset.yes === '1' });
     case 'close': return send('closeTurn');
@@ -453,6 +486,7 @@ function sendGuess() {
   socket.emit('guess', { text }, (res) => {
     if (res && !res.ok) return alert(res.error);
     input.value = '';
+    document.querySelector('.app-turn')?.classList.remove('sheet-open');
   });
 }
 
