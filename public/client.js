@@ -162,7 +162,7 @@ function lobby() {
 
 // Barra in alto: titolo e pulsante Punti (la classifica si apre e si chiude toccando altrove)
 function brandHtml() {
-  return '<span class="brand"><span>BIBLE</span><b>WHO?</b></span>';
+  return '<span class="brand"><span class="b-bible">BIBLE</span><b class="b-who">WHO?</b></span>';
 }
 
 function header() {
@@ -340,6 +340,27 @@ function render() {
   finishRender();
 }
 
+// Logo della barra: le due righe vanno dal bordo superiore a quello inferiore della barra
+// e hanno la stessa larghezza (la più stretta viene allargata con letter-spacing)
+function fitBrand() {
+  document.querySelectorAll('.top').forEach((top) => {
+    const brand = top.querySelector('.brand');
+    if (!brand) return;
+    const cs = getComputedStyle(top);
+    const h = top.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    if (h <= 0) return;
+    const bible = brand.querySelector('.b-bible');
+    const who = brand.querySelector('.b-who');
+    brand.style.height = `${h}px`;
+    bible.style.fontSize = who.style.fontSize = `${h / 1.59}px`; // 1.59: maiuscole (0,73) più interlinea (0,86)
+    bible.style.letterSpacing = who.style.letterSpacing = '0px';
+    const wb = bible.getBoundingClientRect().width;
+    const ww = who.getBoundingClientRect().width;
+    if (wb < ww) bible.style.letterSpacing = `${(ww - wb) / 5}px`;
+    else who.style.letterSpacing = `${(wb - ww) / 4}px`;
+  });
+}
+
 // Righe a pixel interi: i bordi del velo cadono esattamente sui divisori
 function layoutRows() {
   const ol = document.querySelector('.screen ol.rows');
@@ -354,6 +375,7 @@ function layoutRows() {
 
 function finishRender() {
   fitTitle();
+  fitBrand();
   layoutRows();
   const cover = document.getElementById('cover');
   if (cover) {
@@ -568,6 +590,7 @@ document.addEventListener('keydown', (e) => {
 
 window.addEventListener('resize', () => {
   fitTitle();
+  fitBrand();
   layoutRows();
   placeCover(restCoverTop());
 });

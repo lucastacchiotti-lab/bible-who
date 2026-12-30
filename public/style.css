@@ -109,9 +109,10 @@ html.in-game, html.in-game body { height: 100%; overflow: hidden; overscroll-beh
   background: var(--ink); border-bottom: 4px solid var(--yellow); z-index: 5;
 }
 .turnmini { justify-self: start; font-size: 12px; color: var(--paper); font-weight: 900; letter-spacing: .3px; }
-.brand { display: flex; flex-direction: column; align-items: center; line-height: .95; font-weight: 900; text-align: center; }
-.brand span { font-size: 11px; letter-spacing: .42em; margin-right: -.42em; color: var(--paper); }
-.brand b { font-size: 15px; color: var(--yellow); letter-spacing: .08em; }
+.brand { display: flex; flex-direction: column; justify-content: space-between; align-items: center; line-height: .86; font-weight: 900; text-align: center; font-size: 15px; }
+.brand .b-bible, .brand .b-who { display: block; white-space: nowrap; }
+.brand .b-bible { color: var(--paper); }
+.brand .b-who { color: var(--yellow); }
 .icon-btn {
   width: 42px; height: 42px; margin: 0; padding: 0; justify-self: end; display: grid; place-items: center;
   border-radius: 10px; color: var(--ink); background: var(--yellow); border: var(--bw) solid var(--paper); box-shadow: 3px 3px 0 var(--terra);
