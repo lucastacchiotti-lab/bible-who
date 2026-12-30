@@ -4,6 +4,12 @@ const KEY = 'bibleWho';
 let session = JSON.parse(localStorage.getItem(KEY) || 'null'); // { code, playerId }
 let state = null;
 
+const CLUE_SLOTS = 5;
+const SWIPE_THRESHOLD = 60; // px di scorrimento verso il basso per scoprire la riga successiva
+let swipe = null; // scorrimento in corso sul velo: { y0, dy }
+let renderAfterSwipe = false; // stato ricevuto durante lo scorrimento: ridisegna alla fine
+let busy = false; // azione inviata, in attesa del nuovo stato
+
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const opts = (from, to, selected) => {
   let html = '';
@@ -64,8 +70,11 @@ socket.on('connect', () => {
 
 socket.on('state', (s) => {
   state = s;
-  pullBusy = false; // lo stato nuovo arriva dopo l'azione: si può tirare di nuovo
-  if (pullDrag) return renderAfterDrag = true; // non ricostruire il DOM mentre si trascina
+  busy = false; // lo stato nuovo arriva dopo l'azione: si può scorrere di nuovo
+  if (swipe) {
+    renderAfterSwipe = true; // non ricostruire il DOM mentre il dito è sul velo
+    return;
+  }
   render();
 });
 
@@ -119,31 +128,33 @@ function lobby() {
     ${scores()}${controls}`;
 }
 
-const CLUE_SLOTS = 5;
-const PULL_THRESHOLD = 60; // px di trascinamento verso il basso per tirare la linguetta
-
-function cluesBlock() {
+// Carta: indizi scritti uno sotto l'altro, coperti da un velo. Il narratore scorre il velo
+// verso il basso: si scopre la riga successiva. Dopo il 5° indizio il velo copre il nome.
+function cardBlock() {
   const card = state.card;
   if (!card) return '';
   const badge = card.positive ? '<span class="badge pos">Personaggio positivo</span>' : '<span class="badge neg">Personaggio negativo</span>';
   const accent = card.positive ? '#2f5d3a' : '#8b3a2b';
-  const shown = card.clues.length;
-  const slots = Array.from({ length: CLUE_SLOTS }, (_, i) => {
+  const shown = card.clues.length; // righe scoperte (0..5)
+  const rows = Array.from({ length: CLUE_SLOTS }, (_, i) => {
     const open = i < shown;
-    return `<li class="slot ${open ? 'open' : 'closed'}"><span class="num">${i + 1}</span><span class="txt">${open ? esc(card.clues[i]) : '—'}</span></li>`;
+    return `<li class="row ${open ? 'open' : ''}"><span class="num">${i + 1}</span><span class="txt">${open ? esc(card.clues[i]) : ''}</span></li>`;
   }).join('');
   const named = Boolean(state.character);
-  const nameSlot = `<li class="slot name ${named ? 'open' : 'closed'}"><span class="num">?</span><span class="txt">${named ? esc(state.character) : '—'}</span></li>`;
-  const pull = state.isNarrator && state.phase === 'turn' ? pullTab() : '';
-  return `<div class="box card" style="--accent:${accent}">${badge}
-    <div class="card-row"><ol class="slots">${slots}${nameSlot}</ol>${pull}</div></div>`;
-}
-
-function pullTab() {
-  const label = state.turn.clueIndex < CLUE_SLOTS
-    ? `<small>Indizio ${state.turn.clueIndex + 1}</small>`
-    : '<small>Rivela</small>';
-  return `<button class="pull" id="pull" aria-label="Tira per mostrare il prossimo indizio o rivelare il personaggio"><span class="arrow">↓</span>${label}</button>`;
+  const nameRow = `<li class="row name ${named ? 'open' : ''}"><span class="num">?</span><span class="txt">${named ? esc(state.character) : ''}</span></li>`;
+  if (state.phase === 'approving') {
+    return `<div class="box card" style="--accent:${accent}">${badge}<ol class="rows">${rows}${nameRow}</ol></div>`;
+  }
+  const isNamePart = shown >= CLUE_SLOTS;
+  const canSwipe = state.isNarrator && state.phase === 'turn';
+  const hint = canSwipe
+    ? (isNamePart ? 'Scorri giù per rivelare il personaggio' : `Scorri giù per scoprire l'indizio ${shown + 1}`)
+    : (isNamePart ? 'Il narratore sta per rivelare il personaggio' : `Il narratore scopre l'indizio ${shown + 1}`);
+  return `<div class="box card ${canSwipe ? 'swipeable' : ''}" style="--accent:${accent}" data-cover="${shown}">
+    ${badge}
+    <ol class="rows">${rows}${nameRow}</ol>
+    <div class="cover" id="cover"><span class="hint">${hint}</span></div>
+  </div>`;
 }
 
 function guessBox() {
@@ -179,7 +190,7 @@ function turn() {
   const header = `<h2>Turno ${t.number}/${t.total}</h2>
     <p>Narratore: <b>${esc(nameOf(t.narratorId))}</b>${state.isNarrator ? ' (tu)' : ''}</p>
     ${state.previous ? `<p class="muted">Turno precedente: ${esc(state.previous)}</p>` : ''}`;
-  let body = cluesBlock();
+  let body = cardBlock();
   if (state.phase === 'turn') {
     body += guessBox();
   } else if (state.phase === 'approving') {
@@ -201,62 +212,88 @@ function render() {
   const views = { lobby, turn: turn, approving: turn, ended };
   app.innerHTML = `${views[state.phase]()}
     <p><button class="small" data-act="leave">Esci</button></p>`;
-  bindPull();
+  placeCover(restCoverTop());
+  bindCover();
 }
 
-// Linguetta del narratore: trascinando in basso di PULL_THRESHOLD px oppure toccando, si fa un'azione.
-// Su tastiera (click con detail 0) fa la stessa cosa. Il drag non genera un secondo click.
-let pullDrag = null;
-let pullBusy = false;
-let renderAfterDrag = false;
+// Velo: posizione di riposo = inizio della prima riga coperta (data-cover = righe già scoperte).
+function restCoverTop() {
+  const card = document.querySelector('.card[data-cover]');
+  if (!card) return null;
+  const row = card.querySelectorAll('.row')[Number(card.dataset.cover)];
+  return row ? row.offsetTop : null;
+}
 
-function pullAction() {
-  if (pullBusy || !state) return;
-  pullBusy = true;
+function placeCover(top) {
+  const cover = document.getElementById('cover');
+  if (cover && top !== null) cover.style.top = `${top}px`;
+}
+
+function swipeStart(y) {
+  const cover = document.getElementById('cover');
+  if (!cover || busy) return;
+  swipe = { y0: y, dy: 0, max: currentRowHeight() };
+}
+
+function swipeMove(y) {
+  if (!swipe) return;
+  swipe.dy = Math.min(Math.max(0, y - swipe.y0), swipe.max);
+  placeCover(restCoverTop() + swipe.dy);
+}
+
+function swipeEnd() {
+  if (!swipe) return;
+  const { dy } = swipe;
+  swipe = null;
+  if (dy >= SWIPE_THRESHOLD) return commitSwipe();
+  if (renderAfterSwipe) {
+    renderAfterSwipe = false;
+    return render();
+  }
+  placeCover(restCoverTop());
+}
+
+function currentRowHeight() {
+  const card = document.querySelector('.card[data-cover]');
+  const row = card?.querySelectorAll('.row')[Number(card.dataset.cover)];
+  return row ? row.offsetHeight : 64;
+}
+
+// Scorrimento completato: chiede al server la riga successiva (o il nome).
+function commitSwipe() {
+  if (busy || !state) return;
+  busy = true;
+  const card = document.querySelector('.card[data-cover]');
+  const nextRow = card?.querySelectorAll('.row')[Number(card.dataset.cover) + 1];
+  if (nextRow) placeCover(nextRow.offsetTop);
   const done = (res) => {
     if (res && !res.ok) {
-      pullBusy = false;
+      busy = false;
       alert(res.error);
+      render();
     }
   };
   if (state.turn.clueIndex < CLUE_SLOTS) socket.emit('showClue', {}, done);
   else socket.emit('reveal', {}, done);
 }
 
-function bindPull() {
-  const el = document.getElementById('pull');
-  if (!el) return;
-  el.addEventListener('pointerdown', (e) => {
-    pullDrag = { x: e.clientX, y: e.clientY, fired: false };
-    el.setPointerCapture(e.pointerId);
-  });
-  el.addEventListener('pointermove', (e) => {
-    if (!pullDrag || pullDrag.fired) return;
-    const dy = Math.max(0, e.clientY - pullDrag.y);
-    el.style.transform = `translateY(${Math.min(dy, PULL_THRESHOLD)}px)`;
-    if (dy >= PULL_THRESHOLD) {
-      pullDrag.fired = true;
-      pullAction();
-    }
-  });
-  const endDrag = (e) => {
-    if (!pullDrag) return;
-    const moved = Math.hypot(e.clientX - pullDrag.x, e.clientY - pullDrag.y);
-    const fired = pullDrag.fired;
-    pullDrag = null;
-    el.style.transform = '';
-    if (!fired && e.type === 'pointerup' && moved < 10) pullAction(); // tocco semplice
-    if (renderAfterDrag) {
-      renderAfterDrag = false;
-      render();
-    }
-  };
-  el.addEventListener('pointerup', endDrag);
-  el.addEventListener('pointercancel', endDrag);
-  el.addEventListener('click', (e) => {
-    if (e.detail === 0) pullAction(); // attivazione da tastiera
-  });
+function bindCover() {
+  const cover = document.querySelector('.card.swipeable #cover');
+  if (!cover) return;
+  cover.addEventListener('touchstart', (e) => swipeStart(e.touches[0].clientY), { passive: true });
+  cover.addEventListener('touchmove', (e) => {
+    if (!swipe) return;
+    e.preventDefault(); // niente scroll della pagina mentre si scorre il velo
+    swipeMove(e.touches[0].clientY);
+  }, { passive: false });
+  cover.addEventListener('touchend', swipeEnd);
+  cover.addEventListener('touchcancel', swipeEnd);
+  cover.addEventListener('mousedown', (e) => swipeStart(e.clientY));
 }
+
+// Mouse (desktop): il movimento e il rilascio vengono ascoltati sul documento.
+document.addEventListener('mousemove', (e) => swipe && swipeMove(e.clientY));
+document.addEventListener('mouseup', () => swipe && swipeEnd());
 
 document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-act]');
