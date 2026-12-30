@@ -264,28 +264,29 @@ function answersList() {
   return state.guesses.map((g) => {
     const pts = g.status === 'ok' ? 6 - g.clueIndex : 0;
     const verdict = state.isNarrator
-      ? `<div class="verdict-btns"><button class="ok-btn" data-act="decide" data-id="${g.id}" data-yes="1" ${g.status === 'ok' ? 'disabled' : ''}>✔</button><button class="no-btn" data-act="decide" data-id="${g.id}" data-yes="0" ${g.status === 'no' ? 'disabled' : ''}>✘</button></div>`
-      : `<span class="status ${g.status}">${g.status === 'ok' ? 'Corretta' : g.status === 'no' ? 'Errata' : 'In attesa'}</span>`;
+      ? `<div class="verdict-btns"><button class="ok-btn ${g.status === 'ok' ? 'on' : ''}" data-act="decide" data-id="${g.id}" data-yes="1">✔</button><button class="no-btn ${g.status === 'no' ? 'on' : ''}" data-act="decide" data-id="${g.id}" data-yes="0">✘</button></div>`
+      : `<span class="badge ${g.status}">${g.status === 'ok' ? '✔ CORRETTA' : g.status === 'no' ? '✘ ERRATA' : 'IN ATTESA'}</span>`;
     return `<div class="ans ${g.status}">
       <div class="who"><b>${esc(g.name)}</b><span class="txt">«${esc(g.text)}»</span><small>indizio ${g.clueIndex} · ${pts} pt</small></div>
       ${verdict}</div>`;
   }).join('');
 }
 
-function approvingView() {
+function approvingView(intro) {
   const pending = state.guesses.some((g) => g.status === 'pending');
   const a = ALIGN[state.card.alignment] || ALIGN.positive;
   const foot = state.isNarrator
     ? `<button class="gold big" data-act="close" ${pending ? 'disabled' : ''}>Prossimo personaggio</button>
        ${pending ? '<p class="hint-line">Decidi tutte le risposte per continuare.</p>' : ''}`
     : '<p class="wait">In attesa del narratore…</p>';
+  const card = `<span class="cat">${a.label}</span><h2 class="who">${esc(state.character)}</h2>`;
   return `<div class="app-turn approving">${header()}
-    <section class="reveal" style="--accent:${a.color}">
-      <span class="cat">${a.label}</span>
-      <h2 class="who">${esc(state.character)}</h2>
-    </section>
-    <section class="answers"><h3>Risposte</h3>${answersList()}</section>
-    <footer class="foot">${foot}</footer>
+    <div class="ans-wrap ${intro ? 'intro' : ''}">
+      ${intro ? `<section class="reveal intro-card" style="--accent:${a.color}">${card}</section>` : ''}
+      <section class="reveal" style="--accent:${a.color}">${card}</section>
+      <section class="answers"><h3>Risposte</h3>${answersList()}</section>
+      <footer class="foot">${foot}</footer>
+    </div>
   </div>`;
 }
 
@@ -294,6 +295,25 @@ function ended() {
   const list = sorted.map((p, i) => `<div class="place"><span class="pos">${i + 1}</span><span>${esc(p.name)}</span><span class="pts">${p.score}</span></div>`).join('');
   return `${title()}<section class="panel"><h3>Partita finita</h3><div class="podium">${list}</div></section>
     <button class="gold" data-act="leave">Torna all'inizio</button>`;
+}
+
+// Animazione di rivelazione: una sola volta per turno, non a ogni risposta
+let introFor = null;
+let introStart = false;
+function introPending() {
+  const n = state.turn?.number ?? 0;
+  if (introFor === n) return false;
+  introFor = n;
+  introStart = true;
+  return true;
+}
+
+function liftCharacter() {
+  document.querySelector('.ans-wrap')?.classList.remove('intro');
+  const card = document.querySelector('.reveal.intro-card');
+  if (!card) return;
+  card.classList.add('leaving');
+  setTimeout(() => card.remove(), 750);
 }
 
 function render() {
@@ -308,16 +328,33 @@ function render() {
   const views = {
     lobby: lobby,
     turn: turnView,
-    approving: approvingView,
+    approving: () => approvingView(introPending()),
     ended: ended,
   };
   app.innerHTML = views[state.phase]();
   viewKey = `${state.phase}:${state.turn?.number ?? 0}`;
+  if (introStart) {
+    introStart = false;
+    setTimeout(liftCharacter, 1500); // il personaggio resta visibile, poi risale e compaiono le risposte
+  }
   finishRender();
+}
+
+// Righe a pixel interi: i bordi del velo cadono esattamente sui divisori
+function layoutRows() {
+  const ol = document.querySelector('.screen ol.rows');
+  if (!ol) return;
+  const lis = ol.querySelectorAll('li.row');
+  const total = ol.clientHeight;
+  const each = Math.floor(total / lis.length);
+  lis.forEach((li, i) => {
+    li.style.height = `${i === lis.length - 1 ? total - each * (lis.length - 1) : each}px`;
+  });
 }
 
 function finishRender() {
   fitTitle();
+  layoutRows();
   const cover = document.getElementById('cover');
   if (cover) {
     cover.style.transition = 'none'; // posizione iniziale senza animazione
@@ -529,6 +566,10 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && e.target.id === 'guessText') sendGuess();
 });
 
-window.addEventListener('resize', fitTitle);
+window.addEventListener('resize', () => {
+  fitTitle();
+  layoutRows();
+  placeCover(restCoverTop());
+});
 
 render();
