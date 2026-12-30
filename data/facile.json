@@ -1,0 +1,842 @@
+[
+  {
+    "name": "Osea",
+    "alignment": "positive",
+    "clues": [
+      "Sposò una donna che lo tradì.",
+      "Diede ai figli nomi che annunciavano il giudizio.",
+      "Il suo matrimonio simboleggiava il rapporto di Dio con Israele.",
+      "Profetizzò nel regno del nord.",
+      "Il suo nome significa «salvezza»."
+    ],
+    "fonte": "Osea 1–3"
+  },
+  {
+    "name": "Michea",
+    "alignment": "positive",
+    "clues": [
+      "Profetizzò che Betlemme avrebbe dato il re.",
+      "Chiese cosa vuole il Signore: giustizia, amore e umiltà.",
+      "Era un contadino di Moreset.",
+      "Profetizzò contro Samaria e Gerusalemme.",
+      "Il suo nome significa «chi è come il Signore»."
+    ],
+    "fonte": "Michea"
+  },
+  {
+    "name": "Abacuc",
+    "alignment": "positive",
+    "clues": [
+      "Chiese a Dio fino a quando avrebbe sopportato la violenza.",
+      "Scrisse un salmo in forma di preghiera.",
+      "Il giusto vivrà per la sua fede.",
+      "Era profeta a Gerusalemme prima dell'esilio.",
+      "Il suo libro è tra i dodici profeti minori."
+    ],
+    "fonte": "Abacuc"
+  },
+  {
+    "name": "Malachia",
+    "alignment": "comparsa",
+    "clues": [
+      "Il suo nome significa «mio messaggero».",
+      "Rimproverò i sacerdoti per le offerte rovinate.",
+      "Annunciò il giorno del Signore con il sole di giustizia.",
+      "Parlò di decime non pagate.",
+      "È l'ultimo dei profeti dell'Antico Testamento."
+    ],
+    "fonte": "Malachia"
+  },
+  {
+    "name": "Labano",
+    "alignment": "negative",
+    "clues": [
+      "Diede a Giacobbe la figlia sbagliata.",
+      "Fece lavorare Giacobbe sette anni per sposare Rachele.",
+      "Era fratello di Rebecca.",
+      "Inseguì Giacobbe in Galaad.",
+      "Era lo zio di Giacobbe."
+    ],
+    "fonte": "Genesi 29–31"
+  },
+  {
+    "name": "Giobbe",
+    "alignment": "positive",
+    "clues": [
+      "Perse i figli e le greggi in un solo giorno.",
+      "Gli amici sostenevano che la sofferenza era una punizione.",
+      "Fu messo alla prova con le piaghe.",
+      "Dio gli restituì il doppio di tutto.",
+      "Viveva nella terra di Uz."
+    ],
+    "fonte": "Giobbe"
+  },
+  {
+    "name": "Elifaz",
+    "alignment": "comparsa",
+    "clues": [
+      "Era un amico di Giobbe venuto da Teman.",
+      "Sosteneva che il dolore era una punizione per il peccato.",
+      "Fu rimproverato da Dio insieme agli altri amici.",
+      "Parlò per primo nel dialogo con Giobbe.",
+      "Era di Teman."
+    ],
+    "fonte": "Giobbe 2–4"
+  },
+  {
+    "name": "Zaccaria (padre del Battista)",
+    "alignment": "positive",
+    "clues": [
+      "Restò muto per la sua incredulità.",
+      "Era un sacerdote della classe di Abia.",
+      "Un angelo gli annunciò la nascita di un figlio.",
+      "Riprese a parlare dopo la nascita del figlio.",
+      "Era sposato con Elisabetta."
+    ],
+    "fonte": "Luca 1"
+  },
+  {
+    "name": "Elisabetta",
+    "alignment": "positive",
+    "clues": [
+      "Il bambino le sussultò nel grembo quando Maria la salutò.",
+      "Era parente di Maria.",
+      "Era sterile fino a un'età avanzata.",
+      "Diede alla luce Giovanni.",
+      "Era moglie di Zaccaria."
+    ],
+    "fonte": "Luca 1"
+  },
+  {
+    "name": "Paolo",
+    "alignment": "positive",
+    "clues": [
+      "Fu accecato sulla via di Damasco.",
+      "Scrisse molte lettere alle prime comunità.",
+      "Era fariseo, figlio di Tarso.",
+      "Fece naufragio sull'isola di Malta.",
+      "Prima si chiamava Saulo."
+    ],
+    "fonte": "Atti; Lettere di Paolo"
+  },
+  {
+    "name": "Anna profetessa",
+    "alignment": "positive",
+    "clues": [
+      "Rimase vedova per molti anni.",
+      "Non lasciava mai il tempio, giorno e notte.",
+      "Vide il bambino Gesù al tempio.",
+      "Parlò del bambino a quanti aspettavano la redenzione.",
+      "Era figlia di Fanuele."
+    ],
+    "fonte": "Luca 2"
+  },
+  {
+    "name": "Diotrefe",
+    "alignment": "negative",
+    "clues": [
+      "Amava avere il primo posto nella comunità.",
+      "Non accoglieva i fratelli e cacciava chi li accoglieva.",
+      "Scriveva lettere per calunniare altri.",
+      "Era un capo di una chiesa.",
+      "Il suo nome compare in una lettera breve."
+    ],
+    "fonte": "3 Giovanni"
+  },
+  {
+    "name": "Demetrio",
+    "alignment": "comparsa",
+    "clues": [
+      "Era un orafo di Efeso.",
+      "Fece scoppiare una rivolta per i suoi affari.",
+      "Era a capo di una corporazione di artigiani.",
+      "Il suo mestiere era costruire tempietti di Artemide.",
+      "Era contro la predicazione di Paolo."
+    ],
+    "fonte": "Atti 19"
+  },
+  {
+    "name": "Alessandro il ramaio",
+    "alignment": "negative",
+    "clues": [
+      "Fece molto male a Paolo.",
+      "Lavorava il rame.",
+      "Era un ramaio di Efeso.",
+      "Paolo lo condannò alla giustizia di Dio.",
+      "Era ostile alla predicazione."
+    ],
+    "fonte": "2 Timoteo 4:14"
+  },
+  {
+    "name": "Eutico",
+    "alignment": "comparsa",
+    "clues": [
+      "Si addormentò sul davanzale della finestra.",
+      "Cadde dal terzo piano durante una riunione.",
+      "Fu riportato in vita da Paolo.",
+      "Era un giovane di Troas.",
+      "Il suo nome significa «fortunato»."
+    ],
+    "fonte": "Atti 20"
+  },
+  {
+    "name": "Anania",
+    "alignment": "negative",
+    "clues": [
+      "Mentì sul prezzo di un terreno insieme alla moglie.",
+      "Cadde morto davanti all'apostolo Pietro.",
+      "Era un membro della prima comunità di Gerusalemme.",
+      "Tenne per sé una parte del ricavato.",
+      "Sua moglie si chiamava Saffira."
+    ],
+    "fonte": "Atti 5"
+  },
+  {
+    "name": "Simon Mago",
+    "alignment": "negative",
+    "clues": [
+      "Voleva comprare il potere dello Spirito Santo.",
+      "Era un mago di Samaria.",
+      "Credette e fu battezzato da Filippo.",
+      "Fu rimproverato da Pietro.",
+      "Il suo nome compare negli Atti."
+    ],
+    "fonte": "Atti 8"
+  },
+  {
+    "name": "Onesimo",
+    "alignment": "comparsa",
+    "clues": [
+      "Era uno schiavo fuggito dal suo padrone.",
+      "Divenne cristiano in prigione.",
+      "Paolo lo rimandò al suo padrone con una lettera.",
+      "Il suo nome significa «utile».",
+      "Era al servizio di Filemone."
+    ],
+    "fonte": "Filemone"
+  },
+  {
+    "name": "Filemone",
+    "alignment": "positive",
+    "clues": [
+      "Ospitava una comunità nella sua casa.",
+      "Ricevette una lettera di Paolo sul suo schiavo.",
+      "Era un cristiano di Colosse.",
+      "Paolo lo chiamava fratello.",
+      "Era padrone di Onesimo."
+    ],
+    "fonte": "Filemone"
+  },
+  {
+    "name": "Lidia",
+    "alignment": "positive",
+    "clues": [
+      "Commerciava in porpora nella città di Tiatira.",
+      "Fu la prima convertita in Europa.",
+      "Ospitò Paolo e i suoi compagni a casa sua.",
+      "Era una donna che adorava Dio.",
+      "Era di Filippi."
+    ],
+    "fonte": "Atti 16"
+  },
+  {
+    "name": "Pilato",
+    "alignment": "negative",
+    "clues": [
+      "Si lavò le mani davanti alla folla.",
+      "Chiese se la verità esiste.",
+      "Governava la Giudea come prefetto.",
+      "Fece scrivere «Re dei Giudei» sopra una croce.",
+      "Era il governatore romano."
+    ],
+    "fonte": "Vangeli"
+  },
+  {
+    "name": "Erode il Grande",
+    "alignment": "negative",
+    "clues": [
+      "Fece uccidere i bambini di Betlemme.",
+      "Ricostruì il tempio di Gerusalemme.",
+      "Era re di Giudea sotto i romani.",
+      "Fece uccidere la moglie Marianna.",
+      "Era padre di Erode Antipa."
+    ],
+    "fonte": "Matteo 2"
+  },
+  {
+    "name": "Erodiade",
+    "alignment": "negative",
+    "clues": [
+      "Chiese la testa di Giovanni su un vassoio.",
+      "Era nipote di Erode il Grande.",
+      "Ottenne ciò che voleva dalla figlia.",
+      "Odiava il profeta che condannava il suo matrimonio.",
+      "Era sposata con il fratellastro di Erode."
+    ],
+    "fonte": "Marco 6"
+  },
+  {
+    "name": "Salomè",
+    "alignment": "negative",
+    "clues": [
+      "Danzò davanti al re durante un banchetto.",
+      "Era figlia di Erodiade.",
+      "Chiese la testa del Battista.",
+      "Il re le promise qualsiasi cosa.",
+      "Il suo nome era spesso legato a un giuramento."
+    ],
+    "fonte": "Marco 6"
+  },
+  {
+    "name": "Caino",
+    "alignment": "negative",
+    "clues": [
+      "Portò al Signore un'offerta dei frutti della terra.",
+      "Uccise il fratello in un campo.",
+      "Fu segnato da Dio perché nessuno lo uccidesse.",
+      "Fondò una città e la chiamò come il figlio.",
+      "Era il primo figlio di Adamo ed Eva."
+    ],
+    "fonte": "Genesi 4"
+  },
+  {
+    "name": "Abele",
+    "alignment": "positive",
+    "clues": [
+      "Offrì le primizie del suo gregge.",
+      "Il suo sangue gridava dalla terra.",
+      "Fu il primo pastore.",
+      "Morì per mano del fratello.",
+      "Era figlio di Adamo ed Eva."
+    ],
+    "fonte": "Genesi 4"
+  },
+  {
+    "name": "Noè",
+    "alignment": "positive",
+    "clues": [
+      "Costruì un'arca seguendo le indicazioni di Dio.",
+      "Mandò fuori un corvo e una colomba.",
+      "Dopo il diluvio offrì un sacrificio.",
+      "Ricevette l'arcobaleno come segno.",
+      "Era un uomo giusto ai suoi tempi."
+    ],
+    "fonte": "Genesi 6–9"
+  },
+  {
+    "name": "Mosè",
+    "alignment": "positive",
+    "clues": [
+      "Il faraone aveva ordinato di gettare i neonati maschi nel Nilo.",
+      "Vide un roveto che ardeva senza consumarsi.",
+      "Guidò il popolo attraverso il Mar Rosso.",
+      "Ricevette i dieci comandamenti sul monte Sinai.",
+      "Era cresciuto alla corte del faraone."
+    ],
+    "fonte": "Esodo"
+  },
+  {
+    "name": "Abramo",
+    "alignment": "positive",
+    "clues": [
+      "Lasciò la sua terra natale senza sapere dove andava.",
+      "Stava per sacrificare il figlio su un monte.",
+      "Ebbe un figlio a cento anni.",
+      "Chiamato padre di una moltitudine.",
+      "Era patriarca di Ur dei Caldei."
+    ],
+    "fonte": "Genesi 11–22"
+  },
+  {
+    "name": "Giuseppe (figlio di Giacobbe)",
+    "alignment": "positive",
+    "clues": [
+      "Interpretò i sogni del copiere e del panettiere del faraone.",
+      "Fu venduto dai fratelli in Egitto.",
+      "Il suo mantello era multicolore.",
+      "Fu governatore dell'Egitto durante la carestia.",
+      "Era il figlio prediletto di Giacobbe."
+    ],
+    "fonte": "Genesi 37–50"
+  },
+  {
+    "name": "Maria, madre di Gesù",
+    "alignment": "positive",
+    "clues": [
+      "Ricevette l'annuncio di un angelo in una casa di Nazaret.",
+      "Cantò il Magnificat.",
+      "Fu presente alle nozze di Cana.",
+      "Stava ai piedi della croce.",
+      "Era parente di Elisabetta."
+    ],
+    "fonte": "Luca 1–2; Giovanni 2; 19"
+  },
+  {
+    "name": "Adamo",
+    "alignment": "positive",
+    "clues": [
+      "Diede un nome a tutti gli animali.",
+      "Mangiò il frutto proibito con la moglie.",
+      "Fu cacciato dal giardino.",
+      "Fu creato dalla polvere della terra.",
+      "Era il primo uomo."
+    ],
+    "fonte": "Genesi 2–3"
+  },
+  {
+    "name": "Eva",
+    "alignment": "positive",
+    "clues": [
+      "Una serpente la convinse a mangiare un frutto.",
+      "Fu creata da una costola del suo uomo.",
+      "Il suo nome significa «madre di tutti i viventi».",
+      "Fu cacciata con il marito dal giardino.",
+      "Era la prima donna."
+    ],
+    "fonte": "Genesi 2–4"
+  },
+  {
+    "name": "Gesù",
+    "alignment": "positive",
+    "clues": [
+      "Nacque in una mangiatoia a Betlemme.",
+      "Scelse dodici apostoli.",
+      "Trasformò l'acqua in vino a una festa di nozze.",
+      "Camminò sulle acque del mare di Galilea.",
+      "Pronunciò il discorso della montagna."
+    ],
+    "fonte": "Vangeli"
+  },
+  {
+    "name": "Giuditta",
+    "alignment": "positive",
+    "clues": [
+      "Entrò nel campo nemico di notte con la sua serva.",
+      "Era una vedova di Betulia.",
+      "Il suo nome compare in un libro deuterocanonico.",
+      "Tagliò la testa a un generale assiro ubriaco.",
+      "Salvò la sua città dall'assedio."
+    ],
+    "fonte": "Giuditta"
+  },
+  {
+    "name": "Tobia (figlio di Tobi)",
+    "alignment": "positive",
+    "clues": [
+      "Un angelo lo accompagnò in un lungo viaggio.",
+      "Perse la vista per aver dormito vicino a un muro.",
+      "Sposò Sara dopo aver scacciato un demone con un fumo.",
+      "Suo padre si chiamava Tobi.",
+      "Il pesce gli servì a guarire il padre."
+    ],
+    "fonte": "Libro di Tobia"
+  },
+  {
+    "name": "Elkana",
+    "alignment": "comparsa",
+    "clues": [
+      "Salì ogni anno a Silo per il sacrificio.",
+      "Aveva due mogli, una sterile.",
+      "Era un uomo di Ramataim.",
+      "Diede il figlio al tempio come promesso.",
+      "Era marito di Anna."
+    ],
+    "fonte": "1 Samuele 1"
+  },
+  {
+    "name": "Anna (madre di Samuele)",
+    "alignment": "positive",
+    "clues": [
+      "Pregò nel tempio con la voce appena sussurrata.",
+      "Il sacerdote la credette ubriaca.",
+      "Era sterile e pregava per un figlio.",
+      "Promise il figlio al Signore.",
+      "Cantò un canto di lode dopo la nascita."
+    ],
+    "fonte": "1 Samuele 1–2"
+  },
+  {
+    "name": "Zaccheo",
+    "alignment": "positive",
+    "clues": [
+      "Era basso di statura e salì su un albero.",
+      "Era capo dei pubblicani di Gerico.",
+      "Restituì quattro volte il dovuto a chi aveva derubato.",
+      "Gesù mangiò a casa sua.",
+      "Dava metà dei suoi beni ai poveri."
+    ],
+    "fonte": "Luca 19"
+  },
+  {
+    "name": "Bartimeo",
+    "alignment": "positive",
+    "clues": [
+      "Era un cieco seduto lungo la strada.",
+      "Gridava per essere ascoltato dal maestro.",
+      "Buttò via il mantello per correre da Gesù.",
+      "Era figlio di Timeo.",
+      "Gesù gli ridiede la vista."
+    ],
+    "fonte": "Marco 10"
+  },
+  {
+    "name": "Andrea",
+    "alignment": "positive",
+    "clues": [
+      "Era fratello di Simon Pietro.",
+      "Presentò a Gesù un ragazzo con cinque pani e due pesci.",
+      "Il suo nome significa «virile».",
+      "Pescava con il fratello.",
+      "Fu il primo a seguire il maestro."
+    ],
+    "fonte": "Vangeli"
+  },
+  {
+    "name": "Matteo",
+    "alignment": "positive",
+    "clues": [
+      "Era un esattore delle tasse.",
+      "Fu chiamato mentre sedeva al banco delle imposte.",
+      "Fece un grande banchetto per Gesù.",
+      "Scrisse un vangelo rivolto ai giudei.",
+      "Era uno dei dodici apostoli."
+    ],
+    "fonte": "Matteo 9"
+  },
+  {
+    "name": "Giovanni apostolo",
+    "alignment": "positive",
+    "clues": [
+      "Si chiamava «il discepolo che Gesù amava».",
+      "Era figlio di Zebedeo e fratello di Giacomo.",
+      "Restò accanto alla croce con la madre di Gesù.",
+      "Scrisse un vangelo e tre lettere.",
+      "Ricevette l'Apocalisse a Patmos."
+    ],
+    "fonte": "Vangelo di Giovanni; Apocalisse"
+  },
+  {
+    "name": "Bartolomeo",
+    "alignment": "comparsa",
+    "clues": [
+      "Fu chiamato da Filippo.",
+      "Era uno dei dodici apostoli.",
+      "Dubitò che da Nazaret potesse venire qualcosa di buono.",
+      "Il suo nome è un patronimico, figlio di Tolomeo.",
+      "Viene spesso identificato con Natanaele."
+    ],
+    "fonte": "Vangeli; Giovanni 1"
+  },
+  {
+    "name": "Simone il Cireneo",
+    "alignment": "comparsa",
+    "clues": [
+      "Fu costretto a portare una croce.",
+      "Veniva dalla campagna quando lo fermarono i soldati.",
+      "Era padre di Alessandro e Rufo.",
+      "Era originario di Cirene.",
+      "Aiutò Gesù lungo la via del Calvario."
+    ],
+    "fonte": "Marco 15"
+  },
+  {
+    "name": "Barabba",
+    "alignment": "negative",
+    "clues": [
+      "Il popolo scelse di liberarlo al posto di Gesù.",
+      "Era un prigioniero per una rivolta.",
+      "Fu liberato dalla folla davanti a Pilato.",
+      "Era un uomo accusato di omicidio.",
+      "Il suo nome significa «figlio del padre»."
+    ],
+    "fonte": "Vangeli"
+  },
+  {
+    "name": "Giuseppe d'Arimatea",
+    "alignment": "positive",
+    "clues": [
+      "Era un membro del Sinedrio.",
+      "Chiese a Pilato il corpo di Gesù.",
+      "Mise il corpo in un sepolcro nuovo scavato nella roccia.",
+      "Era un uomo ricco.",
+      "Veniva da Arimatea."
+    ],
+    "fonte": "Vangeli"
+  },
+  {
+    "name": "Marco evangelista",
+    "alignment": "comparsa",
+    "clues": [
+      "Scrisse il vangelo più breve.",
+      "Era il compagno di Paolo e Barnaba nel primo viaggio.",
+      "Fuggì nudo quando Gesù fu arrestato.",
+      "Era figlio di Maria, a casa della quale si radunavano i fedeli.",
+      "Fu discepolo di Pietro."
+    ],
+    "fonte": "Marco; Atti 12–15"
+  },
+  {
+    "name": "Luca evangelista",
+    "alignment": "comparsa",
+    "clues": [
+      "Era un medico greco.",
+      "Scrisse un vangelo e il libro degli Atti.",
+      "Accompagnò Paolo in molti viaggi.",
+      "Fu uno dei compagni più fedeli di Paolo in prigione.",
+      "Dedicò i suoi scritti a Teofilo."
+    ],
+    "fonte": "Luca; Atti; Colossesi 4:14"
+  },
+  {
+    "name": "Tito",
+    "alignment": "comparsa",
+    "clues": [
+      "Era un collaboratore di Paolo di origine greca.",
+      "Non fu obbligato a circoncidersi.",
+      "Paolo gli affidò la comunità di Creta.",
+      "Ricevette una lettera che porta il suo nome.",
+      "Fu inviato a Corinto per portare una lettera."
+    ],
+    "fonte": "Galati 2; Tito"
+  },
+  {
+    "name": "Aquila",
+    "alignment": "comparsa",
+    "clues": [
+      "Era un fabbricante di tende insieme alla moglie.",
+      "Era originario del Ponto.",
+      "Ospitò Paolo a Corinto.",
+      "Era marito di Priscilla.",
+      "Fu cacciato da Roma con la moglie."
+    ],
+    "fonte": "Atti 18"
+  },
+  {
+    "name": "Apollo",
+    "alignment": "comparsa",
+    "clues": [
+      "Era un giudeo di Alessandria.",
+      "Era un uomo eloquente e colto nelle Scritture.",
+      "Fu istruito sulla via di Dio da Priscilla e Aquila.",
+      "Predicò con forza ad Acaia.",
+      "Era uno dei leader di Corinto."
+    ],
+    "fonte": "Atti 18–19; 1 Corinzi 3"
+  },
+  {
+    "name": "Cornelio",
+    "alignment": "positive",
+    "clues": [
+      "Era un centurione di Cesarea.",
+      "Era un uomo devoto che pregava ogni giorno.",
+      "Un angelo gli apparve con una visione.",
+      "Mandò a chiamare Pietro.",
+      "Fu il primo pagano a ricevere lo Spirito."
+    ],
+    "fonte": "Atti 10"
+  },
+  {
+    "name": "Sergio Paolo",
+    "alignment": "comparsa",
+    "clues": [
+      "Era il governatore romano di Cipro.",
+      "Ascoltò la parola di Dio con Barnaba e Saulo.",
+      "Un mago cercò di farlo allontanare dalla fede.",
+      "Fu convertito dalla predicazione di Paolo.",
+      "Viveva a Pafo."
+    ],
+    "fonte": "Atti 13"
+  },
+  {
+    "name": "Dorcas",
+    "alignment": "positive",
+    "clues": [
+      "Il suo nome in greco significa «gazzella».",
+      "Cuciva vesti e mantelli per le vedove.",
+      "Fu richiamata in vita da Pietro.",
+      "Era una discepola di Giaffa.",
+      "Era chiamata anche Tabità."
+    ],
+    "fonte": "Atti 9"
+  },
+  {
+    "name": "Erode Agrippa",
+    "alignment": "negative",
+    "clues": [
+      "Fece uccidere Giacomo con la spada.",
+      "Fece arrestare Pietro durante la festa degli azzimi.",
+      "Accettò le lodi della folla come se fosse un dio.",
+      "Morì divorato dai vermi.",
+      "Era nipote di Erode il Grande."
+    ],
+    "fonte": "Atti 12"
+  },
+  {
+    "name": "Giosafat",
+    "alignment": "positive",
+    "clues": [
+      "Mandò dei leviti a insegnare la legge nelle città di Giuda.",
+      "Chiese consiglio al Signore prima di una battaglia.",
+      "Fu alleato del re Acab.",
+      "Il suo nome significa «il Signore giudica».",
+      "Era re di Giuda."
+    ],
+    "fonte": "2 Cronache 17–20"
+  },
+  {
+    "name": "Acaz",
+    "alignment": "negative",
+    "clues": [
+      "Sacrificò i suoi figli nel fuoco.",
+      "Chiese aiuto all'Assiria contro i nemici.",
+      "Rifiutò di chiedere un segno al Signore.",
+      "Fece costruire un altare copiato da Damasco.",
+      "Era re di Giuda."
+    ],
+    "fonte": "2 Re 16; Isaia 7"
+  },
+  {
+    "name": "Caifa",
+    "alignment": "negative",
+    "clues": [
+      "Disse che era meglio che un uomo morisse per il popolo.",
+      "Era il sommo sacerdote durante il processo a Gesù.",
+      "Stracciò le sue vesti davanti al Sinedrio.",
+      "Era genero di Anna.",
+      "Fu sommo sacerdote per diciotto anni."
+    ],
+    "fonte": "Giovanni 11; Matteo 26"
+  },
+  {
+    "name": "Gamaliele",
+    "alignment": "comparsa",
+    "clues": [
+      "Consigliò al Sinedrio di lasciare in pace i discepoli.",
+      "Era un dottore della legge molto stimato.",
+      "Era un fariseo.",
+      "Fu maestro di Paolo.",
+      "Parlò a favore degli apostoli davanti ai capi."
+    ],
+    "fonte": "Atti 5; 22"
+  },
+  {
+    "name": "Natanaele",
+    "alignment": "comparsa",
+    "clues": [
+      "Disse: «Da Nazaret può venire qualcosa di buono?».",
+      "Gesù lo vide sotto un fico prima che Filippo lo chiamasse.",
+      "Riconobbe il Figlio di Dio.",
+      "Era di Cana di Galilea.",
+      "Era un uomo senza inganno."
+    ],
+    "fonte": "Giovanni 1"
+  },
+  {
+    "name": "Giuseppe (sposo di Maria)",
+    "alignment": "positive",
+    "clues": [
+      "Era un falegname.",
+      "Un angelo gli spiegò in sogno cosa fare.",
+      "Fuggì in Egitto con la famiglia.",
+      "Stava per lasciare Maria in silenzio.",
+      "Era discendente di Davide."
+    ],
+    "fonte": "Matteo 1–2"
+  },
+  {
+    "name": "Giovanni Marco",
+    "alignment": "comparsa",
+    "clues": [
+      "Abbandonò Paolo e Barnaba durante un viaggio.",
+      "Sua madre aveva una casa dove si pregava.",
+      "Fu cugino di Barnaba.",
+      "Seguì Paolo e Barnaba ad Antiochia.",
+      "Era il figlio di Maria di Gerusalemme."
+    ],
+    "fonte": "Atti 12–15"
+  },
+  {
+    "name": "Manoach",
+    "alignment": "comparsa",
+    "clues": [
+      "Un angelo apparve alla moglie sterile annunciando un figlio.",
+      "Chiese all'angelo il suo nome.",
+      "Offrì un capretto e il sacrificio salì verso il cielo.",
+      "Era un uomo della tribù di Dan.",
+      "Era padre di Sansone."
+    ],
+    "fonte": "Giudici 13"
+  },
+  {
+    "name": "Eliezer",
+    "alignment": "positive",
+    "clues": [
+      "Era il servo più anziano di Abramo.",
+      "Fu inviato a trovare una moglie per Isacco.",
+      "Chiese un segno: l'acqua offerta ai cammelli.",
+      "Trovò Rebecca al pozzo.",
+      "Abramo pensò di farlo erede."
+    ],
+    "fonte": "Genesi 15; 24"
+  },
+  {
+    "name": "Hur",
+    "alignment": "comparsa",
+    "clues": [
+      "Sorreggeva le mani di Mosè durante la battaglia contro Amalek.",
+      "Era compagno di Aronne.",
+      "Il popolo vinse finché le mani di Mosè rimasero alzate.",
+      "Era della tribù di Giuda.",
+      "Fu lasciato come guida durante l'assenza di Mosè."
+    ],
+    "fonte": "Esodo 17; 24"
+  },
+  {
+    "name": "Anania di Damasco",
+    "alignment": "positive",
+    "clues": [
+      "Ricevette una visione del Signore.",
+      "Impose le mani a Saulo cieco.",
+      "Abitava in via Diritta a Damasco.",
+      "Fu mandato da Dio a un uomo che aveva perso la vista.",
+      "Battezzò Saulo."
+    ],
+    "fonte": "Atti 9"
+  },
+  {
+    "name": "Zaccaria (profeta)",
+    "alignment": "positive",
+    "clues": [
+      "Vide otto visioni durante la notte.",
+      "Era figlio di Berechia.",
+      "Il suo libro contiene il tema del candelabro d'oro.",
+      "Parlò del ritorno di Gerusalemme dopo l'esilio.",
+      "Insieme ad Aggeo spronò la ricostruzione del tempio."
+    ],
+    "fonte": "Zaccaria 1–8"
+  },
+  {
+    "name": "Nicola di Antiochia",
+    "alignment": "comparsa",
+    "clues": [
+      "Era un proselito, cioè un convertito all'ebraismo.",
+      "Fu scelto come uno dei sette diaconi.",
+      "Il suo nome compare nella prima comunità di Gerusalemme.",
+      "Era originario di Antiochia.",
+      "Il suo nome è legato a una corrente considerata eretica."
+    ],
+    "fonte": "Atti 6:5"
+  },
+  {
+    "name": "Sadoc",
+    "alignment": "positive",
+    "clues": [
+      "Era un sacerdote che portò l'arca durante la fuga di Davide.",
+      "Fu unto sacerdote da Salomone.",
+      "Il suo nome dà origine a una famiglia sacerdotale.",
+      "Restò fedele a Davide durante la ribellione di Absalom.",
+      "Era figlio di Achitub."
+    ],
+    "fonte": "2 Samuele 15; 1 Re 1–2"
+  }
+]

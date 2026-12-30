@@ -79,6 +79,13 @@ async function startGame(turnsPerPlayer = 1) {
 
 const close = (...socks) => socks.forEach((s) => s.disconnect());
 
+// Un indizio successivo al primo richiede che gli altri passino (o abbiano già risposto).
+// Il "pass" prima del primo indizio viene rifiutato dal server, quindi è innocuo.
+const advance = async (g) => {
+  await emit(g.other, 'pass');
+  return emit(g.narrator, 'showClue');
+};
+
 before(async () => {
   const port = await freePort();
   url = `http://localhost:${port}`;
@@ -133,7 +140,7 @@ test('solo il narratore può mostrare indizi', async () => {
 test('5 showClue ok, il 6° viene rifiutato', async () => {
   const g = await startGame();
   for (let i = 1; i <= 5; i++) {
-    const res = await emit(g.narrator, 'showClue');
+    const res = await advance(g);
     assert.equal(res.ok, true, `indizio ${i}`);
     await waitFor(() => g.other.last.card.clues.length === i, `indizio ${i} visibile`);
   }
@@ -147,7 +154,7 @@ test('5 showClue ok, il 6° viene rifiutato', async () => {
 test('reveal rifiutato prima del 5° indizio', async () => {
   const g = await startGame();
   assert.equal((await emit(g.narrator, 'reveal')).ok, false, 'con 0 indizi');
-  for (let i = 1; i <= 4; i++) await emit(g.narrator, 'showClue');
+  for (let i = 1; i <= 4; i++) await advance(g);
   await waitFor(() => g.narrator.last.turn.clueIndex === 4, '4 indizi');
   assert.equal((await emit(g.narrator, 'reveal')).ok, false, 'con 4 indizi');
   assert.equal(g.narrator.last.phase, 'turn');
@@ -156,8 +163,9 @@ test('reveal rifiutato prima del 5° indizio', async () => {
 
 test('reveal ok dopo il 5° indizio; il nome compare solo in approving', async () => {
   const g = await startGame();
-  for (let i = 1; i <= 5; i++) await emit(g.narrator, 'showClue');
+  for (let i = 1; i <= 5; i++) await advance(g);
   await waitFor(() => g.narrator.last.turn.clueIndex === 5, '5 indizi');
+  await emit(g.other, 'pass');
   const res = await emit(g.narrator, 'reveal');
   assert.equal(res.ok, true);
   await waitFor(() => g.other.last.phase === 'approving', 'fase approving');
@@ -169,9 +177,10 @@ test('reveal ok dopo il 5° indizio; il nome compare solo in approving', async (
 test('il nome del personaggio non compare nei payload prima del reveal', async () => {
   const g = await startGame();
   for (let i = 1; i <= 5; i++) {
-    await emit(g.narrator, 'showClue');
+    await advance(g);
     await waitFor(() => g.other.last.card.clues.length === i, `indizio ${i}`);
   }
+  await emit(g.other, 'pass');
   await emit(g.narrator, 'reveal');
   await waitFor(() => g.other.last.phase === 'approving', 'approving');
 
@@ -200,15 +209,78 @@ test('payload turn: niente deck, niente nome; indizi non scoperti visibili solo 
   close(g.host, g.guest);
 });
 
-test('anagrafica: 100 schede valide con allineamento, difficoltà e 5 indizi', () => {
-  const chars = require(path.join(ROOT, 'data', 'characters.json'));
-  assert.equal(chars.length, 100);
-  assert.equal(new Set(chars.map((c) => c.name)).size, 100, 'nomi duplicati');
-  for (const c of chars) {
-    assert.ok(['positive', 'negative', 'comparsa'].includes(c.alignment), `allineamento di ${c.name}`);
-    assert.ok(Number.isInteger(c.difficulty) && c.difficulty >= 1 && c.difficulty <= 10, `difficoltà di ${c.name}`);
-    assert.equal(c.clues.length, 5, `indizi di ${c.name}`);
+test('anagrafica: 210 schede in tre livelli, valide', () => {
+  const all = [];
+  for (const lv of ['facile', 'medio', 'difficile']) {
+    const cs = require(path.join(ROOT, 'data', `${lv}.json`));
+    assert.ok(cs.length >= 60, `livello ${lv} troppo corto`);
+    all.push(...cs);
   }
+  assert.equal(all.length, 210);
+  assert.equal(new Set(all.map((c) => c.name)).size, 210, 'nomi duplicati');
+  for (const c of all) {
+    assert.ok(['positive', 'negative', 'comparsa'].includes(c.alignment), `allineamento di ${c.name}`);
+    assert.equal(c.clues.length, 5, `indizi di ${c.name}`);
+    assert.ok(c.fonte && c.fonte.length > 0, `fonte di ${c.name}`);
+  }
+});
+
+test('pagina /schede: senza PIN niente schede, con PIN elenco completo', async () => {
+  const noPin = await (await fetch(`${url}/schede`)).text();
+  assert.equal(noPin.includes('Abdia'), false);
+  const withPin = await fetch(`${url}/schede?pin=19142414`);
+  assert.equal(withPin.status, 200);
+  const body = await withPin.text();
+  assert.match(body, /Abdia/);
+  assert.match(body, /Schede \(210\)/);
+});
+
+test('livello: scelta valida in creazione, schede insufficienti rifiutate', async () => {
+  const sock = await connect();
+  const badLevel = await emit(sock, 'create', { pin: '19142414', name: 'Anna', numPlayers: 2, turnsPerPlayer: 1, level: 'impossibile' });
+  assert.equal(badLevel.ok, false);
+  const tooMany = await emit(sock, 'create', { pin: '19142414', name: 'Anna', numPlayers: 10, turnsPerPlayer: 10, level: 'facile' });
+  assert.equal(tooMany.ok, false);
+  assert.match(tooMany.error, /schede/);
+  const ok = await emit(sock, 'create', { pin: '19142414', name: 'Anna', numPlayers: 2, turnsPerPlayer: 2, level: 'facile' });
+  assert.equal(ok.ok, true);
+  await waitFor(() => sock.last?.config?.level === 'facile', 'livello nello stato');
+  close(sock);
+});
+
+test('gating: indizio 2 solo dopo che l\'altro ha risposto o passato', async () => {
+  const g = await startGame();
+  await emit(g.narrator, 'showClue');
+  await waitFor(() => g.narrator.last.turn.clueIndex === 1, 'indizio 1');
+  const blocked = await emit(g.narrator, 'showClue');
+  assert.equal(blocked.ok, false);
+  assert.match(blocked.error, /Aspetta/);
+  assert.equal((await emit(g.other, 'pass')).ok, true);
+  assert.equal((await emit(g.narrator, 'showClue')).ok, true);
+  close(g.host, g.guest);
+});
+
+test('passo: solo non narratore, solo dopo il 1° indizio, non dopo una risposta', async () => {
+  const g = await startGame();
+  assert.equal((await emit(g.other, 'pass')).ok, false, 'prima del primo indizio');
+  assert.equal((await emit(g.narrator, 'pass')).ok, false, 'il narratore non passa');
+  await emit(g.narrator, 'showClue');
+  await waitFor(() => g.narrator.last.turn.clueIndex === 1, 'indizio 1');
+  assert.equal((await emit(g.other, 'guess', { text: 'Noè' })).ok, true);
+  assert.equal((await emit(g.other, 'pass')).ok, false, 'dopo aver risposto');
+  close(g.host, g.guest);
+});
+
+test('reveal bloccato finché l\'altro non ha risposto o passato', async () => {
+  const g = await startGame();
+  for (let i = 1; i <= 5; i++) await advance(g);
+  await waitFor(() => g.narrator.last.turn.clueIndex === 5, '5 indizi');
+  const blocked = await emit(g.narrator, 'reveal');
+  assert.equal(blocked.ok, false);
+  assert.match(blocked.error, /Aspetta/);
+  await emit(g.other, 'pass');
+  assert.equal((await emit(g.narrator, 'reveal')).ok, true);
+  close(g.host, g.guest);
 });
 
 test('risposta: rifiutata prima del 1° indizio, ok dopo', async () => {
@@ -226,11 +298,11 @@ for (let k = 1; k <= 5; k++) {
   test(`punteggio: risposta corretta all'indizio ${k} vale ${6 - k} pt`, async () => {
     const g = await startGame();
     for (let i = 1; i <= k; i++) {
-      await emit(g.narrator, 'showClue');
+      await advance(g);
     }
     await waitFor(() => g.other.last.turn.clueIndex === k, `indizio ${k}`);
     await emit(g.other, 'guess', { text: 'risposta' });
-    for (let i = k + 1; i <= 5; i++) await emit(g.narrator, 'showClue');
+    for (let i = k + 1; i <= 5; i++) await advance(g);
     await waitFor(() => g.narrator.last.turn.clueIndex === 5, '5 indizi');
     await emit(g.narrator, 'reveal');
     await waitFor(() => g.narrator.last.phase === 'approving', 'approving');

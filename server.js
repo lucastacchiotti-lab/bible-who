@@ -5,7 +5,14 @@ const crypto = require('crypto');
 const express = require('express');
 const { Server } = require('socket.io');
 
-const CHARACTERS = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'characters.json'), 'utf8'));
+// Tre file di schede, uno per livello (facile, medio, difficile). Ogni scheda riceve un id unico.
+const LEVELS = ['facile', 'medio', 'difficile'];
+const LEVEL_CHOICES = [...LEVELS, 'misto'];
+const CHARACTERS = LEVELS.flatMap((livello) =>
+  JSON.parse(fs.readFileSync(path.join(__dirname, 'data', `${livello}.json`), 'utf8')).map((c) => ({ ...c, livello })),
+);
+CHARACTERS.forEach((c, i) => { c.id = i + 1; });
+const cardsFor = (level) => (level === 'misto' ? CHARACTERS : CHARACTERS.filter((c) => c.livello === level));
 const CLUES_PER_CARD = 5;
 const MIN_PLAYERS = 2;
 const MAX_PLAYERS = 10;
@@ -42,19 +49,21 @@ function shuffle(arr) {
   return arr;
 }
 
-function newRoom(numPlayers, turnsPerPlayer) {
+function newRoom(numPlayers, turnsPerPlayer, level) {
   return {
     code: makeCode(),
     phase: 'lobby', // lobby | turn | approving | ended
     hostId: null,
     numPlayers,
     turnsPerPlayer,
+    level,
     players: [],
     deck: [],
     turnCount: 0,
     clueIndex: 0,
     card: null,
     guesses: [],
+    passed: new Set(), // chi ha premuto "Passo" sull'indizio corrente
     lastName: null,
     timer: null,
   };
@@ -62,11 +71,18 @@ function newRoom(numPlayers, turnsPerPlayer) {
 
 const totalTurns = (r) => r.numPlayers * r.turnsPerPlayer;
 const narrator = (r) => r.players[r.turnCount % r.players.length];
+// Giocatori che devono ancora rispondere o passare sull'indizio corrente (il narratore escluso)
+function waitingFor(r) {
+  const answered = new Set(r.guesses.map((g) => g.playerId));
+  const nar = narrator(r);
+  return r.players.filter((p) => p.id !== nar.id && !answered.has(p.id) && !r.passed.has(p.id));
+}
 
 function startTurn(r) {
   r.card = r.deck[r.turnCount];
   r.clueIndex = 0;
   r.guesses = [];
+  r.passed = new Set();
   r.phase = 'turn';
 }
 
@@ -84,9 +100,18 @@ function viewFor(r, playerId) {
     you: playerId,
     isHost: r.hostId === playerId,
     isNarrator: narr?.id === playerId,
-    config: { numPlayers: r.numPlayers, turnsPerPlayer: r.turnsPerPlayer },
+    config: { numPlayers: r.numPlayers, turnsPerPlayer: r.turnsPerPlayer, level: r.level },
     players: r.players.map((p) => ({ id: p.id, name: p.name, score: p.score, online: Boolean(p.socketId) })),
-    turn: narr ? { number: r.turnCount + 1, total: totalTurns(r), narratorId: narr.id, clueIndex: r.clueIndex } : null,
+    turn: narr
+      ? {
+          number: r.turnCount + 1,
+          total: totalTurns(r),
+          narratorId: narr.id,
+          clueIndex: r.clueIndex,
+          passedIds: [...r.passed],
+          waitingIds: waitingFor(r).map((p) => p.id),
+        }
+      : null,
     // clues: solo quelli scoperti. allClues: tutti, ma solo al narratore durante il turno (serve per il velo che scorre)
     card: inTurn && r.card
       ? {
@@ -126,7 +151,7 @@ io.on('connection', (socket) => {
     return Boolean(r && (r.phase === 'turn' || r.phase === 'approving') && narrator(r).id === playerId);
   };
 
-  socket.on('create', ({ name, numPlayers, turnsPerPlayer, pin } = {}, ack) => {
+  socket.on('create', ({ name, numPlayers, turnsPerPlayer, level = 'misto', pin } = {}, ack) => {
     if (String(pin ?? '') !== CREATE_PIN) return fail(ack, 'PIN non valido');
     const nm = cleanName(name);
     const n = Number(numPlayers);
@@ -134,9 +159,10 @@ io.on('connection', (socket) => {
     if (!nm) return fail(ack, 'Inserisci un nome');
     if (!Number.isInteger(n) || n < MIN_PLAYERS || n > MAX_PLAYERS) return fail(ack, `Giocatori: da ${MIN_PLAYERS} a ${MAX_PLAYERS}`);
     if (!Number.isInteger(t) || t < 1 || t > MAX_TURNS) return fail(ack, `Turni a testa: da 1 a ${MAX_TURNS}`);
-    if (n * t > CHARACTERS.length) return fail(ack, `Servono ${n * t} personaggi, ce ne sono ${CHARACTERS.length}`);
+    if (!LEVEL_CHOICES.includes(level)) return fail(ack, 'Livello non valido');
+    if (n * t > cardsFor(level).length) return fail(ack, `Servono ${n * t} schede, nel livello scelto ce ne sono ${cardsFor(level).length}`);
 
-    const r = newRoom(n, t);
+    const r = newRoom(n, t, level);
     rooms.set(r.code, r);
     const pid = randomId();
     r.hostId = pid;
@@ -167,16 +193,19 @@ io.on('connection', (socket) => {
     broadcast(r);
   });
 
-  socket.on('configure', ({ numPlayers, turnsPerPlayer } = {}, ack) => {
+  socket.on('configure', ({ numPlayers, turnsPerPlayer, level } = {}, ack) => {
     const r = room();
     if (!r || !isHost() || r.phase !== 'lobby') return fail(ack, 'Non consentito');
     const n = Number(numPlayers);
     const t = Number(turnsPerPlayer);
+    const lv = level ?? r.level;
     if (!Number.isInteger(n) || n < Math.max(MIN_PLAYERS, r.players.length) || n > MAX_PLAYERS) return fail(ack, 'Numero giocatori non valido');
     if (!Number.isInteger(t) || t < 1 || t > MAX_TURNS) return fail(ack, 'Turni non validi');
-    if (n * t > CHARACTERS.length) return fail(ack, `Servono ${n * t} personaggi, ce ne sono ${CHARACTERS.length}`);
+    if (!LEVEL_CHOICES.includes(lv)) return fail(ack, 'Livello non valido');
+    if (n * t > cardsFor(lv).length) return fail(ack, `Servono ${n * t} schede, nel livello scelto ce ne sono ${cardsFor(lv).length}`);
     r.numPlayers = n;
     r.turnsPerPlayer = t;
+    r.level = lv;
     reply(ack);
     broadcast(r);
   });
@@ -186,7 +215,7 @@ io.on('connection', (socket) => {
     if (!r || !isHost() || r.phase !== 'lobby') return fail(ack, 'Non consentito');
     if (r.players.length !== r.numPlayers) return fail(ack, `Giocatori: ${r.players.length}/${r.numPlayers}`);
     shuffle(r.players);
-    r.deck = shuffle([...CHARACTERS]).slice(0, totalTurns(r));
+    r.deck = shuffle([...cardsFor(r.level)]).slice(0, totalTurns(r));
     r.turnCount = 0;
     startTurn(r);
     reply(ack);
@@ -197,7 +226,21 @@ io.on('connection', (socket) => {
     const r = room();
     if (!r || r.phase !== 'turn' || !isNarrator()) return fail(ack, 'Non consentito');
     if (r.clueIndex >= CLUES_PER_CARD) return fail(ack, 'Indizi finiti');
+    // Dal secondo indizio in poi, il narratore aspetta che tutti abbiano risposto o passato
+    if (r.clueIndex >= 1 && waitingFor(r).length) return fail(ack, 'Aspetta che tutti rispondano o passino');
     r.clueIndex++;
+    r.passed = new Set();
+    reply(ack);
+    broadcast(r);
+  });
+
+  socket.on('pass', (_, ack) => {
+    const r = room();
+    const p = me();
+    if (!r || !p || r.phase !== 'turn' || isNarrator()) return fail(ack, 'Non consentito');
+    if (r.clueIndex < 1) return fail(ack, 'Aspetta il primo indizio');
+    if (r.guesses.some((g) => g.playerId === p.id)) return fail(ack, 'Hai già risposto in questo turno');
+    r.passed.add(p.id);
     reply(ack);
     broadcast(r);
   });
@@ -219,6 +262,7 @@ io.on('connection', (socket) => {
     const r = room();
     if (!r || r.phase !== 'turn' || !isNarrator()) return fail(ack, 'Non consentito');
     if (r.clueIndex < CLUES_PER_CARD) return fail(ack, `Mostra tutti gli indizi (${CLUES_PER_CARD}) prima di rivelare`);
+    if (waitingFor(r).length) return fail(ack, 'Aspetta che tutti rispondano o passino');
     r.phase = 'approving';
     reply(ack);
     broadcast(r);
@@ -264,6 +308,22 @@ io.on('connection', (socket) => {
     broadcast(r);
     if (r.players.every((x) => !x.socketId)) scheduleCleanup(r);
   });
+});
+
+// Pagina di revisione delle schede, protetta dallo stesso PIN di creazione stanza
+const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+app.get('/schede', (req, res) => {
+  res.type('html');
+  if (String(req.query.pin ?? '') !== CREATE_PIN) {
+    return res.send('<!doctype html><meta charset="utf-8"><title>Schede</title><body style="font-family:sans-serif;padding:20px"><form method="get"><label>PIN <input name="pin" type="password" autofocus></label> <button>Apri</button></form>');
+  }
+  const blocks = LEVELS.map((lv) => {
+    const cards = CHARACTERS.filter((c) => c.livello === lv).map((c) => `
+      <tr><td>${c.id}</td><td><b>${esc(c.name)}</b><br><small>${esc(c.alignment)} · ${esc(c.fonte)}</small></td>
+      <td><ol>${c.clues.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></td></tr>`).join('');
+    return `<h2>${lv} (${CHARACTERS.filter((c) => c.livello === lv).length})</h2><table border="1" cellpadding="6" style="border-collapse:collapse;font-family:sans-serif;font-size:14px"><tr><th>id</th><th>Personaggio</th><th>Indizi</th></tr>${cards}</table>`;
+  }).join('');
+  res.send(`<!doctype html><meta charset="utf-8"><title>Schede Bible Who?</title><body style="font-family:sans-serif;padding:16px"><h1>Schede (${CHARACTERS.length})</h1>${blocks}`);
 });
 
 const PORT = process.env.PORT || 3000;

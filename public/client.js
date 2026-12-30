@@ -13,6 +13,15 @@ const ALIGN = {
   negative: { label: 'Personaggio negativo', color: '#b84a24' },
   comparsa: { label: 'Comparsa biblica', color: '#2f5f8a' },
 };
+const LEVELS = [
+  ['misto', 'Mista (tutti i livelli)'],
+  ['facile', 'Facile'],
+  ['medio', 'Medio'],
+  ['difficile', 'Difficile'],
+];
+const levelLabel = (v) => LEVELS.find(([k]) => k === v)?.[1] ?? v;
+const levelOptions = (selected) => LEVELS.map(([v, l]) => `<option value="${v}" ${v === selected ? 'selected' : ''}>${l}</option>`).join('');
+const CONFETTI_COLORS = ['#e0a526', '#b84a24', '#5d7a3a', '#2f5f8a', '#f4e6c8'];
 
 let swipe = null; // scorrimento in corso sul velo: { y0, dy, max }
 let renderAfterSwipe = false; // stato ricevuto durante lo scorrimento: aggiorna alla fine
@@ -52,7 +61,8 @@ function createRoom() {
   const name = document.getElementById('name').value;
   const numPlayers = Number(document.getElementById('numPlayers').value);
   const turnsPerPlayer = Number(document.getElementById('turnsPerPlayer').value);
-  socket.emit('create', { name, numPlayers, turnsPerPlayer, pin: createPin }, (res) => {
+  const level = document.getElementById('level').value;
+  socket.emit('create', { name, numPlayers, turnsPerPlayer, level, pin: createPin }, (res) => {
     if (!res.ok) {
       if (/PIN/.test(res.error)) createPin = null; // PIN errato: si richiede di nuovo
       alert(res.error);
@@ -118,7 +128,7 @@ function optionsHtml(from, to, selected) {
 function home() {
   const join = `<section class="panel">
       <h3>Entra in una stanza</h3>
-      <label class="field"><span>Il tuo nome</span><input id="joinName" type="text" maxlength="20" placeholder="Es. Bruno"></label>
+      <label class="field"><span>Il tuo nome</span><input id="joinName" type="text" maxlength="20" placeholder="Es. Charles T. Russel"></label>
       <label class="field"><span>Codice stanza</span><input id="code" class="code-input" type="text" maxlength="4" placeholder="ABCD" autocapitalize="characters"></label>
       <button class="gold" data-act="join">Entra</button>
     </section>`;
@@ -134,11 +144,12 @@ function home() {
   } else {
     create = `<section class="panel">
         <h3>Crea una stanza</h3>
-        <label class="field"><span>Il tuo nome</span><input id="name" type="text" maxlength="20" placeholder="Es. Anna"></label>
+        <label class="field"><span>Il tuo nome</span><input id="name" type="text" maxlength="20" placeholder="Es. Charles T. Russel"></label>
         <div class="row2">
           <label class="field"><span>Giocatori</span><select id="numPlayers">${optionsHtml(2, 10, 4)}</select></label>
           <label class="field"><span>Turni a testa</span><select id="turnsPerPlayer">${optionsHtml(1, 10, 2)}</select></label>
         </div>
+        <label class="field"><span>Schede</span><select id="level">${levelOptions('misto')}</select></label>
         <div class="actions"><button class="ghost" data-act="closeCreate">Annulla</button><button class="gold" data-act="create">Crea stanza</button></div>
       </section>`;
   }
@@ -161,13 +172,14 @@ function lobby() {
            <div class="field"><span>Turni a testa</span>
              <div class="stepper"><button data-step="cfgTurns" data-d="-1">−</button><b id="cfgTurns" data-min="1" data-max="10">${cfg.turnsPerPlayer}</b><button data-step="cfgTurns" data-d="1">+</button></div></div>
          </div>
+         <label class="field"><span>Schede</span><select id="cfgLevel">${levelOptions(cfg.level)}</select></label>
          <div class="actions">
            <button class="ghost" data-act="configure">Salva</button>
            <button class="gold" data-act="start" ${ready ? '' : 'disabled'}>Inizia partita</button>
          </div>
          <p class="hint-line">${ready ? 'Tutti pronti: si può partire.' : `Servono ${cfg.numPlayers} giocatori per iniziare.`}</p>
        </section>`
-    : `<section class="panel"><p class="muted">In attesa che l'host avvii la partita: ${cfg.numPlayers} giocatori, ${cfg.turnsPerPlayer} turni a testa.</p></section>`;
+    : `<section class="panel"><p class="muted">In attesa che l'host avvii la partita: ${cfg.numPlayers} giocatori, ${cfg.turnsPerPlayer} turni a testa, schede: ${esc(levelLabel(cfg.level))}.</p></section>`;
   return `<section class="lobby-hero"><div class="kicker">Sala d'attesa</div></section>${title()}
     <section class="code-tile">
       <div class="label">Codice stanza</div>
@@ -205,10 +217,20 @@ function scoresList() {
 }
 
 // Risposta del giocatore: pulsante sopra il velo, poi la conferma in basso nel blocco
+// Slot sotto la barra: la risposta data sostituisce il pulsante Rispondi; il passo lascia il pulsante Rispondi
 function answerBar() {
-  if (state.guesses.length) return ''; // la risposta è mostrata nel blocco
-  if (state.turn.clueIndex < 1) return '<button class="ghost" disabled>Aspetta il primo indizio</button>';
-  return '<button class="gold" data-act="openSheet">Rispondi</button>';
+  const t = state.turn;
+  const mine = state.guesses[0];
+  if (mine) return `<div class="my-answer">Hai risposto: <b>${esc(mine.text)}</b> <span>indizio ${mine.clueIndex}</span></div>`;
+  if (t.clueIndex < 1) return '<button class="ghost" disabled>Aspetta il primo indizio</button>';
+  if (state.isNarrator) return '<button class="gold" data-act="openSheet">Rispondi</button>';
+  if (t.passedIds.includes(state.you)) return '<div class="my-answer passed">Hai passato · aspetti gli altri</div>';
+  return '<div class="ans-btns"><button class="gold" data-act="openSheet">Rispondi</button><button class="ghost" data-act="pass">Passo</button></div>';
+}
+
+// Il narratore può scorrere solo quando tutti hanno risposto o passato (dal primo indizio in poi)
+function canSwipeNow() {
+  return Boolean(state.isNarrator && state.phase === 'turn' && (state.turn.clueIndex < 1 || state.turn.waitingIds.length === 0));
 }
 
 function sheet() {
@@ -222,19 +244,13 @@ function sheet() {
     </div></div>`;
 }
 
-function myAnswerHtml() {
-  const g = state.guesses[0];
-  if (!g) return '';
-  return `<div class="my-answer">Hai risposto: <b>${esc(g.text)}</b> <span>indizio ${g.clueIndex}</span></div>`;
-}
-
 // Telefono: righe degli indizi, coperte dal velo. Il narratore vede il testo sotto il velo, gli altri no.
 function phone() {
   const card = state.card;
   const a = ALIGN[card.alignment] || ALIGN.positive;
   const shown = card.clues.length;
   const named = Boolean(state.character);
-  const canSwipe = state.isNarrator && state.phase === 'turn';
+  const canSwipe = canSwipeNow();
   const rows = Array.from({ length: CLUE_ROWS }, (_, i) => rowHtml(i, card, shown)).join('');
   const nameRow = `<li class="row name" data-row="${CLUE_ROWS}"><span class="num">?</span><span class="txt">${named ? esc(state.character) : ''}</span></li>`;
   const head = `<div class="screen-head"><span class="cat">${a.label}</span><span class="count">${shown}/${CLUE_ROWS}</span></div>`;
@@ -249,7 +265,6 @@ function phone() {
           <span class="sub">${info.sub}</span>
           <span class="chev"><i></i><i></i><i></i></span>
         </div>
-        ${myAnswerHtml()}
       </div>
     </div>`;
 }
@@ -257,10 +272,16 @@ function phone() {
 // Testo del velo: a 5/5 diventa un RIVELA compatto con frecce
 function coverInfo(canSwipe, shown) {
   const done = shown >= CLUE_ROWS;
-  const hint = canSwipe
-    ? (done ? 'RIVELA' : `Scorri per scoprire l'indizio ${shown + 1}`)
-    : (done ? 'Il narratore sta per rivelare' : `Il narratore sta per scoprire l'indizio ${shown + 1}`);
-  const sub = canSwipe ? 'Un gesto, un indizio' : 'Attendi il narratore';
+  const waiting = (state.turn?.waitingIds ?? []).map(nameOf).join(', ');
+  let hint;
+  let sub;
+  if (state.isNarrator) {
+    hint = canSwipe ? (done ? 'RIVELA' : `Scorri per scoprire l'indizio ${shown + 1}`) : `Aspettano: ${waiting}`;
+    sub = canSwipe ? 'Un gesto, un indizio' : 'Risposta o passo di tutti';
+  } else {
+    hint = done ? 'Il narratore sta per rivelare' : `Il narratore sta per scoprire l'indizio ${shown + 1}`;
+    sub = 'Attendi il narratore';
+  }
   return { hint, sub, done, swipe: canSwipe };
 }
 
@@ -313,9 +334,11 @@ function approvingView(intro) {
 
 function ended() {
   const sorted = [...state.players].sort((a, b) => b.score - a.score);
-  const list = sorted.map((p, i) => `<div class="place"><span class="pos">${i + 1}</span><span>${esc(p.name)}</span><span class="pts">${p.score}</span></div>`).join('');
-  return `${title()}<section class="panel"><h3>Partita finita</h3><div class="podium">${list}</div></section>
-    <button class="gold" data-act="leave">Torna all'inizio</button>`;
+  // Podio dall'ultimo al primo: il vincitore entra per ultimo
+  const n = sorted.length;
+  const list = sorted.map((p, i) => `<div class="place" style="--d:${((n - 1 - i) * 0.35).toFixed(2)}s"><span class="pos">${i + 1}</span><span>${esc(p.name)}</span><span class="pts">${p.score}</span></div>`).join('');
+  return `<div class="ended-page">${title()}<section class="panel"><h3>Partita finita</h3><div class="podium">${list}</div></section>
+    <button class="gold" data-act="leave">Torna all'inizio</button></div>`;
 }
 
 // Animazione di rivelazione: una sola volta per turno, non a ogni risposta
@@ -359,6 +382,21 @@ function render() {
     setTimeout(liftCharacter, 1500); // il personaggio resta visibile, poi risale e compaiono le risposte
   }
   finishRender();
+  celebrate();
+}
+
+// Coriandoli una sola volta per partita, solo sull'interfaccia del vincitore
+let confettiFor = null;
+function celebrate() {
+  if (state.phase !== 'ended' || confettiFor === state.code) return;
+  const top = Math.max(...state.players.map((p) => p.score));
+  if (!state.players.some((p) => p.id === state.you && p.score === top)) return;
+  confettiFor = state.code;
+  const box = document.createElement('div');
+  box.className = 'confetti';
+  box.innerHTML = Array.from({ length: 120 }, (_, i) => `<i style="left:${Math.random() * 100}%;background:${CONFETTI_COLORS[i % CONFETTI_COLORS.length]};animation-delay:${(Math.random() * 1.2).toFixed(2)}s;animation-duration:${(2.6 + Math.random() * 2).toFixed(2)}s;--sway:${Math.round((Math.random() * 2 - 1) * 80)}px"></i>`).join('');
+  document.body.appendChild(box);
+  setTimeout(() => box.remove(), 6000);
 }
 
 // Logo della barra: le due righe vanno dal bordo superiore a quello inferiore della barra
@@ -415,7 +453,7 @@ function patchTurnOrRender() {
   app.classList.add('game-mode');
   const card = state.card;
   const shown = card.clues.length;
-  const canSwipe = state.isNarrator && state.phase === 'turn';
+  const canSwipe = canSwipeNow();
   screen.querySelectorAll('li.row').forEach((li, i) => {
     if (i >= CLUE_ROWS) return;
     const wasOpen = li.classList.contains('open');
@@ -440,9 +478,7 @@ function patchTurnOrRender() {
   cover.classList.toggle('swipe', info.swipe);
   cover.querySelector('.hint').textContent = info.hint;
   cover.querySelector('.sub').textContent = info.sub;
-  const oldAns = screen.querySelector('.my-answer');
-  if (oldAns) oldAns.remove();
-  screen.insertAdjacentHTML('beforeend', myAnswerHtml());
+  screen.classList.toggle('swipeable', canSwipe);
   document.querySelector('.turnmini').textContent = `Turno ${state.turn.number}/${state.turn.total}`;
   document.getElementById('scores').innerHTML = scoresList();
   const slot = document.getElementById('answerSlot');
@@ -473,7 +509,7 @@ function placeCover(top) {
 }
 
 function swipeStart(y) {
-  if (!document.getElementById('cover') || busy) return;
+  if (!document.getElementById('cover') || busy || !canSwipeNow()) return;
   const row = rowAt(Number(screenEl().dataset.cover));
   swipe = { y0: y, dy: 0, max: row ? row.offsetHeight : 74 };
   document.getElementById('cover').classList.add('dragging');
@@ -516,7 +552,7 @@ function commitSwipe() {
 }
 
 function bindCover() {
-  const cover = document.querySelector('.screen.swipeable #cover');
+  const cover = document.querySelector('.screen #cover');
   if (!cover || cover.dataset.bound) return; // una sola volta per elemento: niente doppi listener
   cover.dataset.bound = '1';
   cover.addEventListener('touchstart', (e) => swipeStart(e.touches[0].clientY), { passive: true });
@@ -566,6 +602,7 @@ document.addEventListener('click', (e) => {
       return send('configure', {
         numPlayers: Number(document.getElementById('cfgPlayers').textContent),
         turnsPerPlayer: Number(document.getElementById('cfgTurns').textContent),
+        level: document.getElementById('cfgLevel').value,
       });
     case 'start': return send('start');
     case 'copy':
@@ -583,6 +620,7 @@ document.addEventListener('click', (e) => {
     case 'closeSheet':
       if (e.target !== el) return; // tocco dentro del foglio: non chiudere
       return document.querySelector('.app-turn')?.classList.remove('sheet-open');
+    case 'pass': return send('pass');
     case 'guess': return sendGuess();
     case 'decide': return send('decide', { guessId: el.dataset.id, approved: el.dataset.yes === '1' });
     case 'close': {
