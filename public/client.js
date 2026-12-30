@@ -153,7 +153,8 @@ function home() {
         <div class="actions"><button class="ghost" data-act="closeCreate">Annulla</button><button class="gold" data-act="create">Crea stanza</button></div>
       </section>`;
   }
-  return `${title()}${join}${create}`;
+  const cards = `<button class="banner" data-act="schede"><span class="bn-ico">≡</span><span><b>Schede personaggi</b><small>Riservato all'organizzatore · PIN richiesto</small></span></button>`;
+  return `${title()}${join}${create}${cards}`;
 }
 
 function lobby() {
@@ -589,6 +590,7 @@ document.addEventListener('click', (e) => {
   switch (el.dataset.act) {
     case 'create': return createRoom();
     case 'openCreate': showCreate = true; return render();
+    case 'schede': return window.open('/schede', '_blank', 'noopener');
     case 'closeCreate': showCreate = false; createPin = null; return render();
     case 'pin': {
       const v = document.getElementById('pin').value.trim();
