@@ -228,9 +228,9 @@ io.on('connection', (socket) => {
     if (r.clueIndex >= CLUES_PER_CARD) return fail(ack, 'Indizi finiti');
     // Dal secondo indizio in poi, il narratore aspetta che tutti abbiano risposto o passato
     if (r.clueIndex >= 1 && waitingFor(r).length) return fail(ack, 'Aspetta che tutti rispondano o passino');
-    // Se tutti hanno già risposto (nessun passo), non serve leggere gli altri indizi: si va alla rivelazione
-    const others = r.players.filter((p) => p.id !== narrator(r).id);
-    const allAnswered = r.clueIndex >= 1 && others.every((p) => r.guesses.some((g) => g.playerId === p.id));
+    // Se hanno risposto proprio tutti, narratore compreso (nessun passo), si va direttamente alla rivelazione.
+    // Altrimenti si scorre indizio per indizio finché anche il narratore non risponde.
+    const allAnswered = r.clueIndex >= 1 && r.players.every((p) => r.guesses.some((g) => g.playerId === p.id));
     if (allAnswered) {
       r.clueIndex = CLUES_PER_CARD;
       r.phase = 'approving';

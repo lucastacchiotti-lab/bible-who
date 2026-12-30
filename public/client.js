@@ -291,9 +291,9 @@ function rowHtml(i, card, shown) {
   return `<li class="row ${open ? 'open' : ''}" data-row="${i}"><span class="num">${i + 1}</span><span class="txt">${esc(text)}</span></li>`;
 }
 
-function turnView() {
+function turnView(revealingNow) {
   return `<div class="app-turn">${header()}
-    <div class="answer-slot" id="answerSlot">${answerBar()}</div>
+    <div class="answer-slot" id="answerSlot">${revealingNow ? '' : answerBar()}</div>
     <div class="stage">${phone()}</div>
     ${sheet()}
   </div>`;
@@ -313,7 +313,9 @@ function answersList() {
   }).join('');
 }
 
-function approvingView(intro) {
+function approvingView() {
+  const enter = enterNext;
+  enterNext = false;
   const pending = state.guesses.some((g) => g.status === 'pending');
   const a = ALIGN[state.card.alignment] || ALIGN.positive;
   const foot = state.isNarrator
@@ -322,8 +324,7 @@ function approvingView(intro) {
     : '<p class="wait">In attesa del narratore…</p>';
   const card = `<span class="cat">${a.label}</span><h2 class="who">${esc(state.character)}</h2>`;
   return `<div class="app-turn approving">${header()}
-    <div class="ans-wrap ${intro ? 'intro' : ''}">
-      ${intro ? `<section class="reveal intro-card" style="--accent:${a.color}">${card}</section>` : ''}
+    <div class="ans-wrap ${enter ? 'enter' : ''}">
       <section class="reveal" style="--accent:${a.color}">${card}</section>
       <section class="answers"><h3>Risposte</h3>${answersList()}</section>
       <footer class="foot">${foot}</footer>
@@ -340,23 +341,23 @@ function ended() {
     <button class="gold" data-act="leave">Torna all'inizio</button></div>`;
 }
 
-// Animazione di rivelazione: una sola volta per turno, non a ogni risposta
-let introFor = null;
-let introStart = false;
-function introPending() {
-  const n = state.turn?.number ?? 0;
-  if (introFor === n) return false;
-  introFor = n;
-  introStart = true;
-  return true;
-}
+// Rivelazione: l'ultimo scorrimento mostra la parola nello slot, poi la schermata sale e compaiono le risposte
+let lastPhase = null;
+let revealing = false; // sequenza di rivelazione in corso
+let enterNext = false; // la prossima schermata "approving" sale dal basso
 
-function liftCharacter() {
-  document.querySelector('.ans-wrap')?.classList.remove('intro');
-  const card = document.querySelector('.reveal.intro-card');
-  if (!card) return;
-  card.classList.add('leaving');
-  setTimeout(() => card.remove(), 750);
+function revealStage() {
+  revealing = true;
+  app.innerHTML = turnView(true); // slot risposta vuoto durante la rivelazione
+  finishRender(); // velo sulla riga della parola
+  const screen = document.querySelector('.screen');
+  const cover = document.getElementById('cover');
+  setTimeout(() => { if (cover && screen) cover.style.top = `${screen.clientHeight}px`; }, 400); // il velo scende: la parola resta
+  setTimeout(() => {
+    revealing = false;
+    enterNext = true;
+    render();
+  }, 1800);
 }
 
 function render() {
@@ -368,18 +369,17 @@ function render() {
     return finishRender();
   }
   if (!state) return (app.innerHTML = '<p class="loading">Connessione in corso…</p>');
+  if (revealing) return; // la sequenza termina da sola
+  if (state.phase === 'approving' && lastPhase === 'turn') return revealStage();
   const views = {
     lobby: lobby,
-    turn: turnView,
-    approving: () => approvingView(introPending()),
+    turn: () => turnView(false),
+    approving: approvingView,
     ended: ended,
   };
   app.innerHTML = views[state.phase]();
   viewKey = `${state.phase}:${state.turn?.number ?? 0}`;
-  if (introStart) {
-    introStart = false;
-    setTimeout(liftCharacter, 1500); // il personaggio resta visibile, poi risale e compaiono le risposte
-  }
+  lastPhase = state.phase;
   finishRender();
   celebrate();
 }

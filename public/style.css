@@ -199,14 +199,15 @@ ol.rows { list-style: none; margin: 0; padding: 0; flex: 1; min-height: 0; displ
 @keyframes chev { 0% { opacity: 0; transform: translateY(-6px) rotate(45deg); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(10px) rotate(45deg); } }
 
 /* Risposta del giocatore, in basso nel blocco */
+/* Banner risposta: stessa forma e dimensione del pulsante Rispondi */
 .my-answer {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 52px; padding: 10px 16px;
-  background: var(--ink); color: var(--paper); border: var(--bw) solid var(--ink); border-radius: var(--r);
-  box-shadow: 4px 4px 0 var(--yellow); font-size: 15px; font-weight: 800;
+  display: flex; align-items: center; gap: 6px; height: 52px; margin: 0; padding: 0 16px; min-width: 0;
+  background: var(--yellow); color: var(--ink); border: var(--bw) solid var(--ink); border-radius: var(--r);
+  box-shadow: var(--shadow); font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden;
 }
-.my-answer b { font-weight: 900; color: var(--yellow); overflow-wrap: anywhere; }
-.my-answer span { color: var(--paper); font-size: 13px; }
-.my-answer.passed { background: var(--paper); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.my-answer b { font-weight: 900; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.my-answer span { font-size: 14px; flex: 0 0 auto; }
+.my-answer.passed { background: var(--paper); }
 .ans-btns { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
 .ans-btns button { margin: 0; height: 52px; padding: 0 12px; }
 
@@ -258,13 +259,9 @@ ol.rows { list-style: none; margin: 0; padding: 0; flex: 1; min-height: 0; displ
 
 /* Rivelazione personaggio: scende, poi risale e lascia vedere le risposte */
 .ans-wrap { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.answers, .foot { transition: opacity .5s ease .15s; }
-.ans-wrap.intro .answers, .ans-wrap.intro .foot { opacity: 0; }
-.reveal.intro-card { position: absolute; inset: 0; z-index: 4; margin: 0; border: 0; border-radius: 0; box-shadow: none; display: flex; flex-direction: column; justify-content: center; align-items: center; animation: drop .6s cubic-bezier(.2,.8,.2,1) both; }
-.reveal.intro-card .who { font-size: 46px; }
-.reveal.intro-card.leaving { animation: lift .7s cubic-bezier(.7,0,.2,1) both; }
-@keyframes drop { from { transform: translateY(-100%); } to { transform: none; } }
-@keyframes lift { from { transform: none; } to { transform: translateY(-100%); } }
+/* Dopo la rivelazione: la schermata sale dal basso e compaiono le risposte */
+.ans-wrap.enter { animation: scrollUp .7s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes scrollUp { from { transform: translateY(45%); opacity: 0; } to { transform: none; opacity: 1; } }
 .foot { padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); flex: 0 0 auto; }
 .foot .wait { text-align: center; color: var(--paper); font-weight: 900; margin: 10px 0 4px; }
 .foot .hint-line { margin-top: 6px; color: var(--paper); }

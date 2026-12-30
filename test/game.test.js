@@ -331,7 +331,19 @@ test('tutti hanno risposto (senza passo): un solo scorrimento porta alla rivelaz
   await emit(g.narrator, 'showClue');
   await waitFor(() => g.narrator.last.turn.clueIndex === 1, 'indizio 1');
   await emit(g.other, 'guess', { text: 'risposta' });
+  await emit(g.narrator, 'guess', { text: 'risposta' });
   assert.equal((await emit(g.narrator, 'showClue')).ok, true);
   await waitFor(() => g.other.last.phase === 'approving', 'rivelazione');
+  close(g.host, g.guest);
+});
+
+test('tutti tranne il narratore hanno risposto: si scorre indizio per indizio, niente rivelazione', async () => {
+  const g = await startGame();
+  await emit(g.narrator, 'showClue');
+  await waitFor(() => g.narrator.last.turn.clueIndex === 1, 'indizio 1');
+  await emit(g.other, 'guess', { text: 'risposta' });
+  assert.equal((await emit(g.narrator, 'showClue')).ok, true);
+  await waitFor(() => g.other.last.turn.clueIndex === 2, 'indizio 2');
+  assert.equal(g.other.last.phase, 'turn');
   close(g.host, g.guest);
 });
