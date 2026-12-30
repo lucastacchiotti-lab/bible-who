@@ -64,6 +64,8 @@ socket.on('connect', () => {
 
 socket.on('state', (s) => {
   state = s;
+  pullBusy = false; // lo stato nuovo arriva dopo l'azione: si può tirare di nuovo
+  if (pullDrag) return renderAfterDrag = true; // non ricostruire il DOM mentre si trascina
   render();
 });
 
@@ -117,12 +119,31 @@ function lobby() {
     ${scores()}${controls}`;
 }
 
+const CLUE_SLOTS = 5;
+const PULL_THRESHOLD = 60; // px di trascinamento verso il basso per tirare la linguetta
+
 function cluesBlock() {
   const card = state.card;
   if (!card) return '';
   const badge = card.positive ? '<span class="badge pos">Personaggio positivo</span>' : '<span class="badge neg">Personaggio negativo</span>';
-  const items = card.clues.map((c) => `<li>${esc(c)}</li>`).join('');
-  return `<div class="box">${badge}<ol class="clues">${items}</ol></div>`;
+  const accent = card.positive ? '#2f5d3a' : '#8b3a2b';
+  const shown = card.clues.length;
+  const slots = Array.from({ length: CLUE_SLOTS }, (_, i) => {
+    const open = i < shown;
+    return `<li class="slot ${open ? 'open' : 'closed'}"><span class="num">${i + 1}</span><span class="txt">${open ? esc(card.clues[i]) : '—'}</span></li>`;
+  }).join('');
+  const named = Boolean(state.character);
+  const nameSlot = `<li class="slot name ${named ? 'open' : 'closed'}"><span class="num">?</span><span class="txt">${named ? esc(state.character) : '—'}</span></li>`;
+  const pull = state.isNarrator && state.phase === 'turn' ? pullTab() : '';
+  return `<div class="box card" style="--accent:${accent}">${badge}
+    <div class="card-row"><ol class="slots">${slots}${nameSlot}</ol>${pull}</div></div>`;
+}
+
+function pullTab() {
+  const label = state.turn.clueIndex < CLUE_SLOTS
+    ? `<small>Indizio ${state.turn.clueIndex + 1}</small>`
+    : '<small>Rivela</small>';
+  return `<button class="pull" id="pull" aria-label="Tira per mostrare il prossimo indizio o rivelare il personaggio"><span class="arrow">↓</span>${label}</button>`;
 }
 
 function guessBox() {
@@ -132,13 +153,6 @@ function guessBox() {
       <input id="guessText" type="text" maxlength="60" placeholder="Chi è?">
       <button data-act="guess">Invia</button>
     </div>`;
-}
-
-function narratorControls() {
-  const t = state.turn;
-  const clueBtn = `<button data-act="clue" ${t.clueIndex >= 5 ? 'disabled' : ''}>Mostra indizio ${t.clueIndex + 1}</button>`;
-  const revealBtn = `<button data-act="reveal" ${t.clueIndex < 1 ? 'disabled' : ''}>Rivela personaggio</button>`;
-  return `<div>${clueBtn} ${revealBtn}</div>`;
 }
 
 function approvalBlock() {
@@ -167,7 +181,6 @@ function turn() {
     ${state.previous ? `<p class="muted">Turno precedente: ${esc(state.previous)}</p>` : ''}`;
   let body = cluesBlock();
   if (state.phase === 'turn') {
-    body += state.isNarrator ? narratorControls() : '';
     body += guessBox();
   } else if (state.phase === 'approving') {
     body += approvalBlock();
@@ -188,6 +201,61 @@ function render() {
   const views = { lobby, turn: turn, approving: turn, ended };
   app.innerHTML = `${views[state.phase]()}
     <p><button class="small" data-act="leave">Esci</button></p>`;
+  bindPull();
+}
+
+// Linguetta del narratore: trascinando in basso di PULL_THRESHOLD px oppure toccando, si fa un'azione.
+// Su tastiera (click con detail 0) fa la stessa cosa. Il drag non genera un secondo click.
+let pullDrag = null;
+let pullBusy = false;
+let renderAfterDrag = false;
+
+function pullAction() {
+  if (pullBusy || !state) return;
+  pullBusy = true;
+  const done = (res) => {
+    if (res && !res.ok) {
+      pullBusy = false;
+      alert(res.error);
+    }
+  };
+  if (state.turn.clueIndex < CLUE_SLOTS) socket.emit('showClue', {}, done);
+  else socket.emit('reveal', {}, done);
+}
+
+function bindPull() {
+  const el = document.getElementById('pull');
+  if (!el) return;
+  el.addEventListener('pointerdown', (e) => {
+    pullDrag = { x: e.clientX, y: e.clientY, fired: false };
+    el.setPointerCapture(e.pointerId);
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (!pullDrag || pullDrag.fired) return;
+    const dy = Math.max(0, e.clientY - pullDrag.y);
+    el.style.transform = `translateY(${Math.min(dy, PULL_THRESHOLD)}px)`;
+    if (dy >= PULL_THRESHOLD) {
+      pullDrag.fired = true;
+      pullAction();
+    }
+  });
+  const endDrag = (e) => {
+    if (!pullDrag) return;
+    const moved = Math.hypot(e.clientX - pullDrag.x, e.clientY - pullDrag.y);
+    const fired = pullDrag.fired;
+    pullDrag = null;
+    el.style.transform = '';
+    if (!fired && e.type === 'pointerup' && moved < 10) pullAction(); // tocco semplice
+    if (renderAfterDrag) {
+      renderAfterDrag = false;
+      render();
+    }
+  };
+  el.addEventListener('pointerup', endDrag);
+  el.addEventListener('pointercancel', endDrag);
+  el.addEventListener('click', (e) => {
+    if (e.detail === 0) pullAction(); // attivazione da tastiera
+  });
 }
 
 document.addEventListener('click', (e) => {
@@ -203,9 +271,7 @@ document.addEventListener('click', (e) => {
         turnsPerPlayer: Number(document.getElementById('cfgTurns').value),
       });
     case 'start': return send('start');
-    case 'clue': return send('showClue');
     case 'guess': return sendGuess();
-    case 'reveal': return send('reveal');
     case 'decide': return send('decide', { guessId: el.dataset.id, approved: el.dataset.yes === '1' });
     case 'close': return send('closeTurn');
   }

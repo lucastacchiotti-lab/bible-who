@@ -13,9 +13,19 @@ input[type=text] { width: 100%; }
 .players li { padding: 4px 0; border-bottom: 1px solid #eee; }
 .players li.me { font-weight: bold; }
 .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; color: #fff; }
-.badge.pos { background: #2e7d4f; }
-.badge.neg { background: #9b3b3b; }
-ol.clues li { margin: 6px 0; }
+.badge.pos { background: #2f5d3a; }
+.badge.neg { background: #8b3a2b; }
+.card-row { display: flex; gap: 8px; align-items: stretch; margin-top: 8px; }
+ol.slots { flex: 1; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.slot { display: flex; gap: 8px; align-items: flex-start; min-height: 44px; padding: 8px 10px; border-radius: 8px; font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
+.slot .num { flex: 0 0 auto; min-width: 20px; font-weight: bold; color: var(--accent); }
+.slot.closed { border: 1px dashed #bbb; color: #999; background: #f7f5f0; }
+.slot.open { border-left: 4px solid var(--accent); background: #fff; }
+.slot.name.open { background: var(--accent); color: #fff; border-left-color: transparent; font-weight: bold; }
+.slot.name.open .num { color: #fff; }
+.pull { flex: 0 0 64px; width: 64px; margin: 0; padding: 6px 4px; border-radius: 10px; background: var(--accent); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; touch-action: none; user-select: none; -webkit-user-select: none; transition: transform .15s ease; }
+.pull .arrow { font-size: 22px; line-height: 1; }
+.pull small { font-size: 12px; line-height: 1.2; text-align: center; }
 table { width: 100%; border-collapse: collapse; }
 td, th { text-align: left; padding: 6px; border-bottom: 1px solid #eee; }
 .muted { color: #777; font-size: 0.9em; }

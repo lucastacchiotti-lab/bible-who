@@ -208,7 +208,7 @@ io.on('connection', (socket) => {
   socket.on('reveal', (_, ack) => {
     const r = room();
     if (!r || r.phase !== 'turn' || !isNarrator()) return fail(ack, 'Non consentito');
-    if (r.clueIndex < 1) return fail(ack, 'Mostra almeno un indizio');
+    if (r.clueIndex < CLUES_PER_CARD) return fail(ack, `Mostra tutti gli indizi (${CLUES_PER_CARD}) prima di rivelare`);
     r.phase = 'approving';
     reply(ack);
     broadcast(r);
