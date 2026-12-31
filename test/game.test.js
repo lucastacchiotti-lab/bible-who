@@ -210,15 +210,15 @@ test('payload turn: niente deck, niente nome; indizi non scoperti visibili solo 
   close(g.host, g.guest);
 });
 
-test('anagrafica: 202 schede in tre livelli, valide', () => {
+test('anagrafica: 201 schede in tre livelli, valide', () => {
   const all = [];
   for (const lv of ['facile', 'medio', 'difficile']) {
     const cs = require(path.join(ROOT, 'data', `${lv}.json`));
     assert.ok(cs.length >= 60, `livello ${lv} troppo corto`);
     all.push(...cs);
   }
-  assert.equal(all.length, 202);
-  assert.equal(new Set(all.map((c) => c.name)).size, 202, 'nomi duplicati');
+  assert.equal(all.length, 201);
+  assert.equal(new Set(all.map((c) => c.name)).size, 201, 'nomi duplicati');
   for (const c of all) {
     assert.ok(['positive', 'negative', 'comparsa'].includes(c.alignment), `allineamento di ${c.name}`);
     assert.equal(c.clues.length, 5, `indizi di ${c.name}`);
@@ -233,7 +233,7 @@ test('pagina /schede: senza PIN niente schede, con PIN elenco completo', async (
   assert.equal(withPin.status, 200);
   const body = await withPin.text();
   assert.match(body, /Abdia/);
-  assert.match(body, /Schede \(202\)/);
+  assert.match(body, /Schede \(201\)/);
 });
 
 test('livello: scelta valida in creazione, schede insufficienti rifiutate', async () => {

@@ -29,7 +29,7 @@
     "clues": [
       "Il suo libro inizia con un dialogo tra il profeta e Geova.",
       "Un manoscritto dei Rotoli del Mar Morto ha «caldei» al versetto 1:6 del suo libro.",
-      "Paolo citò 2:4 per incoraggiare i cristiani a mostrare fede.",
+      "Paolo lo citò per incoraggiare i cristiani a mostrare fede.",
       "Il libro si conclude con una preghiera in forma di canto funebre.",
       "È l'ottavo dei profeti minori."
     ],
@@ -51,11 +51,11 @@
     "name": "Labano",
     "alignment": "negative",
     "clues": [
-      "Accolse con ospitalità il servitore di Abraamo dopo aver visto i doni ricevuti da Rebecca.",
+      "Il suo nome significa «bianco».",
       "Era chiamato «il siro» perché viveva in Paddan-Aram.",
-      "Pattuì con Giacobbe sette anni di lavoro per la figlia minore.",
-      "Ingannò Giacobbe dandogli in moglie Lea la notte delle nozze.",
-      "Il suo nome significa «bianco»."
+      "Secondo un accordo, le sue pecore sarebbero state tutte quelle di bell aspetto e senza alcuna macchia.",
+      "Accolse con ospitalità il servitore di Abraamo",
+      "Ingannò Giacobbe dandogli in moglie Lea la notte delle nozze."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -63,11 +63,11 @@
     "name": "Giobbe",
     "alignment": "positive",
     "clues": [
-      "Visse nel periodo tra la morte di Giuseppe e l'esodo, quando nessun altro era così integro.",
-      "Fu probabilmente in quel periodo che avvennero le conversazioni tra Geova e Satana su di lui.",
-      "Visse altri 140 anni dopo la sua prova.",
+      "Visse nel periodo tra la morte di Giuseppe e l'esodo.",
       "Era parente di Abraamo, discendente di Sem.",
-      "Aveva moglie, sette figli e tre figlie."
+      "Aveva moglie, sette figli e tre figlie.",
+      "Visse altri 140 anni dopo la sua prova.",
+      "Fu probabilmente in quel periodo che avvennero le conversazioni tra Geova e Satana su di lui."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -77,9 +77,9 @@
     "clues": [
       "Nel secondo discorso lo accusò di cercare di mostrarsi superiore all'Onnipotente.",
       "Era probabilmente discendente di Esaù.",
-      "Nel primo discorso concluse che Giobbe doveva aver fatto qualcosa di male.",
-      "Nel terzo discorso lo accusò falsamente di opprimere vedove e orfani.",
-      "Era uno dei tre compagni di Giobbe."
+      "Parla per primo nelle tre serie di discorsi, e i suoi interventi sono i più lunghi.",
+      "Era uno dei tre compagni di Giobbe.",
+      "Nel suo primo discorso concluse che Giobbe doveva aver fatto qualcosa di male."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -88,9 +88,9 @@
     "alignment": "positive",
     "clues": [
       "Rimasta incinta, si tenne appartata per cinque mesi.",
-      "Nel sesto mese venne a trovarla Maria, sua parente, e il nascituro saltò nel suo seno.",
-      "Il suo nome significa «il mio Dio è abbondanza».",
       "Era della famiglia sacerdotale del levita Aaronne.",
+      "Il suo nome significa «il mio Dio è abbondanza».",
+      "Nel sesto mese venne a trovarla Maria, sua parente, e il nascituro saltò nel suo seno.",
       "Diede alla luce Giovanni il Battezzatore."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
@@ -100,9 +100,9 @@
     "alignment": "positive",
     "clues": [
       "Aveva una sorella e un nipote a Gerusalemme.",
+      "A Gerusalemme fu educato dal fariseo Gamaliele.",
       "Mentre viaggiava come missionario non era sposato.",
       "Probabilmente imparò il mestiere di fabbricante di tende dal padre.",
-      "A Gerusalemme fu educato dal fariseo Gamaliele.",
       "Era nato a Tarso, in Cilicia."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
@@ -149,9 +149,9 @@
     "clues": [
       "Con Imeneo fece naufragio riguardo alla fede.",
       "Fu disassociato per bestemmia.",
-      "Lavorava il rame di mestiere.",
+      "Aveva recato molti mali a Paolo.",
       "Timoteo fu messo in guardia contro di lui.",
-      "Aveva recato molti mali a Paolo."
+      "Lavorava il rame di mestiere."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -159,11 +159,11 @@
     "name": "Eutico",
     "alignment": "comparsa",
     "clues": [
-      "Paolo si gettò su di lui e lo abbracciò, come Eliseo con il figlio della sunamita.",
+      "Era un giovane di Troas.",
       "Il medico Luca riferisce che «fu raccolto morto».",
-      "Cadde in un profondo sonno mentre Paolo parlava fino a mezzanotte.",
       "Precipitò da una finestra del terzo piano.",
-      "Era un giovane di Troas."
+      "Cadde in un profondo sonno mentre Paolo parlava fino a mezzanotte.",
+      "Paolo si gettò su di lui e lo abbracciò, come Eliseo con il figlio della sunamita."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -172,10 +172,10 @@
     "alignment": "negative",
     "clues": [
       "Il popolo lo chiamava «la Potenza di Dio, la quale si può chiamare Grande».",
-      "Stupiva la nazione con le sue arti magiche.",
-      "Dopo il ministero di Filippo divenne credente e fu battezzato.",
+      "Operava in Samaria prima di farsi battezzare.",
       "Offrì denaro per avere l'autorità di conferire lo spirito santo.",
-      "Operava in Samaria prima di farsi battezzare."
+      "Dopo il ministero di Filippo divenne credente e fu battezzato.",
+      "Stupiva la nazione con le sue arti magiche."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -195,11 +195,11 @@
     "name": "Filemone",
     "alignment": "positive",
     "clues": [
-      "Paolo fece appello all'amicizia e all'amore personale invece di ordinargli qualcosa.",
-      "La congregazione di Colosse teneva le adunanze in casa sua.",
+      "Il suo nome significa «amorevole».",
       "Pare che Affia e Archippo facessero parte della sua famiglia.",
+      "La congregazione di Colosse teneva le adunanze in casa sua.",
       "Forse era diventato cristiano grazie all'attività di Paolo a Efeso.",
-      "Il suo nome significa «amorevole»."
+      "Paolo fece appello all'amicizia e all'amore personale invece di ordinargli qualcosa."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -207,11 +207,11 @@
     "name": "Lidia",
     "alignment": "positive",
     "clues": [
-      "Supplicò Paolo e i suoi compagni di entrare in casa sua: «Se mi avete giudicata fedele a Geova».",
+      "Fu tra i primi in Europa ad abbracciare il cristianesimo.",
+      "Era originaria di Tiatira.",
       "Il sabato si radunava con altre donne devote presso un fiume fuori città.",
       "Vendeva porpora a Filippi.",
-      "Era originaria di Tiatira, città nota per le sue tintorie.",
-      "Fu tra i primi in Europa ad abbracciare il cristianesimo."
+      "Supplicò Paolo e i suoi compagni di entrare in casa sua: «Se mi avete giudicata fedele a Geova»."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -221,9 +221,9 @@
     "clues": [
       "Mandò di notte a Gerusalemme soldati con stendardi con l'effigie dell'imperatore.",
       "Minacciò di morte i delegati che protestavano a Cesarea.",
-      "L'unica iscrizione conosciuta con il suo nome fu trovata nel 1961 a Cesarea.",
-      "Durante le feste si trasferiva a Gerusalemme portando rinforzi militari.",
-      "Fu il quinto procuratore della Giudea, nominato da Tiberio."
+      "Fu il quinto procuratore della Giudea, nominato da Tiberio.",
+      "Dedicò a Tiberio un edificio chiamato Tiberieum.",
+      "Come rappresentante dell'imperatore poteva infliggere la pena di morte."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -234,8 +234,8 @@
       "Probabilmente la sua dote migliore era essere un esperto costruttore edile.",
       "Suo padre Antipatro fu avvelenato da un sicario.",
       "Giuseppe Flavio lo descrive abile nel cavalcare e nell'usare arco e giavellotto.",
-      "Era edomita da parte di padre e di madre.",
-      "Era figlio di Antipatro."
+      "Era un edomita sia da parte di padre che di madre.",
+      "Suo padre ottenne da Giulio Cesare la cittadinanza romana."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -244,10 +244,10 @@
     "alignment": "negative",
     "clues": [
       "Suo padre Aristobulo e sua madre erano primi cugini.",
-      "In prime nozze aveva sposato uno zio, Erode Filippo.",
-      "Lasciò quel marito per sposare Erode Antipa.",
-      "Giovanni il Battezzatore condannò il loro matrimonio.",
-      "Suo fratello Erode Agrippa I fu nominato re e tornò da Roma nel 38 E.V."
+      "Il suo primo marito era uno zio, fratellastro di suo padre.",
+      "Lasciò il primo marito per sposare Erode Antipa.",
+      "Giovanni il Battezzatore condannò il suo matrimonio.",
+      "Il suo fratello Erode Agrippa I fece uccidere l'apostolo Giacomo."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -255,11 +255,11 @@
     "name": "Salomè",
     "alignment": "negative",
     "clues": [
-      "Sua madre fu portata via con l'adulterio al fratellastro Filippo di Erode Antipa.",
-      "Danzò davanti ai convitati alla festa di compleanno di Erode Antipa.",
+      "Sua madre fu sottratta con l'adulterio da Erode Antipa.",
+      "Danzò davanti a uomini preminenti, comandanti militari e uomini principali della Galilea",
+      "Unica figlia di Erodiade.",
       "Il re le promise qualunque cosa avesse chiesto.",
-      "Su consiglio della madre chiese la testa di Giovanni il Battezzatore.",
-      "Era figliastra di Erode Antipa."
+      "Su consiglio della madre chiese la testa di Giovanni il Battezzatore."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -267,10 +267,10 @@
     "name": "Caino",
     "alignment": "negative",
     "clues": [
-      "Eva pensò forse di essere la donna predetta, ma si sbagliava di grosso.",
+      "Sua madre credeva di aver \"prodotto un uomo con l’aiuto di Geova\".",
+      "Nonostante la punizione, Geova decretò che non venisse ucciso da nessuno.",
+      "La sua discendenza terminò col diluvio universale ai giorni di Noè.",
       "La sua offerta di frutti del suolo non fu guardata con favore da Dio.",
-      "Il fatto che la sua offerta non contemplasse versamento di sangue sembra irrilevante.",
-      "Divenne coltivatore del suolo.",
       "Era il primo figlio nato ad Adamo ed Eva."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
@@ -279,10 +279,10 @@
     "name": "Abele",
     "alignment": "positive",
     "clues": [
-      "Pensò forse che un sacrificio con versamento di sangue fosse più prezioso, pensando a Genesi 3:15.",
+      "Visse \"alla fondazione del mondo\".",
       "Le sorelle che ebbe non sono menzionate per nome.",
-      "Offrì i primogeniti del suo gregge, perfino i loro pezzi grassi.",
       "Da adulto divenne pastore di pecore.",
+      "Offrì i primogeniti del suo gregge, perfino i loro pezzi grassi.",
       "Era il secondo figlio di Adamo ed Eva."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
@@ -291,11 +291,11 @@
     "name": "Noè",
     "alignment": "positive",
     "clues": [
-      "Il secondo figlio, Sem, nacque due anni dopo il primo, probabilmente Iafet.",
-      "Geova fissò a 120 anni il limite di tempo per quel mondo.",
+      "Dio stabilì un patto con lui e la sua progenie.",
+      "In un'occasione si ubriacò con il vino della sua vigna.",
       "Fu definito «senza difetto fra i suoi contemporanei».",
-      "Gli angeli che avevano abbandonato la loro posizione avevano generato una progenie di «uomini famosi».",
-      "Suo padre Lamec gli diede il nome, sperando in conforto."
+      "Mediante lui, Dio preservò la storia della creazione.",
+      "Gli fu commissionato un progetto di dimensioni mai viste fino a quel momento."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -303,11 +303,11 @@
     "name": "Mosè",
     "alignment": "positive",
     "clues": [
-      "La madre lo depose in un'arca di papiro fra le canne lungo il Nilo dopo tre mesi di segretezza.",
+      "Fu un bambino \"divinamente bello\".",
+      "Il suo nome richiama la storia della sua nascita, ossia \"tratto fuori\".",
       "Scelse di essere maltrattato col popolo di Dio piuttosto che godere del temporaneo peccato.",
       "Per difendere un israelita uccise un egiziano e lo seppellì nella sabbia.",
-      "Fu allevato dalla propria madre al servizio della figlia del faraone.",
-      "Nacque in Egitto nel 1593 a.E.V."
+      "Fu allevato dalla propria madre al servizio della figlia del faraone."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -317,9 +317,9 @@
     "clues": [
       "Lui e sua madre furono gli ultimi a inchinarsi davanti a Esaù.",
       "A 17 anni badava alle pecore con i figli di Bila e Zilpa.",
+      "Era il primo dei due figli avuti da Rachele.",
       "Riferiva fedelmente al padre quello che facevano i fratellastri.",
-      "Fu l'ultimo a inchinarsi davanti a Esaù.",
-      "Era il primo dei due figli avuti da Rachele."
+      "Fu venduto per 20 pezzi d'argento."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -328,10 +328,10 @@
     "alignment": "positive",
     "clues": [
       "Era della tribù di Giuda e discendente di Davide.",
-      "Secondo una tradizione sua cugina era Elisabetta, madre di Giovanni il Battezzatore.",
-      "Alcuni ritengono che Salome, moglie di Zebedeo, fosse sua sorella.",
-      "Era discendente di Davide, della tribù di Giuda.",
-      "Secondo la Bibbia è stata visitata dall'angelo Gabriele."
+      "Anche se la Legge non lo esigeva, aveva l’abitudine di accompagnare suo marito alla celebrazione della Pasqua.",
+      "Suo figlio non la chiamava \"madre\" ma semplicemente \"donna\".",
+      "Era \"altamente favorita\"",
+      "È stata visitata dall'angelo Gabriele."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -340,8 +340,8 @@
     "alignment": "positive",
     "clues": [
       "Il termine ebraico usato per lui ricorre più di 560 volte nelle Scritture.",
+      "Dio parlava direttamente con lui.",
       "Nacque nel 4026 a.E.V., probabilmente in autunno.",
-      "Dio lo creò a sua immagine, con senso morale.",
       "Fu formato dalla polvere della terra e divenne anima vivente.",
       "Fu la prima creatura umana."
     ],
@@ -351,11 +351,11 @@
     "name": "Eva",
     "alignment": "positive",
     "clues": [
-      "Adamo disse: «Questa è finalmente osso delle mie ossa».",
-      "Adamo la chiamò ʼishshàh, «uomo femmina», perché era stata tratta dall'uomo.",
-      "Un serpente, usato come portavoce visibile di uno spirito invisibile, le parlò.",
-      "Dio la rese perfettamente idonea come complemento di Adamo e per diventare madre.",
-      "Il suo nome significa «vivente»."
+      "Indossava vestiti di origine naturale.",
+      "Trasgredì alla legge imposta da Dio.",
+      "L'ultima delle opere creative di Dio.",
+      "Viene chiamata \"ishshàh\", cioè \"uomo femmina\".",
+      "Fu la prima donna sulla Terra."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -363,11 +363,11 @@
     "name": "Gesù",
     "alignment": "positive",
     "clues": [
-      "Parlò lui stesso della sua vita celeste preumana.",
-      "Nel cielo era chiamato «la Parola» (Lògos), secondo Giovanni 1:1.",
-      "Il nome era così comune che spesso si aggiungeva un appellativo, come «il Nazareno».",
-      "Cristo significa «Unto», equivalente all'ebraico Mashìach.",
-      "Il nome corrisponde all'ebraico Yeshùaʽ, «Geova è salvezza»."
+      "Il nome era così comune che spesso si aggiungeva un appellativo.",
+      "Fu battezzato in età adulta.",
+      "Geova si serviva di lui per trasmettere informazioni e istruzioni ad altri componenti della sua famiglia di figli spirituali.",
+      "Nacque circa sei mesi dopo la nascita di Giovanni.",
+      "Parlò lui stesso della sua vita celeste preumana."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -375,10 +375,10 @@
     "name": "Elcana",
     "alignment": "comparsa",
     "clues": [
+      "Pur essendo di discendenza levitica, era chiamato efraimita per il fatto che abitasse a Rama.",
       "Ogni anno andava a Silo per prostrarsi e sacrificare a Geova.",
-      "Aveva due mogli, Anna e Peninna.",
-      "Cercava di consolare Anna per la sua sterilità.",
-      "Abitava a Rama, nella regione montagnosa di Efraim, pur essendo di discendenza levitica.",
+      "Ebbe in totale 3 figli e 3 figlie.",
+      "Amava una delle sue due mogli nonostante fosse sterile.",
       "Fu padre del profeta Samuele."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
@@ -387,11 +387,11 @@
     "name": "Anna (madre di Samuele)",
     "alignment": "positive",
     "clues": [
-      "Peninna, l'altra moglie, la scherniva perché era sterile.",
-      "Fece voto a Geova di dedicare un figlio al suo servizio.",
-      "Il sommo sacerdote Eli dapprima la credette ubriaca, poi le augurò che la richiesta fosse esaudita.",
-      "Presentò Samuele a Geova con un toro di tre anni, un'efa di farina e una grossa giara di vino.",
-      "Ogni anno gli portava un nuovo manto senza maniche."
+      "Venne schernità per molto tempo all'interno della sua famiglia.",
+      "Le espressioni all'interno del suo cantico sono molto simili a quelle di Maria quando seppe di suo figlio.",
+      "Un profeta credette che fosse ubriaca mentre stava in realtà pregando.",
+      "Presentò un'offerta a Geova che comprendeva un toro, della farina, una giara di vino e suo figlio.",
+      "Ogni anno donava a suo figlio un manto senza maniche."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -411,10 +411,10 @@
     "name": "Bartimeo",
     "alignment": "positive",
     "clues": [
-      "La Gerico romana distava circa un chilometro e mezzo dalla città ebraica.",
-      "Gettò via il mantello e corse da Gesù.",
-      "Gridava: «Figlio di Davide, Gesù, abbi misericordia di me!».",
       "Quelli che gli ordinavano di tacere non lo fecero tacere, anzi insisteva ancora di più.",
+      "Gridava: «Figlio di Davide, Gesù, abbi misericordia di me!».",
+      "Gettò via il mantello e corse da Gesù.",
+      "Fu sanato da Gesù e ricevette nuovamente la vista.",
       "Il suo nome significa «figlio di Timeo»."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
@@ -437,8 +437,8 @@
     "clues": [
       "Il libro fu originariamente scritto in ebraico, secondo la testimonianza di Papia.",
       "Il fatto che non menzioni la distruzione di Gerusalemme indica che fu scritto prima del 70 E.V.",
-      "Secondo alcune annotazioni nei manoscritti fu scritto circa otto anni dopo l'ascensione di Cristo.",
       "Inizia con l'elenco degli antenati di Gesù e termina con l'incarico di fare discepoli.",
+      "Ha scritto un vangelo che porta il suo nome.",
       "Era un ex esattore di tasse."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
@@ -447,10 +447,10 @@
     "name": "Giovanni (apostolo)",
     "alignment": "positive",
     "clues": [
-      "Le sue lettere furono tra le ultime parti delle Scritture ispirate messe per iscritto.",
-      "Probabilmente scrisse da Efeso verso il 98 E.V.",
+      "Apostolo di discendenza benestante.",
       "Il ripetersi di «figlioletti» indica che scrisse in tarda età.",
-      "Ireneo cita 2 Giovanni 10 e 11.",
+      "Fu uno dei più intimi compagni di Gesù.",
+      "Le sue lettere furono tra le ultime parti delle Scritture ispirate messe per iscritto.",
       "Tre sue lettere sono intitolate Prima, Seconda e Terza."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
@@ -459,11 +459,11 @@
     "name": "Bartolomeo",
     "alignment": "comparsa",
     "clues": [
-      "Alcuni lo identificano con Natanaele.",
-      "Matteo, Marco e Luca lo collegano a Filippo.",
-      "Giovanni lo chiama Natanaele.",
-      "Gli scrittori cristiani successivi usano indifferentemente i due nomi.",
-      "Il suo nome compare in Matteo 10:3."
+      "Nella Bibbia si fa riferimento a lui utilizzando due nomi differenti.",
+      "Era uno dei dodici.",
+      "A differenza di Pietro, rimase sulla barca fino al ritorno a riva.",
+      "Gli apostoli associano spesso lui a Filippo, suo amico stretto.",
+      "Giovanni lo chiama Natanaele."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -471,11 +471,11 @@
     "name": "Simone il Cireneo",
     "alignment": "comparsa",
     "clues": [
-      "Era padre di Alessandro e Rufo.",
-      "Era nativo di Cirene.",
-      "Mentre rientrava dai campi fu costretto a portare il palo di Gesù.",
       "Il suo nome deriva da una radice ebraica che significa «udire; ascoltare».",
-      "Gli fu imposto di portare il palo di tortura di Gesù."
+      "Era padre di Alessandro e Rufo.",
+      "Nella Bibbia si parla di lui come un passante che veniva dalla campagna.",
+      "Gli fu imposto di aiutare Gesù a portare il suo palo di tortura.",
+      "Era nativo di Cirene."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -483,9 +483,9 @@
     "name": "Barabba",
     "alignment": "negative",
     "clues": [
-      "Nessuna prova extrabiblica dice che l'usanza di liberare un prigioniero a Pasqua fosse romana.",
-      "Pilato disse agli ebrei: «Voi avete l'usanza che io vi liberi un uomo alla pasqua».",
-      "Era detenuto per rapina, sedizione e assassinio.",
+      "Era un uomo di origine ebraica che conobbe Pilato in prima persona.",
+      "Ebbe un ruolo cruciale negli eventi che accaddero poco prima della morte di Gesù.",
+      "Viene definito come un delinquente.",
       "La folla, istigata dai capi sacerdoti e dagli anziani, ne chiese a gran voce la liberazione.",
       "Pilato lo mise in libertà al posto di Gesù."
     ],
@@ -496,10 +496,10 @@
     "alignment": "positive",
     "clues": [
       "Era membro del Sinedrio, ma non si dichiarava discepolo per timore dei giudei.",
-      "Era un uomo facoltoso della città giudea di Arimatea.",
+      "Mise a disposizione la sua tomba nuova scavata nella roccia.",
       "Ottenne da Pilato il permesso di prendere il corpo di Gesù.",
       "Avvolse la salma di Gesù in lino fine.",
-      "Mise a disposizione la sua tomba nuova scavata nella roccia."
+      "Era un uomo facoltoso della città giudea di Arimatea."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -519,11 +519,11 @@
     "name": "Luca (evangelista)",
     "alignment": "comparsa",
     "clues": [
-      "Il vocabolario del suo Vangelo è più ricco di quello degli altri tre Vangeli messi insieme.",
-      "Il suo scopo era presentare un'accurata documentazione a Teofilo.",
+      "Lo scopo di ciò che scrisse era presentare un'accurata documentazione a Teofilo.",
       "Aveva accompagnato Paolo a Gerusalemme alla fine del terzo viaggio missionario.",
-      "Il Frammento Muratoriano del II secolo attribuisce il terzo Vangelo a questo scrittore.",
-      "È generalmente attribuito a un medico."
+      "Il vocabolario del suo Vangelo è più ricco di quello degli altri tre Vangeli messi insieme.",
+      "Il suo lavoro è generalmente attribuito a quello di un medico.",
+      "Il Frammento Muratoriano del II secolo attribuisce il terzo Vangelo a questo scrittore."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -531,11 +531,11 @@
     "name": "Tito",
     "alignment": "comparsa",
     "clues": [
-      "Paolo lo lasciò a Creta per correggere le cose difettose e fare nomine di anziani.",
-      "Paolo scrisse che a certi uomini insubordinati era necessario chiudere la bocca.",
-      "La lettera fu scritta tra il 61 e il 64 E.V.",
-      "Paolo scrisse di uomini che erano ingannatori della mente.",
-      "Era compagno d'opera di Paolo."
+      "Viene definito \"genuino figlio secondo la fede\".",
+      "Si occupava di contribuzioni all'interno della congregazione di Corinto.",
+      "Venne impiegato da Paolo per portare ai corinti la sua seconda lettera.",
+      "Fu lasciato a Creta per correggere le cose difettose e fare nomine di anziani.",
+      "La sua lettera fu scritta tra il 61 e il 64 E.V."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -546,7 +546,7 @@
       "Era un ebreo nativo del Ponto.",
       "Fu espulso da Roma per il decreto di Claudio e si stabilì a Corinto.",
       "La sua casa serviva da luogo di adunanza per la congregazione di Efeso.",
-      "Aiutò l'eloquente Apollo ad avere un più accurato intendimento della via di Dio.",
+      "Aiutò  Apollo ad avere un più accurato intendimento della via di Dio.",
       "Lavorava con Paolo come fabbricante di tende."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
@@ -555,9 +555,9 @@
     "name": "Apollo",
     "alignment": "comparsa",
     "clues": [
-      "Conosceva solo il battesimo di Giovanni.",
-      "Aquila e Priscilla colmarono alcune lacune del suo intendimento.",
       "Era un ebreo di Alessandria d'Egitto.",
+      "Conosceva \"solo il battesimo di Giovanni\".",
+      "Paolo dovette insistere molto per convincerlo ad assolvere un compito da lui affidato.",
       "Nella congregazione di Corinto alcuni consideravano loro capo lui.",
       "Era molto eloquente."
     ],
@@ -567,8 +567,8 @@
     "name": "Cornelio",
     "alignment": "positive",
     "clues": [
-      "Nell'autunno del 36 E.V. gli apparve in visione un angelo.",
-      "Il suo nome suggerisce che potesse essere di famiglia nobile romana.",
+      "A  lui apparve in visione un angelo.",
+      "Il suo nome suggerisce che potesse essere di famiglia nobile.",
       "Davanti a Pietro riunì i suoi parenti e i suoi intimi amici.",
       "Fu tra i primi non ebrei a ricevere il gratuito dono dello spirito santo.",
       "Era centurione al comando di 100 uomini della coorte italica."
@@ -593,9 +593,9 @@
     "clues": [
       "È l'unica donna delle Scritture a cui sia applicato il femminile di «discepola».",
       "Il suo nome in greco è Dorcas e in aramaico Tabita.",
-      "Probabilmente all'epoca della sua morte non era sposata.",
-      "I discepoli di Ioppe mandarono a chiamare Pietro, che si trovava a Lidda.",
-      "Confezionava vesti e mantelli per le vedove bisognose."
+      "Confezionava vesti e mantelli per le vedove bisognose.",
+      "Nel momento in cui morì, i discepoli di Ioppe mandarono a chiamare un apostolo.",
+      "Fu protagonista del primo miracolo in un apostolo, Pietro."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -640,8 +640,8 @@
     "alignment": "comparsa",
     "clues": [
       "Fu il primo a cui fu conferito il titolo di «Rabban».",
-      "La Mishnà dice che alla sua morte la gloria della Legge si offuscò.",
-      "Il suo nome forse significa «ricompensa di Dio».",
+      "Era un uomo di larghe vedute e tutt’altro che fanatico",
+      "Diede indicazioni al Sinedrio su come agire in una situazione delicata.",
       "Paolo fu istruito ai suoi piedi secondo il rigore della Legge.",
       "Era membro del Sinedrio e fariseo."
     ],
@@ -652,10 +652,10 @@
     "alignment": "comparsa",
     "clues": [
       "Era originario di Cana di Galilea.",
-      "Chiese: «Può qualcosa di buono venire da Nazaret?».",
-      "Filippo lo cercò e gli disse: «Vieni e vedi».",
-      "Gesù disse di lui: «Ecco per certo un israelita, in cui non c'è inganno».",
-      "Gesù lo vide avvicinarsi e disse: «Ecco per certo un israelita»."
+      "Era \"un israelita, in cui non c'è inganno\".",
+      "Era un caro amico di Filippo.",
+      "Fu lui a dire: \"Può qualcosa di buono venire da Nazaret?\".",
+      "Apostolo di Gesù chiamato da Matteo, Marco e Luca \"Bartolomeo\"."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -663,23 +663,11 @@
     "name": "Giuseppe (sposo di Maria)",
     "alignment": "positive",
     "clues": [
-      "Era chiamato anche «figlio di Eli», probabilmente nome del suocero.",
-      "Ebbe almeno quattro figli maschi, fra cui Giuda.",
+      "Ebbe almeno quattro figli maschi.",
       "Pensava di divorziare segretamente dalla sua sposa.",
+      "Era chiamato anche «figlio di Eli», probabilmente nome del suocero.",
       "Il decreto di Cesare Augusto lo portò a Betleem.",
       "Era falegname e discendente del re Davide."
-    ],
-    "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
-  },
-  {
-    "name": "Giovanni Marco (libro di Marco)",
-    "alignment": "comparsa",
-    "clues": [
-      "Il suo Vangelo è il più breve dei quattro.",
-      "Ricorre spesso il termine «immediatamente» o «subito».",
-      "Un'antica tradizione dice che Pietro fornì le informazioni alla base del libro.",
-      "Inizia con l'opera di Giovanni il Battezzatore e termina con la risurrezione di Gesù.",
-      "Copre il periodo dalla primavera del 29 alla primavera del 33 E.V."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -687,11 +675,11 @@
     "name": "Manoa",
     "alignment": "comparsa",
     "clues": [
-      "Era un danita della città di Zora.",
       "Un angelo apparve alla moglie sterile per annunciare la nascita del figlio.",
-      "Invece del pasto offerto all'angelo, presentò un olocausto a Geova.",
-      "Riconobbe l'angelo quando questi salì nella fiamma dell'altare.",
-      "Temeva di morire, ma la moglie lo rassicurò."
+      "Lui e sua moglie si opposero alla volontà del figlio di sposare una donna di un'altra nazione.",
+      "Chiese aiuto a Geova per crescere suo figlio e Geova mandò un angelo una seconda volta.",
+      "Era un danita della città di Zora.",
+      "Padre del giudice Sansone."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
@@ -699,11 +687,11 @@
     "name": "Eliezer",
     "alignment": "positive",
     "clues": [
-      "Le tavolette di Nuzi spiegano perché Abraamo lo considerava erede.",
+      "Era il servitore più anziano della sua casa.",
+      "Chiese  a Geova la guida necessaria per portare a termine un importante compito.",
+      "Era l'erede di un uomo che non ebbe figli fino a tarda età.",
       "Abraamo lo chiamò «un figlio della mia casa».",
-      "Il suo nome significa «il mio Dio è un aiuto».",
-      "Probabilmente era il servitore anziano mandato a Nahor in cerca di una moglie per Isacco.",
-      "Era il figlio minore di Mosè."
+      "Probabilmente era il servitore anziano mandato a Nahor in cerca di una moglie per Isacco."
     ],
     "fonte": "Biblioteca online JW (wol.jw.org), Perspicacia nello studio delle Scritture / Insight"
   },
